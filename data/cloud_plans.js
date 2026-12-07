@@ -18,7 +18,7 @@ function cleanCloudPayload(raw){
   const num=(n,min,max)=>Math.max(min,Math.min(max,Number(n)||0));
   const text=(s,max=160)=>String(s??'').slice(0,max);
   const result={mode:'singularity',stageId:text(raw.stageId,32),fatigueLimit:num(raw.fatigueLimit,1,99),specialId:text(raw.specialId,16),
-    teams:raw.teams.map((t,i)=>({id:text(t.id,64),name:text(t.name,80),members:[0,1,2].map(n=>CH_INDEX[String(t.members?.[n])]?String(t.members[n]):null),roleConfigs:cleanRoleConfigs(t.roleConfigs),buff:text(t.buff,64),waves:num(t.waves,0,200),score:num(t.score,0,1000000000),on:t.on!==false})),
+    teams:raw.teams.map((t,i)=>({id:text(t.id,64),name:text(t.name,80),members:[0,1,2].map(n=>CH_INDEX[String(t.members?.[n])]?String(t.members[n]):null),roleConfigs:cleanRoleConfigs(t.roleConfigs),buff:text(t.buff,64),waves:num(t.waves,0,200),score:num(t.score,0,1000000000),scoreIncludesKillBonus:t.scoreIncludesKillBonus===true,on:t.on!==false})),
     waves:raw.waves.map(w=>({id:text(w.id,64),round:num(w.round,1,200),enemies:(Array.isArray(w.enemies)?w.enemies:[]).slice(0,10).map(e=>({name:text(e.name),icon:/^(assets\/|https:\/\/)/.test(e.icon||'')?text(e.icon,1024):'',res:(Array.isArray(e.res)?e.res:[]).filter(el=>Object.hasOwn(EL_COLOR,el)),chest:!!e.chest,wid:text(e.wid,32)}))}))};
   if(new TextEncoder().encode(JSON.stringify(result)).length>400000)throw Error('方案过大，请减少队伍或角色快照');
   return result;
