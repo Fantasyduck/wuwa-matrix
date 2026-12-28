@@ -16,9 +16,9 @@
           if(typeof card.animate!=='function')return;
           const before=positions.get(card.dataset.tid),after=next.get(card.dataset.tid);
           if(before===undefined){
-            card.animate([{opacity:0,transform:'translateY(14px) scale(.985)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});
+            card.animate([{opacity:0,transform:'translateY(14px) scale(.985)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.22,1,.36,1)'});
           }else if(before!==after&&Math.abs(before-after)<800){
-            card.animate([{transform:`translateY(${before-after}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)'});
+            card.animate([{transform:`translateY(${before-after}px)`},{transform:'none'}],{duration:200,easing:'cubic-bezier(.22,1,.36,1)'});
           }
         });
       }

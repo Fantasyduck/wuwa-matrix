@@ -1,0 +1,251 @@
+/* 图鉴、情报与个人中心共用编排页的色彩和数字排版。 */
+body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss],[data-workspace=personal]){
+  --accent:#096a63;--accent-soft:#def3ed;--muted:#536379;--faint:#5a6b82;--text:#192439;
+  --border:#dbe3ec;--border-2:#c9d6e0;--ink:#172439;--paper:#fbfcfe;--jade:#096a63;
+  background:radial-gradient(ellipse at 10% 0,#dfecee,transparent 44%),#eef2f6;
+  background-attachment:fixed;color:var(--ink);height:auto;min-height:100dvh;padding-bottom:calc(96px + env(safe-area-inset-bottom))
+}
+:is(#libraryPage,#bossAtlas,#characterPage,#personalPage,#libraryDialog) :focus-visible{outline:3px solid #12887b;outline-offset:2px}
+:is(#libraryPage,#bossAtlas,#characterPage,#personalPage)[hidden]{display:none}
+#libraryPage,#bossAtlas,#personalPage,#characterPage{max-width:1600px;padding:26px clamp(18px,3vw,48px) 10px;margin:auto}
+:is(#libraryPage,#bossAtlas,#personalPage,#characterPage,#libraryDialog) .page-eyebrow,#bossAtlas .atlas-heading span{font:700 11px var(--font-number);color:#426679;letter-spacing:.16em}
+.archive-banner,.personal-game{
+  position:relative;isolation:isolate;overflow:hidden;color:#f5faff;
+  background:radial-gradient(ellipse at 80% 120%,#267471,transparent 62%),linear-gradient(112deg,#122036,#263f59);
+  border-radius:20px;box-shadow:0 8px 26px -16px #112b4b55
+}
+.archive-banner{padding:26px 34px;display:flex;align-items:center;min-height:200px}
+.archive-banner:after,.personal-game:after{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(115deg,transparent 0 49px,#c5f4ff0b 49px 50px);mask-image:linear-gradient(90deg,transparent,#000)}
+#libraryPage .archive-banner .page-eyebrow,#personalPage .personal-game .page-eyebrow{color:#a6e7da}
+.archive-banner h1{font:700 clamp(30px,3vw,44px)/1.2 var(--font-display);margin:9px 0 22px;letter-spacing:.06em;color:white}
+.archive-banner .library-counts{display:flex;gap:0;margin:0;align-items:center}
+.archive-banner .library-counts span{color:white;display:flex;align-items:baseline;gap:7px;padding:0 20px;font:600 24px/1 var(--font-number);border-left:1px solid #fff3}
+.archive-banner .library-counts span:first-child{border:0;padding-left:0}
+.archive-banner .library-counts small{font:500 13px var(--font-body);color:#e0ebf4}
+.banner-art{position:absolute;inset:0 0 0 auto;width:55%;max-width:700px;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 24%)}
+.banner-art img{position:absolute;width:64%;height:auto;right:3%;top:-47%;filter:drop-shadow(1px 10px 24px #051a28aa)}
+.banner-art img:first-child{right:39%;top:-42%;transform:scaleX(-1)}
+#libraryPage .library-toolbar{margin:22px 0 0;padding:0 0 12px;gap:12px;border-bottom:1px solid #cedae4;align-items:center}
+#libraryPage .library-tabs,#libraryPage .archive-filter-chips{background:none;border:none;box-shadow:none;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+#libraryPage .archive-filter-chips[hidden]{display:none}
+#libraryPage .library-tabs button,#libraryPage .archive-filter-chips button,#libraryReset,.archive-empty button{
+  border:1px solid transparent;background:transparent;border-radius:9px;padding:8px 14px;font:600 14px var(--font-body);
+  color:#42546a;min-height:36px;box-shadow:none;transition:background .15s,color .15s
+}
+#libraryPage .library-tabs button{font-size:16px}
+#libraryPage .library-tabs button[aria-pressed=true]{background:#172f46;color:#fff}
+#libraryPage .library-filter-row{gap:12px;margin:12px 0 18px;display:flex;flex-wrap:wrap;align-items:center}
+#libraryPage .archive-filter-chips button{background:#ffffffbc;border-color:#d6e0e8;font-size:13px;padding:6px 11px}
+#libraryPage .archive-filter-chips button[aria-pressed=true],#libraryPage .archive-filter-chips button:hover{background:#096a63;color:white;border-color:#096a63}
+#libraryPage .archive-filter-chips button i{width:8px;height:8px;border-radius:50%;background:var(--filter-color);outline:1px solid #ffffff80}
+#librarySearch{border:1px solid #c9d6df;border-radius:10px;background:#ffffffeb;min-height:42px;width:min(320px,35vw);font-size:15px;color:#192439}
+#libraryResultsCount{margin-left:auto;color:#536379;font:600 13px var(--font-body)}
+#libraryReset,.archive-empty button{padding:4px;color:#096a63;font-size:13px}
+#libraryReset:disabled{color:#667489;cursor:default}
+#libraryGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(149px,1fr));gap:16px}
+#libraryGrid .archive-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:1px solid #d6e0ea;background:#fff;box-shadow:0 4px 10px #18273a06;border-radius:15px;transition:transform .2s,box-shadow .2s,border-color .2s}
+#libraryGrid .archive-art{position:relative;aspect-ratio:1.06;height:auto;width:100%;overflow:hidden;background:linear-gradient(145deg,color-mix(in srgb,var(--archive-color) 17%,white),#f5f8fb 66%,color-mix(in srgb,var(--archive-color) 24%,white))}
+#libraryGrid .archive-art img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform .32s var(--motion)}
+#libraryGrid .weapon .archive-art img{object-fit:contain;padding:9px}
+#libraryGrid .boss .archive-art img{object-position:75% center}
+#libraryGrid .archive-art:after{content:'';position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#0e203cb0);pointer-events:none}
+#libraryGrid .archive-rarity{z-index:2;font-size:13px;letter-spacing:1px;color:#ffe1a0;bottom:7px;left:12px;text-shadow:0 1px 3px #172439}
+#libraryGrid .projection{color:#fff;font-weight:700}
+#libraryGrid .archive-caption{display:flex;flex-wrap:wrap;gap:5px 9px;padding:11px 12px 13px;align-items:center;justify-content:space-between;min-height:0;text-align:left}
+#libraryGrid .archive-caption b{order:-1;width:100%;font:700 16px/1.4 var(--font-body);color:#192439;white-space:normal;overflow-wrap:anywhere}
+#libraryGrid .archive-caption :is(small,span){font:500 12px var(--font-body);color:#536379;margin:0}
+#libraryGrid .character .archive-caption small:before{content:'';display:inline-block;background:var(--archive-color);width:8px;height:8px;border-radius:50%;margin-right:6px}
+#libraryGrid[data-kind=boss]{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#libraryGrid .boss .archive-art{aspect-ratio:1.45}
+#libraryGrid .boss .archive-caption span{color:#096a63}
+#libraryPage .library-source{color:#536379}
+@media(hover:hover){
+ #libraryGrid .archive-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #17355219;border-color:#76aca9}
+ #libraryGrid .archive-card:hover img{transform:scale(1.055)}
+}
+/* 角色档案与武器资料 */
+#characterPage{max-width:1340px}
+#characterPage .character-breadcrumb{color:#52677b}
+#characterBack,#bossAtlasBack{color:#096a63;border:1px solid #c9d8de;background:#fff;border-radius:9px;padding:10px 15px;font-size:14px}
+#characterPage .resonator-hero{background:linear-gradient(115deg,#cedee7,#fafbfd 64%);border:1px solid #d3e0e9;border-radius:20px}
+#characterPage .resonator-heading h1,#libraryDialogTitle,#bossAtlas h1,#personalTitle{color:#16283f}
+#characterPage .resonator-heading p:not(.resonator-stars),#characterPage .resonator-prose,#characterPage .chain-card p,#libraryDialog .weapon-lore,#libraryDialog .weapon-refinement p{font-size:15px;line-height:1.85;color:#34465f}
+#characterPage .resonator-heading small,#characterPage .resonator-source-note,#libraryDialog .resonator-source-note{color:#526379}
+#characterPage :is(.resonator-meta span,.resonator-tabs,.chain-steps,.chain-number),#libraryDialog .refinement-steps{background:#e2ecef;color:#225758}
+#characterPage :is(.resonator-skill-nav,.resonator-tabs,.chain-steps,.resonator-section-heading) button,#libraryDialog :is(.weapon-stat-heading,.refinement-steps) button{color:#395269;border-color:#d9e2ea;font-size:14px;border-radius:9px}
+#characterPage button[aria-pressed=true],#libraryDialog button[aria-pressed=true]{background:#096a63;color:white;border-color:#096a63;box-shadow:none}
+#characterPage :is(.chain-card,.resonator-skill-detail,.resonator-overview,.resonator-chain-section),#libraryDialog .archive-detail-copy{background:#fbfcfe;border-color:#d7e2eb}
+#characterPage .chain-card.unlocked{background:#edf9f6;border-color:#82bfba}
+#characterPage .chain-card.unlocked .chain-number{color:white;background:#096a63}
+#characterPage :is(.chain-card h3,.chain-card small,.resonator-stat-grid b,.resonator-facts dd,.skill-multipliers summary),#libraryDialog :is(.weapon-refinement h4,.weapon-stat-list dd,.weapon-stat-heading span){color:#096a63}
+#characterPage :is(.resonator-section-heading h2,.resonator-facts dt,.resonator-section-heading small,.resonator-stat-grid small,.skill-multipliers dt,.skill-multipliers dd),#libraryDialog :is(.weapon-stat-heading h3,.weapon-stat-list dt,.archive-detail-art span){color:#2d435c}
+#characterPage .skill-level-control input{accent-color:#096a63}
+#libraryDialog .archive-detail-art{background:radial-gradient(circle at 55% 40%,#fff,#d9e8ee)}
+#libraryDialog .archive-detail-stars,#characterPage .resonator-stars{color:#996626}
+#libraryDialog .archive-detail-copy{min-width:0}
+#libraryDialog .archive-detail-art span{background:#fffe;padding:6px 12px;border-radius:8px}
+#libraryDialog .weapon-stat-list{font-variant-numeric:tabular-nums}
+#libraryDialog .weapon-stat-list div{background:#edf3f6;border-color:#d7e2eb}
+/* BOSS */
+#bossAtlas .atlas-heading{margin-bottom:16px}
+#bossAtlas .atlas-heading p{color:#536379;font-size:14px}
+#bossJump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#bossJump button{display:flex;gap:8px;align-items:center;font:600 14px var(--font-body);background:#fbfcfe;border-radius:9px;border:1px solid #d2dfe7;padding:10px 15px;color:#22364d}
+#bossJump button span{color:#096a63;font:700 14px var(--font-number)}
+#bossJump button:hover{background:#e4f4ee;border-color:#80b5ae}
+#bossAtlas .atlas-boss{scroll-margin-top:74px;background:#f7fafc;border:1px solid #d3e0ea;box-shadow:0 7px 24px #182b4009;border-radius:20px}
+#bossAtlas .atlas-backdrop{background:#bcd5e0}
+#bossAtlas .atlas-copy{background:linear-gradient(105deg,#f7fafce8,#f7fafcc9);backdrop-filter:blur(18px);min-width:0}
+#bossAtlas .atlas-copy :is(h2,h3,h5){color:#172e47}
+#bossAtlas .atlas-copy :is(h4,.atlas-res b){color:#0a665e}
+#bossAtlas .atlas-res b{background:#dff3ed}
+#bossAtlas .boss-feature-card{background:#ffffffbd;border-color:#dbe6ed;border-radius:12px}
+#bossAtlas .boss-feature-card p{font-size:14px;line-height:1.75;color:#385068}
+#bossAtlas .boss-feature-card h5{font-size:15px}
+#bossAtlas .boss-recommendation{background:#def2ee;border-color:#cadfdf}
+#bossAtlas .atlas-index{color:#fff;background:#172439b8;backdrop-filter:blur(8px)}
+#bossAtlas .icon-only .atlas-art img{width:min(98%,592px);height:auto;max-height:232px;object-fit:contain;transform:none}
+#bossAtlas .wave-reference{border-color:#d4e1ea;background:#fbfcfe;color:#22394f}
+#bossAtlas .wave-reference summary,#bossAtlas .wave-reference summary span{color:#096a63}
+#bossAtlas .wave-reference thead th{background:#e0ebef;color:#244862}
+#bossAtlas .wave-reference tbody tr:hover{background:#e2f2f1}
+#bossAtlas .wave-reference tbody th{background:#eff4f7}
+#bossAtlas .wave-reference .is-chest th{background:#fbefda}
+#bossAtlas .wave-reference-scroll{scrollbar-width:thin}
+/* 个人中心 */
+#personalPage{max-width:1480px}
+#personalPage:not([hidden]){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(355px,1fr);grid-template-rows:auto auto 1fr;align-items:start;gap:18px}
+#personalPage>*{min-width:0;margin:0}
+#personalPage .personal-heading{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:5px}
+#personalPage .personal-heading span{grid-column:1/-1}
+#personalTitle{font:700 32px var(--font-display);margin:0}
+#personalPage #activePlan{color:#485f73;margin:0 0 3px;font-size:14px}
+#personalPage .personal-game{grid-column:1;display:flex;align-items:center;justify-content:space-between;padding:25px;gap:12px;border:none;flex-wrap:wrap}
+#personalPage .personal-game h2{font:700 25px var(--font-display);color:white;margin:10px 0}
+#personalPage .personal-game-stats{font-size:13px;line-height:1.6;color:#d6e8f0;gap:5px 14px}
+#personalPage .personal-game-stats b{font:700 21px var(--font-number);color:#a7ebde}
+#personalPage :is(.btn,.matrix-chart-selection button){font-size:14px;border-radius:9px;padding:9px 14px;background:#f3f7fa;color:#27445c;border:1px solid #d5e0e9;box-shadow:none}
+#personalPage :is(.btn.primary,.matrix-import-button,.matrix-sync,.matrix-chart-selection button){background:#096a63;color:#fff;border-color:#096a63}
+#personalPage .btn[hidden]{display:none}
+#personalPage button:disabled{opacity:.6;cursor:default}
+#personalPage #personalKuro{background:#afeedf;color:#103937;border:none;font-weight:700;min-height:42px}
+#personalPage :is(.personal-cloud,#accountMatrixSection){border:1px solid #d6e1e9;background:#fbfcfe;box-shadow:0 6px 22px #16344a06;border-radius:18px;overflow:hidden;padding:0}
+#personalPage .personal-cloud{grid-area:2/2/4/3}
+#personalPage .cloud-heading,#personalPage #accountMatrixSection>summary{display:flex;align-items:center;gap:10px;background:#f7fafc;border-bottom:1px solid #dce5ed;padding:16px 21px;min-height:60px;box-shadow:none;color:#182d46;margin:0;border-radius:0;font:700 18px var(--font-body)}
+#personalPage .cloud-heading h2{font:inherit;margin:0;color:inherit}
+#cloudStatus{margin-left:auto;color:#40576a;background:#e5eff3;padding:5px 10px;border-radius:7px;font-size:13px}
+#personalPage #profileDlg,#personalPage #profileDlg .profile-card,#personalPage #profileBody{position:static;background:none;width:100%;max-width:none;max-height:none;margin:0;box-shadow:none;border:0;padding:0;overflow:visible}
+#personalPage #cloudAccountSlot{padding:21px}
+#personalPage #profileBody :is(h2,.profile-user b,.profile-plans b){color:#192e48;overflow-wrap:anywhere}
+#personalPage #profileBody h2{font:700 17px var(--font-body);margin:0}
+#personalPage #profileBody :is(small,label,.profile-login p,.profile-empty){color:#53667b;font-size:13px;line-height:1.7}
+#personalPage #profileBody .profile-login p{margin:8px 0 18px}
+#personalPage #profileBody form{display:flex;align-items:stretch;flex-direction:column;gap:10px;margin:12px 0}
+#personalPage #profileBody label{display:grid;gap:5px}
+#personalPage #profileBody input{width:100%;min-width:0;border-radius:9px;border-color:#ccdbe4;color:#192e48;background:#fff;font-size:15px;min-height:44px}
+#personalPage #profileBody .btn.primary{min-height:44px}
+#personalPage #profileBody .profile-avatar{background:#0a716a;color:white}
+#personalPage #profileBody .profile-user,#personalPage .profile-plans article{background:#f2f7f9;border-color:#dbe4ec;flex-wrap:wrap;gap:10px;border-radius:12px}
+#personalPage .profile-plans article>div{min-width:0}
+#personalPage #profileBody [data-cloud-delete]{color:#ab3549}
+#personalPage .profile-notice{background:#e2f3ed;color:#096052}
+#personalPage #accountMatrixSection{grid-column:1}
+#personalPage #accountMatrixSection>summary{cursor:pointer}
+#personalPage #accountMatrixSection>summary:after{content:"展开";margin-left:auto;color:#096a63;font:600 13px var(--font-body)}
+#personalPage #accountMatrixSection[open]>summary:after{content:"收起"}
+#personalPage #accountMatrixBody{padding:20px;color:#263f59}
+#personalPage .account-matrix-tools{margin-top:0;background:none;border:0;padding:0;gap:10px;flex-wrap:wrap}
+#personalPage .account-matrix-tools h2{font:700 20px var(--font-body);color:#192d46}
+#personalPage .account-matrix-tools span,#personalPage .matrix-eyebrow,#personalPage .matrix-record-note,#personalPage .matrix-chart-caption{color:#53667b;font-size:13px}
+#personalPage .matrix-empty{padding:30px 15px;text-align:center;color:#486076;border:1px dashed #bfd0db;border-radius:12px;background:#eff5f7;font-size:14px;line-height:1.7;margin:18px 0 0}
+#personalPage .matrix-real-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+#personalPage .matrix-real-stats>div{background:#eef4f7;border-color:#d8e6ec;color:#1c344c;border-radius:12px}
+#personalPage .matrix-real-stats>div b{color:#163b4e;font-family:var(--font-number)}
+#personalPage .matrix-real-stats .matrix-total-score{background:linear-gradient(120deg,#172439,#214856);color:white}
+#personalPage .matrix-total-score :is(b,span,small){color:#f1fffc}
+#personalPage :is(.matrix-score-card,.matrix-real-team){background:#fff;border-color:#d6e4e9;border-radius:14px}
+#personalPage :is(.matrix-team-order,.matrix-score-order,.matrix-chart-selection){background:#e2f3f0;color:#096a63}
+#personalPage .matrix-chart-selection{border-color:#badbd8}
+#personalPage .matrix-chart-selection :is(b,strong),#personalPage .matrix-score-heading h3,#personalPage .matrix-real-team summary b{color:#174359}
+#personalPage .matrix-score-line{stroke:#087b73}
+#personalPage .matrix-real-team.chart-selected{border-color:#0f8578;box-shadow:0 0 0 1px #0f8578}
+#personalPage :is(.matrix-read-error,.profile-error){color:#942639;background:#fff1f2;overflow-wrap:anywhere}
+#personalPage .matrix-import-actions:empty{display:none}
+#personalPage .matrix-import-actions{flex-wrap:wrap}
+#personalPage :is(.matrix-score-card,.matrix-real-team,.matrix-chart-scroll,.matrix-real-teams,.profile-user>div){min-width:0;max-width:100%}
+#personalPage button:hover:not(:disabled){filter:brightness(.94)}
+@media(max-width:1050px){
+ #personalPage:not([hidden]){grid-template-columns:minmax(0,1fr);gap:14px}
+ #personalPage .personal-cloud{grid-area:auto}
+ .archive-banner .library-counts span{padding:0 12px}
+ #libraryPage .library-filter-row{gap:9px}
+ #libraryGrid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+}
+@media(max-width:767px){
+ #libraryPage,#bossAtlas,#personalPage,#characterPage{padding:14px 12px 0}
+ .archive-banner{padding:18px;min-height:156px;border-radius:16px}
+ #libraryPage .archive-banner .page-eyebrow{font-size:9px;letter-spacing:.09em}
+ .archive-banner h1{font-size:27px;margin:6px 0 15px}
+ .archive-banner .library-counts{display:grid;grid-template-columns:auto auto;gap:5px 10px}
+ .archive-banner .library-counts span{padding:0;border:0;font-size:17px;gap:5px}
+ .archive-banner .library-counts small{font-size:11px}
+ .banner-art{width:55%}
+ .banner-art img:first-child{display:none}
+ .banner-art img:last-child{width:105%;right:-10%;top:-9%}
+ #libraryPage .library-toolbar{flex-direction:column;align-items:stretch;gap:10px;margin:12px 0 0;padding:0 0 10px}
+ #librarySearch{width:100%;font-size:16px}
+ #libraryPage .library-tabs{display:grid;width:100%;grid-template-columns:1fr 1fr 1.2fr;gap:4px}
+ #libraryPage .library-tabs button{font-size:14px;padding:7px 3px}
+ #libraryPage .library-filter-row{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px}
+ #libraryPage .archive-filter-chips{gap:5px;width:100%;overflow:visible}
+ #libraryPage .archive-filter-chips button{font-size:13px;padding:6px 8px;min-height:36px;flex:1 0 auto}
+ #libraryResultsCount{margin:0 auto 0 2px}
+ #libraryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ #libraryGrid[data-kind=boss]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #libraryGrid .archive-card{border-radius:12px}
+ #libraryGrid .archive-caption{padding:8px 7px;gap:4px}
+ #libraryGrid .archive-caption b{font-size:13px}
+ #libraryGrid .archive-caption :is(small,span){font-size:11px}
+ #libraryGrid .archive-rarity{font-size:11px;left:8px;bottom:4px}
+ #bossAtlas .atlas-heading{align-items:center;gap:6px}
+ #bossAtlasBack{white-space:nowrap;font-size:13px}
+ #bossJump{gap:5px}
+ #bossJump button{font-size:13px;padding:7px 10px}
+ #bossAtlas .atlas-art{height:180px}
+ #bossAtlas .atlas-copy{padding:15px}
+ #bossAtlas .atlas-boss-heading{flex-wrap:wrap;gap:6px}
+ #bossAtlas .boss-feature-card p{font-size:14px}
+ #personalPage .personal-heading{display:block}
+ #personalTitle{font-size:27px;margin:6px 0}
+ #personalPage .personal-game{padding:18px}
+ #personalPage .personal-game h2{font-size:22px}
+ #personalPage #personalKuro{width:100%}
+ #personalPage #cloudAccountSlot,#personalPage #accountMatrixBody{padding:14px}
+ #personalPage .cloud-heading,#personalPage #accountMatrixSection>summary{min-height:52px;padding:12px 15px}
+ #personalPage .profile-user,#personalPage .profile-plans article{align-items:flex-start}
+ #personalPage .profile-plan-actions{display:flex;flex-wrap:wrap}
+ #personalPage .profile-plan-actions .btn{padding:8px}
+ #personalPage .matrix-chart-selection{display:flex;flex-wrap:wrap;gap:8px}
+ #personalPage .matrix-real-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #personalPage #profileBody input{font-size:16px}
+ #characterPage .resonator-heading p:not(.resonator-stars),#characterPage .resonator-prose,#characterPage .chain-card p,#libraryDialog .weapon-lore,#libraryDialog .weapon-refinement p{font-size:14px}
+}
+@media(pointer:coarse){
+ #personalPage button,#bossJump button,#libraryPage .archive-filter-chips button,#libraryPage .library-tabs button,#libraryDialog button,#characterPage button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#libraryPage,#personalPage,#characterPage,#libraryDialog,#bossAtlas) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+#personalPage .matrix-real-stats>.matrix-total-score b{color:white;-webkit-text-fill-color:white;background:none;font-style:normal}
+#personalPage .matrix-real-stats>div:not(.matrix-total-score) small,#personalPage :is(.matrix-chart-stats,.matrix-chart-stats b,.matrix-chart-selection span,.matrix-chart-selection small,.matrix-selection-roles,.matrix-teams-heading span,.matrix-import-actions span,.matrix-real-meta,.matrix-team-name small){color:#486078;font-size:13px}
+#personalPage .matrix-axis{fill:#506277}
+#personalPage .matrix-score-dot{stroke:#137f76}
+#personalPage .matrix-score-dot.selected{fill:#137f76;stroke:white}
+#personalPage .matrix-team-axis.selected{fill:#08756b}
+#libraryPage #libraryResultsCount{width:auto;flex:0 0 auto;text-align:left;margin-right:auto}
+#bossAtlas .atlas-index{font:700 19px/1 var(--font-number);padding:8px 10px;border-radius:9px;letter-spacing:1px;width:auto;height:auto}
+@media(max-width:767px){
+ #libraryPage #libraryFilter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #libraryPage #libraryFilter button{padding-inline:1px}
+}

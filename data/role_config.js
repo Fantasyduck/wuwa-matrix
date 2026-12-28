@@ -190,11 +190,27 @@ async function roleSyncTeamsWork(force){
 }
 function roleSlotBadge(team,c){
   const cfg=roleConfigOf(team,c.id);
-  return `<span class="role-chain" title="共鸣链 ${cfg.chain==null?"未设置":cfg.chain}">${cfg.chain??"—"}</span>`;
+  return cfg.chain==null ? "" : `<span class="role-chain" title="共鸣链 ${cfg.chain}">${cfg.chain}</span>`;
+}
+function roleSettingsButton(c){
+  return `<button type="button" class="role-settings" aria-label="配置${esc(characterLabel(c))}的武器与共鸣链" title="角色配置">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+      <path d="m9.7 2-.6 2.4-1.8 1L5 4.7 2.7 8.6l1.8 1.7v3.4l-1.8 1.7L5 19.3l2.3-.7 1.8 1 .6 2.4h4.6l.6-2.4 1.8-1 2.3.7 2.3-3.9-1.8-1.7v-3.4l1.8-1.7L19 4.7l-2.3.7-1.8-1L14.3 2Z"/>
+      <circle cx="12" cy="12" r="3.25"/>
+    </svg></button>`;
+}
+// 未装备时借用同类教学武器的轮廓，只作图标，不写入方案。
+function weaponSymbol(c){
+  const id=({"长刃":"21010011","迅刀":"21020011","佩枪":"21030011","臂铠":"21040011","音感仪":"21050011"})[c.weapon];
+  return id && typeof WEAPON_PORTRAITS!=="undefined" ? WEAPON_PORTRAITS[id] : null;
+}
+function weaponPlaceholder(c){
+  const fallback=({"长刃":"broadblade","迅刀":"sword","佩枪":"pistols","臂铠":"gauntlets","音感仪":"rectifier"})[c.weapon]||"arsenal";
+  return `<img class="weapon-placeholder" src="${weaponSymbol(c)||'assets/ui/equipment/'+fallback+'.svg'}" alt="" draggable="false">`;
 }
 function roleWeaponStrip(team,c){
   const cfg=roleConfigOf(team,c.id),w=cfg.weapon;
-  return `<div class="weapon-mini" title="${esc(w.name||"未选择武器")}"><span class="weapon-mini-art">${w.icon?`<img src="${esc(w.icon)}" alt="" loading="lazy">`:'<span class="weapon-placeholder">◇</span>'}<b>${w.id?(cfg.refinement??"—"):"—"}</b></span><span>${esc(w.name||"未选择武器")}</span></div>`;
+  return `<div class="weapon-mini${w.icon?"":" unequipped"}" title="${esc(w.name||"未选择武器")}"><span class="weapon-mini-art">${w.icon?`<img src="${esc(w.icon)}" alt="" loading="lazy">`:weaponPlaceholder(c)}${w.id && cfg.refinement!=null?`<b>${cfg.refinement}</b>`:""}</span><span>${esc(w.name||"未选择武器")}</span></div>`;
 }
 function roleSetConfig(key,value){
   if(!ROLE_DIALOG) return;
@@ -227,7 +243,7 @@ function roleLevelControl(key,title,value,min,max,disabled=false){
 }
 function roleWeaponPickerHTML(c,cfg,weapons){
   const open=!!ROLE_DIALOG.weaponPicker,w=cfg.weapon;
-  const image=(weapon)=>{const icon=typeof WEAPON_PORTRAITS!=="undefined"?WEAPON_PORTRAITS[weapon.id]||weapon.icon:weapon.icon;return icon?`<img src="${esc(icon)}" alt="" loading="lazy">`:'<span aria-hidden="true">◇</span>';};
+  const image=(weapon)=>{const icon=typeof WEAPON_PORTRAITS!=="undefined"?WEAPON_PORTRAITS[weapon.id]||weapon.icon:weapon.icon;return icon?`<img src="${esc(icon)}" alt="" loading="lazy">`:weaponPlaceholder(c);};
   return `<section class="role-weapon-select wide"><div class="role-weapon-heading"><span>武器 · ${esc(c.weapon)}</span><small>仅显示适用武器</small></div>
     <button type="button" class="role-weapon-trigger" id="roleWeaponPicker" aria-expanded="${open}" aria-controls="roleWeaponCatalog"><span class="role-weapon-current-art">${image(w)}</span><span class="role-weapon-current-copy"><b>${esc(w.name||"未选择武器")}</b><small>${w.id?"★".repeat(w.rank||0)+" · 点击更换":"打开武器图鉴"}</small></span><span class="role-weapon-chevron">${open?"▴":"▾"}</span></button>
     ${open?`<div class="role-weapon-catalog" id="roleWeaponCatalog"><div class="role-weapon-tools"><input id="roleWeaponSearch" type="search" placeholder="搜索武器名称…" aria-label="搜索武器名称" value="${esc(ROLE_DIALOG.weaponQuery||"")}"><button type="button" class="btn ghost" id="roleWeaponClear">卸下武器</button></div>
@@ -238,7 +254,7 @@ function roleWeaponPickerHTML(c,cfg,weapons){
 function roleConfigHTML(c,cfg,weapons){
   return `<div class="role-config-grid">${roleLevelControl("chain","共鸣链",cfg.chain,0,6)}${roleLevelControl("refinement","武器精炼",cfg.refinement,1,5,!cfg.weapon.id)}${roleWeaponPickerHTML(c,cfg,weapons)}
     <label>武器等级<input data-role-field="weaponLevel" type="number" min="1" max="90" value="${cfg.weaponLevel??""}" placeholder="未设置" ${!cfg.weapon.id?"disabled":""}></label>
-    <div class="role-weapon-preview">${cfg.weapon.icon?`<img src="${esc(cfg.weapon.icon)}" alt="${esc(cfg.weapon.name)}">`:'<span>◇</span>'}<div><b>${esc(cfg.weapon.name||"未选择武器")}</b><small>${cfg.weapon.id?"精炼 "+(cfg.refinement??"—")+" 阶":"配置将显示在队伍与长图中"}</small></div></div></div><p class="role-local-note">手动配置仅用于当前方案与长图。</p><button class="btn" id="roleRestore" ${!cfg.manual?"disabled":""}>恢复账号配置</button>`;
+    <div class="role-weapon-preview">${cfg.weapon.icon?`<img src="${esc(cfg.weapon.icon)}" alt="${esc(cfg.weapon.name)}">`:weaponPlaceholder(c)}<div><b>${esc(cfg.weapon.name||"未选择武器")}</b><small>${cfg.weapon.id?"精炼 "+(cfg.refinement??"—")+" 阶":"配置将显示在队伍与长图中"}</small></div></div></div><p class="role-local-note">手动配置仅用于当前方案与长图。</p><button class="btn" id="roleRestore" ${!cfg.manual?"disabled":""}>恢复账号配置</button>`;
 }
 function bindRoleConfigControls(root){
   root.querySelectorAll('input[type="range"][data-role-field]').forEach(input=>input.oninput=()=>{

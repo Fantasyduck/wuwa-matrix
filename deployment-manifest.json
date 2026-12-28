@@ -1,15 +1,15 @@
 {
   "index.html": {
-    "bytes": 224569,
-    "sha256": "ab253b89541615fd12f44f17fec54330a8f6084731e11c9a2b4a66e4f787413c"
+    "bytes": 227766,
+    "sha256": "3075b04d9f405e27036f48d5fdfc3d5fd6a563bcf83712c605ec061dbe22241f"
   },
   "_headers": {
     "bytes": 144,
     "sha256": "d6f84a90fb471d6f1e11c09a5a7a1a9f3eedeb5129e2d75087578b2fb044c523"
   },
   "data/account_matrix.js": {
-    "bytes": 18022,
-    "sha256": "977f19a5ad4a7e6de7e8f2d370c7d2c2a655ad800bedc3cefd72d61f9f5ba35b"
+    "bytes": 18411,
+    "sha256": "10a6c92aa74e33b9fc0a89650b7765abfcf523f750d172d8e7de8e1119ebee1f"
   },
   "data/bosses.js": {
     "bytes": 15217,
@@ -40,8 +40,8 @@
     "sha256": "1b44c1679760a413d64437f6bfecd677608193e7a71783926fff1912b5447a58"
   },
   "data/cloud_plans.js": {
-    "bytes": 14505,
-    "sha256": "fe84409e3de60fdb30113db1df43c6b6f3c4938da8a56f4b14d6c898f292e2e9"
+    "bytes": 14789,
+    "sha256": "8c7d99216dc4dd73bf2b4b64e6ff1ab2ae9dcdad6111f5f11ae935e78c5708e4"
   },
   "data/echo_portraits.js": {
     "bytes": 7960768,
@@ -56,8 +56,8 @@
     "sha256": "dd49d83d6e9532cfa78e9e43b8df19c19afc190ebe8f3e1b680f99a226a58ef6"
   },
   "data/interface_motion.js": {
-    "bytes": 1809,
-    "sha256": "1a192faa3822b6c5d3fbd8e957c5d57be73d48e2883beaf181e6b9fc143ef92b"
+    "bytes": 1844,
+    "sha256": "7fd69363e913ec0c97bf1e94b129ceb169ff23e4b9c76ce95d289b9a87723041"
   },
   "data/matrix.js": {
     "bytes": 158175,
@@ -83,6 +83,10 @@
     "bytes": 53649,
     "sha256": "7c20bb1f1fc291cbee4b541b7892c90a844d8354c5526aa4f827b113570c5c82"
   },
+  "data/planner.js": {
+    "bytes": 12714,
+    "sha256": "96d444c991026c5e4f88553a03b46686c408b3d0f0c2d346c70c4e85d25008e8"
+  },
   "data/resource_assets.js": {
     "bytes": 383731,
     "sha256": "e46c8bcd882b03af1ee89c6eda77723559554341ffaf16f8e109269c13bf5ca7"
@@ -92,12 +96,12 @@
     "sha256": "86345a44b87fe4c2d46dd883899dcf6a8cd4b617a5d0e74cad63952c677d92c1"
   },
   "data/role_config.js": {
-    "bytes": 24991,
-    "sha256": "0d8d994d441000732ea998a46bb7a92a84324fabd9b462a15ecf494042a64125"
+    "bytes": 26206,
+    "sha256": "689ec68aa3f8ba0faa3c2a3ba323de5685cd2618736c5db52649bf7ffe774c22"
   },
   "data/weapon_archive.js": {
-    "bytes": 2745,
-    "sha256": "b020154f4a71ceefcf8c38d497c906dfbfcd64ede8d29e23d745d7dc9ba9d47a"
+    "bytes": 2788,
+    "sha256": "de13d27d8d1e75221674ce928409a28ee3be3e780a0ddf12fcc80e36b4600fac"
   },
   "data/weapon_details.js": {
     "bytes": 193434,
@@ -108,8 +112,16 @@
     "sha256": "e6b9fd3646f53de49bc2e7b46e273ff8f987b62266b0d4e146eb68cd95ba2fa6"
   },
   "data/workspace_nav.js": {
-    "bytes": 14162,
-    "sha256": "f48076d03098d3e6d2e6826667b80737323445084967a9028cf091e66943d77d"
+    "bytes": 17564,
+    "sha256": "60476c24a3a8758c064be88cf196665b416c330b634349a0693a7ac0d0fb0c68"
+  },
+  "styles/archives.css": {
+    "bytes": 22522,
+    "sha256": "ddbdb4edb186ce24bb89c7d31e34a621ae604c806d96c00adc1c8f52805f7c17"
+  },
+  "styles/battle.css": {
+    "bytes": 6390,
+    "sha256": "c7413f720856b8dacad4b68881abea4d3728c6c42c64ab96d37117f15342b454"
   },
   "styles/boss-view.css": {
     "bytes": 3374,
@@ -131,6 +143,10 @@
     "bytes": 13738,
     "sha256": "505c6a4d9c282b1f3eb1d6e41c0f8bb8ee231dfe60f09f708d27a5bb426c3df8"
   },
+  "styles/planner.css": {
+    "bytes": 26871,
+    "sha256": "932722d372d5cb1f31c34fbcb54c11d1bfc1d892fe7e1df8b596ebf2e1ab2c00"
+  },
   "styles/polish.css": {
     "bytes": 12441,
     "sha256": "40cefe47fd73aacfd41ee6f4bd930de8666fd16fe51528cac3f1151e71635a94"
@@ -140,8 +156,8 @@
     "sha256": "2c5d4a3202143240255135ab642e9e1652217b98d725cdda335562bda4c1c0e3"
   },
   "styles/workspace-nav.css": {
-    "bytes": 28003,
-    "sha256": "e24424fc58a30333a89c5a41a13c5fbdc92b2ed10f7fc4c8176f72ecd84e5c70"
+    "bytes": 27911,
+    "sha256": "3e8e7d23f03fea0cd7b618a2c6f24ab1db7ebbcacc0856691f8e275b61985c89"
   },
   "assets/boss/310000010.webp": {
     "bytes": 28140,
@@ -3023,6 +3039,34 @@
     "bytes": 1580,
     "sha256": "1f777db2e8378e6b7031935f52c235eefbafe476644c27e1f5f826a9f14fa09b"
   },
+  "assets/ui/equipment/arsenal.svg": {
+    "bytes": 560,
+    "sha256": "95fc42efc87677b0e202dcb8e2d723aa36da97267686149d4c87b47b9d2aaef4"
+  },
+  "assets/ui/equipment/augment.svg": {
+    "bytes": 327,
+    "sha256": "1272de7f85900e4fc26baa0fcefa47509b7e8f227dc01a287d012dfa00353635"
+  },
+  "assets/ui/equipment/broadblade.svg": {
+    "bytes": 506,
+    "sha256": "d43070fe3057c2f26160f8d765c387aad900df83ae4c1191caf347d994b2d646"
+  },
+  "assets/ui/equipment/gauntlets.svg": {
+    "bytes": 560,
+    "sha256": "2e137465c44638ff5adcdba7015495ad353b7cf55d4fc8869ef35c1e34b995ca"
+  },
+  "assets/ui/equipment/pistols.svg": {
+    "bytes": 512,
+    "sha256": "2fb5e0a3e0253c1e6de367ef9a73d99c39aba9dba7a6d5a0ea0a68d4f6985e65"
+  },
+  "assets/ui/equipment/rectifier.svg": {
+    "bytes": 564,
+    "sha256": "f4ddcb58890625dea7434476e56169379203cfc05c976029340246361058b9cd"
+  },
+  "assets/ui/equipment/sword.svg": {
+    "bytes": 499,
+    "sha256": "7eba50a4f237ebf586e9bae4f6fd92a2294ae321964b04ec9a3227c67770e37d"
+  },
   "assets/vendor/cloudbase-3.4.8.js": {
     "bytes": 741739,
     "sha256": "3147288420c07cfe412a6c995ce0681ecdc875f88558789626acaed60248abd9"
@@ -3629,6 +3673,6 @@
   },
   "release.json": {
     "bytes": 36,
-    "sha256": "ceb2528fa0a0c8dd93874adbb88f32bf8e19aa6b8eb02626a76ddcbcee4e8ad9"
+    "sha256": "1d2155685742ddc8dd65ed830e583b4d810c43096b443bb0e98bc7f7ad00780d"
   }
 }

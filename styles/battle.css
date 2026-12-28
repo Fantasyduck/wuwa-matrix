@@ -1,0 +1,73 @@
+#colWaves{background:#f1f5f8;container-type:inline-size}
+#colWaves .sum{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(117deg,#101d31,#16505a);padding:18px 20px}
+#battleArt{position:absolute;right:0;top:0;height:100%;width:65%;object-fit:cover;object-position:70% 35%;z-index:-2;opacity:.86;mask-image:linear-gradient(90deg,transparent,#000 50%)}
+#colWaves .sum:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#101d31ef,transparent 80%),linear-gradient(100deg,#101d3188,transparent),repeating-linear-gradient(116deg,#ffffff08 0 1px,transparent 1px 19px)}
+.battle-label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:2px;color:#96f4e2}
+#battleStage{color:#e7f1f8;font-size:11px;letter-spacing:1px;border-left:1px solid #ffffff60;padding-left:10px}
+#colWaves .sum-total{margin:9px 0;gap:5px 12px}
+#colWaves .sum-total #totalScore{font:italic 800 clamp(34px,8cqw,48px)/1.12 var(--font-number);letter-spacing:-1px}
+#colWaves .sum-total #tierHint{margin-left:0;color:#ffe6ae;background:#142236aa;line-height:1.45}
+#colWaves.empty-run #tierHint,#colWaves.empty-run .tier-track{display:none}
+.tier-track{height:4px;background:#ffffff36;border-radius:4px;overflow:hidden}
+.tier-track i{display:block;height:100%;background:linear-gradient(90deg,#56dfcf,#f6d797);transition:width .45s}
+#colWaves .sum-row{border:0;margin:12px 0 0;padding:0}
+#colWaves .stat+.stat{border-left:1px solid #ffffff30;padding-left:14px}
+#colWaves .stat{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#colWaves .stat b{display:block;margin-top:4px;color:#fff}
+#battleTabs,.battle-switch{display:flex;align-items:center;background:white;gap:4px}
+#battleTabs{position:sticky;top:0;z-index:5;box-shadow:0 2px 9px #2538510d;gap:0}
+#battleTabs button,.battle-switch button,#startScore{border:0;background:transparent;font:600 14px var(--font-body);color:#526780;cursor:pointer;padding:13px 4px}
+#battleTabs button{flex:1}
+#battleTabs:after{content:"";position:absolute;bottom:0;width:21.33%;left:6%;height:3px;background:#10877e;border-radius:3px;transition:transform .25s}
+#colWaves[data-pane=rank] #battleTabs:after{transform:translateX(156.25%)}
+#colWaves[data-pane=intel] #battleTabs:after{transform:translateX(312.5%)}
+#battleTabs button:is(:hover,[aria-pressed=true]){color:#006e67;background:#eef9f7}
+#colWaves:not([data-pane=battle])>:is(#activeBattle,#bloodSwitch,#battleStart,#hpOverviewSection,.col-head,.col-body),
+#colWaves:not([data-pane=rank]) #contribution,#colWaves:not([data-pane=intel]) :is(#battleIntel,#battleSettings),
+#colWaves:not(.empty-run) #battleStart,#colWaves.empty-run>:is(#activeBattle,#bloodSwitch,#hpOverviewSection,.col-head,.col-body),
+#colWaves[data-view=round]>:is(.col-head,.col-body),#colWaves[data-view=wave] #hpOverviewSection,
+#colWaves :is(#hpOverviewSection,#contribution,#battleIntel)>summary{display:none!important}
+#battleStart,#colWaves #activeBattle,#colWaves #contribution,#colWaves #battleIntel,#colWaves #battleSettings,#colWaves #hpOverviewSection,#bloodSwitch{margin:12px 12px 0;background:#fff;border:1px solid #dfe8ee;border-radius:15px;box-shadow:0 4px 16px #1b405205}
+#battleStart{padding:32px 10px;text-align:center;background:radial-gradient(ellipse at top,#e0f4ef,white 70%);color:#1a3148}
+#enemyLine{display:flex;justify-content:center;gap:5px;align-items:center;margin-bottom:20px}
+#enemyLine img{width:min(15%,65px);aspect-ratio:1;object-fit:cover;object-position:75%;border-radius:50%;background:#d1e6eb;border:2px solid white;box-shadow:0 4px 10px #11294224}
+#enemyLine img:nth-child(3){width:min(18%,78px)}
+#battleStart strong{font-size:19px}
+#battleStart p{font-size:13px;line-height:1.7;color:#52687f;margin:8px 0 18px}
+#startScore{background:#096f68;color:white;padding:10px 20px;border-radius:10px}
+#startScore:hover{background:#085e59}
+.squad,.squad-data{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.squad>div{display:flex;padding-left:6px}
+.squad img{width:36px;height:36px;border-radius:50%;background:#e8eef7;border:2px solid white;margin-left:-6px}
+.squad b{margin-left:auto;color:#096a63;font:700 18px var(--font-number)}
+.squad-data{justify-content:space-between;font-size:12px;color:#57697d;margin:10px 0 14px}
+.squad-data b{color:#162f47;font:700 14px var(--font-number)}
+#colWaves #activeBattle{max-height:none;overflow:visible}
+#activeBattle .boss-wave-card .wave-boss-backdrop,.inline-battle .boss-wave-card .wave-boss-backdrop{opacity:.9;object-position:80% 38%}
+.layout .boss-wave-card .hp .damage-mine{box-shadow:inset 0 1px #fff7,0 0 6px #2355a944;filter:saturate(1.3)}
+.battle-switch{padding:12px;font-size:14px}
+.battle-switch b{margin-right:auto}
+.battle-switch button{padding:6px 10px;border-radius:8px;font-size:13px}
+.battle-switch button[aria-pressed=true]{background:#dff3ef;color:#086860}
+#colWaves #hpOverviewSection{margin-top:0;border-top:0;border-radius:0 0 15px 15px}
+#colWaves #bloodSwitch{border-radius:15px 15px 0 0;border-bottom:none;scroll-margin-top:54px}
+#colWaves>.col-head,#colWaves>.col-body{margin-inline:12px;background:white}
+#colWaves>.col-body{border-radius:0 0 15px 15px;overflow:visible}
+#colWaves #contrib{background:transparent}
+#colWaves #contrib .row{flex-wrap:wrap;background:#f4f8fa;border:0;color:#20354a;padding:12px;border-radius:10px}
+#colWaves #contrib .row :is(.nm,.sc){color:#183249;font-size:14px}
+.share{display:flex;flex-basis:100%;align-items:center;gap:8px;font-size:12px;color:#496078}
+.share i{flex:1;height:6px;background:linear-gradient(90deg,var(--team) var(--share),#dfe7eb var(--share));border-radius:6px}
+#colWaves #contribution,#colWaves #battleSettings{overflow:hidden}
+#colWaves:after{content:"";display:block;min-height:18px}
+@media(prefers-reduced-motion:no-preference){
+ .layout .boss-wave-card .damage-mine{animation:damage-fill .42s ease-out;transform-origin:left}
+ @keyframes damage-fill{from{transform:scaleX(.1);opacity:.4}}
+}
+@media(prefers-reduced-motion:reduce){#battleTabs:after,.tier-track i{transition:none}}
+@container(max-width:400px){
+ #colWaves .stat b{font-size:16px}
+ .share{font-size:11px;gap:4px}
+ .battle-switch button{padding:7px}
+}
+@media(max-width:767px){#battleStart,#bloodSwitch{scroll-margin-top:140px}#battleTabs{position:relative}}
