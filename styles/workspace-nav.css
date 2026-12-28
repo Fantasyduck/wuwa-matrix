@@ -21,3 +21,24 @@ body[data-workspace=character]>.layout{display:none}body[data-workspace=characte
 @media(prefers-reduced-motion:reduce){.boss-wave-card .seg,.refinement-steps button{transition:none}}
 /* Readable task typography: category, objective and points have separate columns. */
 .period-tasks>summary{font:600 14px/1.5 var(--font-body);letter-spacing:.3px;color:#67527e;padding:13px 15px}.period-tasks .tasklist{padding:10px 2px 7px;gap:0}.period-tasks .tasklist .t{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:start;column-gap:12px;padding:11px 10px;font:400 13px/1.85 var(--font-body);color:#5e5b70;border-bottom:1px solid #ddd4e556}.period-tasks .tasklist .t:last-child{border-bottom:0}.period-tasks .tasklist .task-kind{font:600 11px/1.6 var(--font-body);letter-spacing:.5px;text-align:center;border-radius:6px;padding:3px 4px;margin-top:1px;background:#e5eaf2;color:#607591}.period-tasks .tasklist .task-challenge .task-kind{background:#eee3f2;color:#8e6b9d}.task-description{min-width:0;overflow-wrap:anywhere}.task-points{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font:600 13px/1.85 var(--font-body);font-variant-numeric:tabular-nums;color:#9b8059;padding-left:5px}.task-points small{font-size:11px;color:#baa077}@media(max-width:599px){.period-tasks .tasklist .t{font-size:12px;column-gap:9px;padding:10px 5px;grid-template-columns:36px minmax(0,1fr) auto}.period-tasks .tasklist .task-kind{font-size:10px}.task-points{font-size:12px}.period-tasks>summary{font-size:13px}}
+
+.wave-reference[hidden]{display:none}
+.wave-reference{margin:0 0 20px;background:#ffffffa8;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:18px;color:#383559;overflow:hidden;box-shadow:0 8px 28px #42396a0a}
+.wave-reference summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15px;color:#514281}
+.wave-reference summary span{float:right;color:#6752a6;font:600 13px/1.7 var(--font-ui,sans-serif);font-variant-numeric:tabular-nums}
+.wave-reference p{font-size:12px;margin:0 20px 12px;color:#646079}
+.wave-reference-scroll{max-height:54vh;overflow:auto;overscroll-behavior:contain}
+.wave-reference table{width:100%;border-spacing:0;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wave-reference :is(th,td){padding:10px 16px;text-align:right;border-bottom:1px solid #7666a516}
+.wave-reference :is(th,td):nth-child(-n+2){text-align:left}
+.wave-reference thead th{position:sticky;top:0;background:#eae7f6;color:#544d71;z-index:1}
+.wave-reference .is-chest{background:#f8ead991;color:#8b5323;font-weight:700}
+.wave-reference tbody tr:hover{background:#ddd6ff77}
+@media(max-width:650px){
+ .wave-reference summary{padding:12px 14px}
+ .wave-reference summary span{float:none;display:block;padding-left:16px;font-size:12px}
+ .wave-reference p{margin:0 14px 10px;line-height:1.6}
+ .wave-reference :is(th,td){padding:9px;font-size:12px}
+ .wave-reference th:first-child{position:sticky;left:0;background:#f1eef9}
+ .wave-reference thead th:first-child{z-index:2;background:#eae7f6}
+}

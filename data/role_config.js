@@ -1,6 +1,6 @@
 /* 角色配置与库街区详情。只存规范化后的游戏数据，不保存原始响应或临时访问令牌。 */
 const ROLE_DETAIL_KEY = "wuwa-role-details-v1";
-const ROLE_WEAPONS = Object.fromEntries((typeof WEAPONS!=="undefined" ? WEAPONS : []).map(w=>[w.id,w]));
+const ROLE_WEAPONS = Object.fromEntries((typeof WEAPONS!=="undefined" ? WEAPONS : []).filter(w=>typeof WEAPON_DETAILS==="undefined" || !WEAPON_DETAILS[w.id]?.skin).map(w=>[w.id,w]));
 let ROLE_CACHE = {account:"",roles:{}};
 let ROLE_SESSION = 0;
 const ROLE_PENDING = new Map(), ROLE_ERRORS = new Map();

@@ -6,10 +6,23 @@
   let active='planner',collapsed=false,atlasObserver=null,libraryKind='character',dialogFocus=null,filterValue='',rarityValue='';
   const scrolls={planner:0,library:0,personal:0,boss:0,character:0},routes={planner:'#planner',library:'#library',personal:'#personal',boss:'#boss-info'};
   const animate=el=>{if(!reduced.matches&&el?.animate)el.animate([{opacity:.35,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});};
+  function renderWaveReference(stage){
+    const panel=document.getElementById('waveReference');
+    const rounds=realTableForStage(stage)?.singularity?.rounds||[];
+    const last=rounds.at(-1)?.waves.at(-1);
+    panel.hidden=!last || !Number.isFinite(last.totalScore);
+    if(panel.hidden){panel.open=false;return;}
+    const names=new Map(stage.waves.map(b=>[b.id,b.name]));
+    document.getElementById('waveReferenceTotal').textContent=rounds.length+' 轮 · '+last.wave+' 波 · '+fmt(last.totalScore)+' 分';
+    document.getElementById('waveReferenceRows').innerHTML=rounds.map(r=>r.waves.map(w=>
+      `<tr class="${w.chest?'is-chest':''}"><th scope="row">R${r.round} · ${w.wave}</th><td>${esc(names.get(w.enemies[0].wid))}</td><td>${fmt(w.hp)}</td><td>${fmt(w.totalHp)}</td><td>${fmt(w.score)}</td><td>${fmt(w.totalScore)}</td></tr>`
+    ).join('')).join('');
+  }
   window.renderBossAtlas=()=>{
     const stage=MX_STAGES[String(state.stageId)],seen=new Set();
     const bosses=(stage?.waves||[]).filter(b=>{const key=String(b.monsterId);if(seen.has(key))return false;seen.add(key);return true;});
     document.getElementById('bossAtlasPeriod').textContent=state.period.label||stage?.name||'';
+    renderWaveReference(stage);
     document.getElementById('bossAtlasRows').innerHTML=bosses.map((b,index)=>{
       const entry=typeof MATRIX_BOSS_DETAILS!=='undefined'?MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(b.id)]:null;
       const valid=entry && String(entry.monsterId)===String(b.monsterId);
