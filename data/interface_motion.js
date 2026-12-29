@@ -27,6 +27,7 @@
   });
   observer.observe(box,{childList:true});
   // 响应式布局变化后重新记录位置，避免下次编队误用旧的纵向坐标。
+  box.addEventListener('densitychange',()=>{positions=snapshot();});
   window.addEventListener('resize',()=>{positions=snapshot();},{passive:true});
   reduced.addEventListener?.('change',()=>{
     if(reduced.matches)box.querySelectorAll('.team').forEach(card=>card.getAnimations?.().forEach(a=>a.cancel()));

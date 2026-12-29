@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="matrix-release" content="ad7b8ebf46cbcc48">
-<meta name="matrix-sdk-version" content="3147288420c07cfe">
+<meta name="theme-color" content="#161925">
+<meta name="matrix-release" content="19015113de5ba418">
 <script>
 /* Kept inline so an older HTML entry can discover a new release independently of cached JS. */
 (()=>{
@@ -103,33 +103,9 @@ header{
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.busy{opacity:.6;pointer-events:none}
 
-/* ---------- 布局 ---------- */
-.layout{
-  /* 中栏只需要「放得下队伍卡片」的宽度；多出来的空间交给左右两栏吸收，
-     这样队伍卡片右侧不会再出现一大片空白（以前中栏是 1fr、卡片却卡在 700px）。 */
-  display:grid;grid-template-columns:minmax(288px,1fr) minmax(400px,432px) minmax(456px,1.25fr);gap:14px;
-  padding:14px;align-items:start;max-width:1780px;margin:0 auto;
-}
-@media (max-width:1620px){ .layout{grid-template-columns:minmax(264px,.94fr) minmax(392px,424px) minmax(430px,1.14fr)} }
-/* 中屏（900–1359px）：改为「编队 + 结果」两栏，共鸣者库收成可开合的抽屉 */
-@media (max-width:1359px){
-  .layout{grid-template-columns:minmax(0,1fr) minmax(348px,404px)}
-  #btnPoolOpen{display:inline-flex}
-  #colPool{
-    position:fixed;top:0;left:0;bottom:0;z-index:120;width:min(342px,88vw);max-height:none;
-    border-radius:0 var(--r) var(--r) 0;transform:translateX(-104%);
-    transition:transform .24s cubic-bezier(.2,.8,.3,1);box-shadow:18px 0 46px rgba(24,32,64,.22);
-  }
-  #colPool.open{transform:none}
-  #poolScrim{position:fixed;inset:0;z-index:110;background:rgba(15,23,42,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-  #poolScrim[hidden]{display:none}
-}
-@media (min-width:1360px){ #btnPoolOpen{display:none} #poolScrim{display:none} }
-/* 手机（<900px）：单列，编队在前、结果在后；页头压缩，次要操作收进「更多」 */
+/* 编排页的选人抽屉和战局总览在独立图层显示。 */
 @media (max-width:899px){
-  .layout{display:flex;flex-direction:column;gap:12px;padding:10px}
   .col{max-height:none!important}
-  #colTeams{order:1} #colWaves{order:2}
   header{padding:8px 12px;gap:10px}
   .brand small{display:none}
   .hbtns{width:100%;justify-content:flex-start}
@@ -152,7 +128,7 @@ header{
    避免下半部分被 max-height 裁掉，也让「悬停队伍 → 跳转轮次」能真正滚到位。 */
 #colWaves{overflow-y:auto;overflow-x:hidden}
 #colWaves>.col-body{overflow:visible;flex:0 0 auto}
-#colWaves>.col-head{position:sticky;top:0;z-index:6}
+#colWaves>.col-head{position:static;z-index:auto}
 .col-foot{border-top:1px solid var(--border);padding:9px 11px;background:var(--panel-2)}
 
 /* ---------- 筛选 ---------- */
@@ -198,66 +174,7 @@ header{
 .unit.dragging{opacity:.4}
 .unit .ph{display:grid;place-items:center;height:100%;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(135deg,#6b7690,#4e5768)}
 
-/* ---------- 队伍 ---------- */
-.teams{display:flex;flex-direction:column;gap:10px}
-.team{
-  border:1px solid var(--border);border-radius:12px;background:var(--panel-2);overflow:hidden;width:100%;
-  transition:transform .18s cubic-bezier(.2,.8,.3,1), box-shadow .18s, border-color .18s;
-}
-.team:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(24,32,64,.13);border-color:#c6d0ff}
-.team.drop-on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.team.disabled{opacity:.5}
-/* 鼠标悬停/点击某队时，该队与右侧预览的联动高亮 */
-.team.focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft), 0 12px 28px rgba(24,32,64,.16)}
-.team.focus .team-top{background:linear-gradient(#f4f6ff,#fff)}
-.team-foot{cursor:pointer}
-.team-foot:hover{background:var(--accent-soft)}
-.team-foot .open-hint{font-size:10px;color:var(--faint);font-weight:700;white-space:nowrap}
-.team-top{
-  display:flex;align-items:center;gap:8px;padding:8px 10px;background:#fff;border-bottom:1px solid var(--border);
-}
-.grip{cursor:grab;color:var(--faint);font-size:15px;line-height:1;padding:0 2px;user-select:none}
-.grip:active{cursor:grabbing}
-.team-name{border:0;background:transparent;font-weight:700;font-size:13px;width:150px;outline:none;padding:2px 3px;border-radius:6px}
-.team-name:focus{background:var(--accent-soft)}
-.team-seq{
-  font-size:11px;font-weight:700;color:#fff;border-radius:7px;padding:2px 8px;letter-spacing:.4px;white-space:nowrap;
-}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
-.slot{
-  position:relative;border:1.5px dashed var(--border-2);border-radius:10px;aspect-ratio:1/1;background:#fff;
-  display:grid;place-items:center;overflow:hidden;transition:.14s;cursor:pointer;
-}
-.slot:hover{border-color:var(--accent);background:var(--accent-soft)}
-.slot.filled{border-style:solid;border-color:var(--border)}
-.slot.drop-on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 3px var(--accent-soft)}
-.slot img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.slot .empty{font-size:11px;color:var(--faint);font-weight:600}
-.slot .nm{
-  position:absolute;left:0;right:0;bottom:0;padding:9px 3px 3px;font-size:10.5px;text-align:center;color:#fff;font-weight:600;
-  text-shadow:0 1px 3px rgba(0,0,0,.75);background:linear-gradient(transparent,rgba(8,12,26,.82));
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.slot .el{position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
-.slot .del{
-  position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;border:0;background:rgba(18,24,44,.75);color:#fff;
-  font-size:11px;line-height:17px;text-align:center;padding:0;opacity:0;transition:.14s;
-}
-.slot:hover .del{opacity:1}
-.slot .ph{display:grid;place-items:center;height:100%;width:100%;font-size:20px;font-weight:800;color:#fff}
-.slot .rk{position:absolute;bottom:0;right:0;font-size:9px;font-weight:800;background:rgba(18,24,44,.7);color:#fff;padding:1px 4px;border-top-left-radius:6px}
-.team-meta{display:flex;align-items:center;gap:8px;padding:0 10px 9px;flex-wrap:wrap}
-.team-meta label{font-size:11px;color:var(--muted);font-weight:600}
-.mini{
-  border:1px solid var(--border-2);background:#fff;border-radius:7px;padding:3px 7px;font-size:11.5px;font-weight:600;
-  outline:none;max-width:170px;
-}
-.mini:focus{border-color:var(--accent)}
-.step{display:flex;align-items:center;gap:0;border:1px solid var(--border-2);border-radius:8px;overflow:hidden;background:#fff}
-.step button{border:0;background:transparent;width:22px;height:24px;font-weight:800;color:var(--muted);padding:0;font-size:13px}
-.step button:hover{background:var(--accent-soft);color:var(--accent)}
-.step span{min-width:44px;text-align:center;font-size:11.5px;font-weight:700;color:var(--text);padding:0 3px}
-.step span small{font-weight:600;color:var(--faint);font-size:10px}
+/* 队伍贡献与情报标签 */
 .tag{font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .tag.cross{background:#efe9ff;color:#6d47d9}
 .tag.cover{background:var(--accent-soft);color:var(--accent)}
@@ -265,18 +182,6 @@ header{
 .tag.bad{background:#fdeaee;color:var(--bad)}
 .tag.ok{background:#e3f6ef;color:var(--ok)}
 .tag.mute{background:#eef0f5;color:var(--muted)}
-.team-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;
-  border-top:1px solid var(--border);background:#fff;font-size:11.5px;
-}
-.team-score{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-.team-circ{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.addbtn{
-  border:1.5px dashed var(--border-2);background:#fbfcff;border-radius:11px;padding:10px;color:var(--muted);font-weight:700;
-  font-size:12.5px;width:100%;transition:.15s;
-}
-.addbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-
 /* ---------- 队伍得分预览 ---------- */
 .tprev{margin:0 10px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden}
 .tprev-head{display:flex;align-items:center;gap:6px;padding:6px 9px;background:#fbfcff;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted)}
@@ -393,7 +298,7 @@ header{
   font-size:11px;font-weight:800;color:#fff;background:#5b6b8c;border-radius:6px;padding:2px 7px;white-space:nowrap;
 }
 .wave-mult{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 7px}
-.wave-mult.hp{color:#b1650a;background:#fdf3e2}
+.wave-mult.source-badge{color:#845208;background:#fdf3e2}
 .wave-mult.real{color:#0b7a5c;background:#e2f5ee}
 .wave-owner{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;white-space:nowrap}
 .wave-enemies{display:flex;gap:7px;padding:8px 9px;flex-wrap:wrap;min-height:54px}
@@ -415,7 +320,6 @@ header{
   position:absolute;top:0;left:0;font-size:8.5px;font-weight:800;color:#fff;border-bottom-right-radius:7px;
   padding:1px 4px;display:flex;gap:2px;
 }
-.eSlot .res s{text-decoration:none;padding:0 2px;border-radius:3px}
 .eSlot .del{
   position:absolute;top:0;right:0;width:15px;height:15px;border-radius:0 0 0 7px;border:0;background:rgba(18,24,44,.75);
   color:#fff;font-size:10px;line-height:15px;text-align:center;padding:0;opacity:0;transition:.14s;
@@ -560,10 +464,6 @@ details.sec>summary:hover{color:var(--accent)}
 .col-head h2{font-size:15px}
 .col-head .cnt{font-size:11.5px}
 details.sec>summary{font-size:13.5px}
-.team-name{font-size:14.5px}
-.team-seq{font-size:11.5px}
-.team-foot{font-size:12px}
-.team-circ{font-size:11.5px}
 .sum-total b{font-size:34px}
 .stat b{font-size:19px}
 .stat i{font-size:11.5px}
@@ -592,8 +492,6 @@ details.sec>summary{font-size:13.5px}
 .tpop-title{font-size:15px}
 .tpop-sec{font-size:11.5px}
 .tpop-cross span{font-size:10.5px}
-.team-foot .open-hint{font-size:10.5px}
-.slot .empty{font-size:11.5px}
 
 /* ---------- 2. 积分摘要：局部深色，成为最醒目的结果区 ---------- */
 .sum{
@@ -622,13 +520,6 @@ details.sec>summary{font-size:13.5px}
 .sum .empty-note{color:var(--on-emphasis-2)}
 .sum .dot{box-shadow:0 0 0 2px rgba(255,255,255,.28)}
 
-/* ---------- 3. 队伍卡片：头像限高，不再随列宽膨胀 ---------- */
-.slots{grid-template-columns:repeat(3,minmax(0,128px));justify-content:center}
-.team.disabled{opacity:.78}
-.team.disabled .slots{filter:grayscale(.5)}
-.team.disabled .team-top{background:var(--panel-2)}
-.team-foot{justify-content:space-between}
-
 /* ---------- 4. 角色库：持续选中反馈 + 空槽就绪提示 ---------- */
 .unit.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 8px 20px rgba(24,32,64,.18)}
 .unit.sel .el{display:none}
@@ -637,15 +528,11 @@ details.sec>summary{font-size:13.5px}
   background:var(--accent);color:#fff;font-size:11px;font-weight:800;line-height:17px;text-align:center;
   box-shadow:0 1px 4px rgba(0,0,0,.35);
 }
-@keyframes slotPulse{from{box-shadow:0 0 0 0 rgba(74,99,231,0)}to{box-shadow:0 0 0 3px rgba(74,99,231,.18)}}
-.slot.armed{border-style:solid;border-color:var(--accent);background:var(--accent-soft);animation:slotPulse 1.1s ease-in-out infinite alternate}
-
 /* ---------- 5. 血条总览：标出当前展开（定位）到的轮次 ---------- */
 .rrow.on{background:#eef2ff;box-shadow:inset 0 0 0 1px #c6d0ff}
 
 /* ---------- 6. 触屏：删除入口常显，别只靠 hover ---------- */
 @media (hover:none){
-  .slot .del{opacity:1}
   .eSlot .del{opacity:1}
 }
 
@@ -725,20 +612,9 @@ input.field,.mini,select.mini,input[type=number]{transition:border-color .2s var
 input.field:focus,.mini:focus,select.mini:focus,input[type=number]:focus{
   border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
 
-/* 3. 队伍卡：队色描边（--tc 由 renderTeams 内联）+ 抬升 */
-.team{position:relative;transition:transform .22s var(--ease),box-shadow .24s var(--ease),border-color .24s var(--ease)}
-.team::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
-  background:var(--tc,var(--accent));opacity:.0;transition:opacity .24s var(--ease),top .24s var(--ease),bottom .24s var(--ease)}
-.team:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:var(--border-2)}
-.team:hover::after{opacity:.95;top:9px;bottom:9px}
-.team.focus{box-shadow:0 0 0 2px var(--tc,var(--accent)),var(--shadow-2);border-color:transparent}
-.team.focus::after{opacity:1}
-
 /* 4. 角色头像：悬停轻微放大 + 队色/描边层次（不涉及 .hp） */
 #pool .unit{transition:transform .18s var(--ease),box-shadow .22s var(--ease),border-color .2s var(--ease),opacity .22s var(--ease),filter .22s var(--ease)}
 #pool .unit:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px rgba(24,32,64,.18);z-index:2}
-.slot .unit{transition:transform .18s var(--ease)}
-.slot:hover{border-color:var(--border-2)}
 
 /* 5. 波次行 / 轮次组头 / 总览行：悬停有反馈，但不动血条本身 */
 .wrow{transition:background .18s var(--ease)}
@@ -763,12 +639,6 @@ body.reveal .col{animation:riseIn .52s var(--ease) both}
 body.reveal .col:nth-child(1){animation-delay:.02s}
 body.reveal .col:nth-child(2){animation-delay:.09s}
 body.reveal .col:nth-child(3){animation-delay:.16s}
-body.reveal .teams .team{animation:riseIn .44s var(--ease) both}
-body.reveal .teams .team:nth-child(1){animation-delay:.24s}
-body.reveal .teams .team:nth-child(2){animation-delay:.30s}
-body.reveal .teams .team:nth-child(3){animation-delay:.36s}
-body.reveal .teams .team:nth-child(4){animation-delay:.42s}
-body.reveal .teams .team:nth-child(n+5){animation-delay:.47s}
 body.reveal .sum{animation:riseIn .5s var(--ease) .22s both}
 body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 
@@ -779,29 +649,38 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
   body.reveal .col,body.reveal .teams .team,body.reveal .sum,body.reveal header,body.reveal .roundgroup{animation:none!important}
 }
 </style>
-<link rel="stylesheet" href="styles/polish.css?v=40cefe47fd73aacf">
+<link rel="stylesheet" href="styles/polish.css?v=efb515cc029d6ee2">
 <link rel="stylesheet" href="styles/role-material.css?v=2c5d4a3202143240">
 <link rel="stylesheet" href="styles/echo-score.css?v=9cafa0b758605bec">
 <link rel="stylesheet" href="styles/boss-view.css?v=11159bd749b5657b">
 <link rel="stylesheet" href="styles/buff-picker.css?v=54cabcacf5533d70">
-<link rel="stylesheet" href="styles/matrix-panel.css?v=505c6a4d9c282b1f">
-<link rel="stylesheet" href="styles/interface.css?v=4ffcaa167303725b">
-<link rel="stylesheet" href="styles/workspace-nav.css?v=3e8e7d23f03fea0c">
-<link rel="stylesheet" href="styles/planner.css?v=932722d372d5cb1f">
-<link rel="stylesheet" href="styles/archives.css?v=ddbdb4edb186ce24">
-<link rel="stylesheet" href="styles/battle.css?v=c7413f720856b8da">
+<link rel="stylesheet" href="styles/matrix-panel.css?v=e0610f280449c499">
+<link rel="stylesheet" href="styles/interface.css?v=503a49979a1febc5">
+<link rel="stylesheet" href="styles/workspace-nav.css?v=2a61b8eb1db82570">
+<link rel="stylesheet" href="styles/planner.css?v=5eef8872a376386e">
+<link rel="stylesheet" href="styles/archives.css?v=b9c8e2ba2f98b4a3">
+<link rel="stylesheet" href="styles/battle.css?v=ead6a461d550abea">
+<link rel="stylesheet" href="styles/dialog-finish.css?v=97bc82141a14c220">
+<link rel="stylesheet" href="styles/halo.css?v=2925641d0fa64b49">
+<link rel="stylesheet" href="styles/halo-rail.css?v=632b99e207c40fbf">
+<link rel="stylesheet" href="styles/halo-battle.css?v=1765d6a2a651621a">
+<link rel="stylesheet" href="styles/night.css?v=dc2cbed246ea6843">
+<link rel="stylesheet" href="styles/night-library.css?v=4e0b01601d60f64b">
+<link rel="stylesheet" href="styles/night-personal.css?v=94aecb5d14477b17">
+<link rel="stylesheet" href="styles/profile-finish.css?v=3351ff421f6964a2">
+<link rel="stylesheet" href="styles/night-dialogs.css?v=53d91abd2d792db3">
 </head>
-<body>
+<body class="halo-mode" data-workspace="planner">
 
 <header>
   <div class="brand">
     <div class="mark matrix-mark"><img src="assets/matrix/matrix-emblem.webp" alt="终焉矩阵" width="32" height="32"></div>
-    <div>终焉矩阵 · 队伍排布器<small id="verHint">数据 4.0</small></div>
+    <div>终焉矩阵<span class="brand-suffix"> · 队伍排布器</span><small id="verHint">数据 4.0</small></div>
   </div>
   <div id="tabs" class="tabs"><span class="mode-only">奇点扩张</span></div>
   <div class="spacer"></div>
   <div class="hbtns">
-    <details id="planMenu"><summary>方案 <span>⌄</span></summary><div>
+    <details id="planMenu"><summary>方案 <svg class="ui-icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div>
       <button id="btnImport">导入配置</button><button id="btnExport">导出配置</button>
       <button id="btnClear">重置编排</button>
     </div></details>
@@ -809,18 +688,87 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
   </div>
 </header>
 
-<div class="planner-bookmarks" id="plannerBookmarks"><button type="button" data-bookmark="planner" aria-current="page">编排工作台</button><button type="button" data-bookmark="boss">BOSS 情报 <span>↗</span></button><button type="button" id="bookmarkResults">血线推演</button><div id="periodDock"></div></div>
-<div id="mobileScore"></div>
+<main id="haloStudio" class="or-ui" aria-label="队伍编排">
+  <div class="apphead line spread">
+    <div class="identity">
+      <div id="haloPeriod"></div>
+      <div class="line quick-links">
+        <button id="haloOverview" aria-haspopup="dialog" aria-controls="colWaves"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h18v14H3zM9 5v14m6-14v14"/></svg>战局总览</button>
+        <button id="haloAtlas">BOSS 情报</button>
+      </div>
+    </div>
+    <div id="haloRoute" aria-label="本轮 BOSS"></div>
+    <button class="total line" id="haloTotal" title="查看战局总览" aria-haspopup="dialog" aria-controls="colWaves"><span>最终估计得分</span><strong id="haloPoints">0</strong><span aria-hidden="true">›</span></button>
+  </div>
+  <div class="desk">
+    <aside class="squads">
+      <div class="rail-title line spread">
+        <h2 class="heading"><button type="button" id="haloRosterOpen" aria-haspopup="dialog" aria-controls="haloRoster" title="查看全部队伍并切换">
+          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 5h3m4 0h13M2 12h3m4 0h13M2 19h3m4 0h13"/></svg>上场顺序
+          <span id="haloCount"></span>
+        </button></h2>
+        <button type="button" id="haloLocate" aria-controls="haloRail" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6.5"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/><circle cx="10" cy="10" r="1" fill="currentColor"/></svg>
+          <span></span>
+        </button>
+        <div id="haloMobileProgress"></div>
+        <button id="haloAdd" aria-label="添加队伍" title="添加队伍"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M12 3v18"/></svg></button>
+      </div>
+      <div id="haloRail"></div>
+      <div id="haloProgress"></div>
+    </aside>
+    <section class="focus-stage" aria-label="当前队伍">
+      <div id="haloHero" class="theater">
+        <div class="portraits" id="haloFaces"></div>
+        <div class="bill line spread">
+          <div><small id="haloRank"></small><h3 id="haloName"></h3></div>
+          <div class="dps"><small>120 秒 DPS</small><div><b class="num" id="haloDps">0.00</b> w/s</div></div>
+        </div>
+        <div class="credits" id="haloCredits"></div>
+      </div>
+      <button id="haloStart">＋ 添加第一支队伍</button>
+      <div class="actions" id="haloControls">
+        <div class="adjust">
+          <label class="tiny label" for="haloScore" id="haloScoreLabel">预估得分</label>
+          <button id="haloMinus" aria-label="减少 100 分">−</button>
+          <div class="score-field"><input class="num" type="number" min="0" step="100" inputmode="numeric" id="haloScore" aria-labelledby="haloScoreLabel"><b id="haloAmount" class="num" aria-hidden="true"></b></div>
+          <button id="haloPlus" aria-label="增加 100 分">＋</button>
+        </div>
+        <div class="offense"><small>增幅回路</small><button id="haloBuff" aria-haspopup="dialog"></button></div>
+        <div class="swap">
+          <label class="tiny" title="移至指定顺位">调整顺位<select id="haloPosition" aria-label="移至指定顺位"></select></label>
+          <button id="haloUp" aria-label="上移队伍">↑</button>
+          <button id="haloDown" aria-label="下移队伍">↓</button>
+          <button id="haloMore" title="队伍操作" aria-label="队伍操作" aria-expanded="false" aria-controls="haloOptions"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></button>
+        </div>
+        <div id="haloOptions" hidden>
+          <label class="move-to">调整顺位<select id="haloMovePosition" aria-label="移至指定顺位"></select></label>
+          <button id="haloMath">得分明细</button>
+          <button id="haloToggle"></button>
+          <button id="haloRemove">删除队伍</button>
+        </div>
+        <svg class="spark" aria-hidden="true" viewBox="0 0 12 18" fill="currentColor"><path d="M6 0Q6 7 12 9Q6 11 6 18Q6 11 0 9Q6 7 6 0"/></svg>
+      </div>
+      <div id="haloFlags" role="status"></div>
+      <div id="haloBlood"></div>
+    </section>
+  </div>
+</main>
+<dialog id="haloRoster" aria-labelledby="haloRosterTitle">
+  <div class="roster-title">
+    <div><h2 id="haloRosterTitle">切换队伍</h2><small></small></div>
+    <button type="button" aria-label="关闭队伍列表" id="haloRosterClose">×</button>
+  </div>
+  <div id="haloRosterRows"></div>
+</dialog>
 <div class="layout">
-
-  <!-- 左：共鸣者库 -->
   <section class="col" id="colPool">
     <div class="col-head">
-      <h2>共鸣者</h2><span class="cnt" id="poolCnt"></span><button id="closePool" aria-label="关闭角色库">✕</button>
+      <h2><svg class="ui-icon i-personal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>共鸣者</h2><span class="cnt" id="poolCnt"></span><button id="closePool" aria-label="关闭角色库">✕</button>
     </div>
     <div class="col-body">
       <div class="pool-tools">
-      <input class="field" id="search" aria-label="搜索共鸣者" placeholder="搜索角色名或英文名">
+      <label class="pool-search"><svg class="ui-icon i-search" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg><input type="search" class="field" id="search" aria-label="搜索共鸣者" placeholder="搜索角色名或英文名"></label>
 
       <div class="chips" id="elChips"></div>
       <div class="chips" id="rankChips"></div>
@@ -832,32 +780,24 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
     </div>
   </section>
 
-  <!-- 中：队伍编排 -->
-  <section class="col" id="colTeams">
-    <div class="col-head">
-      <h2>队伍编排</h2><span class="cnt" id="teamCnt"></span>
-      <div class="spacer" style="flex:1"></div>
-      <span class="cnt" id="modeHint"></span>
-      <button class="btn ghost" id="btnPoolOpen" title="打开共鸣者库，选择角色放入槽位">选人</button>
-      <button class="btn" id="btnAddTeam">＋ 添加队伍</button>
-    </div>
-    <div class="col-body">
-      <div class="teams" id="teams"></div>
+</div>
 
+<div id="reportScrim" hidden></div>
+<section id="colWaves" class="battle-report" role="dialog" aria-modal="true" aria-labelledby="reportTitle" data-pane="battle" data-view="round" hidden>
+    <div class="report-head">
+      <h2 id="reportTitle">战局总览</h2>
+      <button id="reportClose" type="button" aria-label="关闭战局总览">✕</button>
     </div>
-  </section>
-
-  <!-- 右：积分 / 血条 / 波次 / 情报 -->
-  <section class="col" id="colWaves" data-pane="battle" data-view="round">
     <div class="sum">
-      <img id="battleArt" alt=""><div class="battle-label">战局总览 <span id="battleStage"></span></div>
+      <img id="battleArt" alt=""><div class="battle-label"><svg class="ui-icon i-target" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0ZM12 1v4m0 14v4M1 12h4m14 0h4"/></svg>当前战局 <span id="battleStage"></span></div>
       <div class="sum-total"><b id="totalScore">0</b><span>最终估计得分</span><span class="tier" id="tierHint"></span></div>
       <div class="tier-track"><i></i></div>
       <div class="sum-row" id="sumStats"></div>
       </div>
-    <nav id="battleTabs" aria-label="战局面板"><button data-pane="battle">战局推演</button><button data-pane="rank">队伍贡献</button><button data-pane="intel">矩阵情报</button></nav>
-    <section id="battleStart"><div id="enemyLine"></div><strong>等待战局推演</strong><p>填写队伍预估得分，查看命中的 BOSS 和剩余血量。</p><button id="startScore">填写得分 →</button></section>
-    <section id="activeBattle" aria-label="当前队伍命中的敌人"></section>
+    <nav id="battleTabs" aria-label="战局面板">
+      <button data-pane="battle">血线总览</button><button data-pane="rank">队伍贡献</button><button data-pane="intel">矩阵情报</button>
+    </nav>
+    <details class="sec" id="reportTeam"><summary>本队得分明细</summary><div id="reportBreakdown"></div></details>
     <details class="sec" id="contribution" open><summary>全部队伍贡献</summary><div class="battle-switch" id="rankSwitch"><b>贡献排行</b><button data-sort="score">得分</button><button data-sort="damage">伤害</button><button data-sort="dps">DPS</button></div><div class="contrib" id="contrib"></div></details>
 
     <div class="battle-switch" id="bloodSwitch"><b>血线推演</b><button data-view="round">轮次</button><button data-view="wave">逐波</button></div>
@@ -894,15 +834,15 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
         
       </div>
     </details>
-  </section>
-</div>
+</section>
 
 <div id="ghost"></div>
 <section id="bossAtlas" class="boss-atlas" aria-labelledby="bossAtlasTitle" hidden>
-  <div class="atlas-heading"><div><span>MATRIX / INTELLIGENCE</span><h1 id="bossAtlasTitle">当期 BOSS 情报</h1><p id="bossAtlasPeriod"></p></div><button type="button" class="btn ghost" id="bossAtlasBack">返回编排</button></div>
+  <div class="atlas-heading"><div><span>MATRIX / INTELLIGENCE</span><h1 id="bossAtlasTitle">BOSS 情报</h1></div>
+    <p id="bossAtlasPeriod"></p><button type="button" class="btn ghost" id="bossAtlasBack">返回编排</button></div>
   <details id="waveReference" class="wave-reference" hidden>
     <summary>逐波血量与得分 <span id="waveReferenceTotal"></span></summary>
-    <p>宝箱得分已含 1,000 分击破奖励。单波与累计值分别取整。</p>
+    <p>宝箱得分已含 1,000 分击杀奖励。单波与累计值分别取整。</p>
     <div class="wave-reference-scroll" tabindex="0" role="region" aria-label="逐波血量与得分">
       <table><thead><tr><th>轮次</th><th>BOSS</th><th>血量</th><th>累计血量</th><th>得分</th><th>累计得分</th></tr></thead>
       <tbody id="waveReferenceRows"></tbody></table>
@@ -920,15 +860,32 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
   <div class="library-filter-row"><div id="libraryFilter" class="archive-filter-chips" role="group" aria-label="属性或武器类型"></div><div id="libraryRarity" class="archive-filter-chips" role="group" aria-label="稀有度"></div><span id="libraryResultsCount" role="status"></span><button type="button" id="libraryReset">重置筛选</button></div>
   <div id="libraryGrid" class="library-grid"></div><p class="library-source">固定版本资料 · 4.0 · 共鸣者与武器使用项目内置目录，图片随站点保存。</p>
 </section>
-<section id="personalPage" class="personal-page" hidden aria-labelledby="personalTitle"><div class="personal-heading"><span class="page-eyebrow">MY MATRIX　 /　 ACCOUNT</span><h1 id="personalTitle">个人中心</h1><p id="activePlan"></p></div><div class="personal-game"><div id="personalAccountSummary"></div><button type="button" class="btn" id="personalKuro">库街区账号</button></div>    <details class="sec" id="accountMatrixSection" open>
-      <summary>库街区 · 实战矩阵</summary>
+<section id="personalPage" class="personal-page" hidden aria-labelledby="personalTitle">
+  <div class="personal-heading">
+    <h1 id="personalTitle">个人中心</h1>
+    <p id="activePlan"></p>
+  </div>
+  <section class="personal-game" aria-labelledby="personalName">
+    <div class="personal-portrait" aria-hidden="true"></div>
+    <div id="personalAccountSummary"></div>
+    <button type="button" id="personalKuro"></button>
+  </section>
+  <div class="personal-combat">
+    <details id="accountMatrixSection" open>
+      <summary>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
+        <h2>矩阵实战</h2><span>奇点扩张</span>
+      </summary>
       <div id="accountMatrixBody"></div>
-    </details><section class="personal-cloud"><div class="cloud-heading"><h2>云方案</h2><span id="cloudStatus"></span></div><div id="cloudAccountSlot"></div></section></section>
+    </details>
+    <button type="button" class="matrix-sync" id="matrixRead" hidden></button>
+  </div>
+</section>
 <nav id="workspaceNav" class="workspace-nav" aria-label="主导航">
-  <button type="button" data-workspace="library"><span aria-hidden="true">◈</span>图鉴</button>
-  <button type="button" data-workspace="planner" aria-current="page"><span aria-hidden="true">▦</span>编排</button>
-  <button type="button" data-workspace="personal"><span aria-hidden="true">◎</span>个人中心</button>
-  <button type="button" id="workspaceNavHide" aria-label="收起导航" title="收起导航">⌄</button>
+  <button type="button" data-workspace="library"><svg class="ui-icon i-library" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>图鉴</button>
+  <button type="button" data-workspace="planner" aria-current="page"><svg class="ui-icon i-planner" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 17.5h7M17.5 14v7"/></svg>编排</button>
+  <button type="button" data-workspace="personal"><svg class="ui-icon i-personal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>个人中心</button>
+  <button type="button" id="workspaceNavHide" aria-label="收起导航" title="收起导航"><svg class="ui-icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 </nav>
 <section id="characterPage" class="character-page" hidden aria-labelledby="characterPageTitle"><div class="character-breadcrumb"><button type="button" id="characterBack">‹ 返回图鉴</button><span>共鸣者档案</span></div><div id="characterPageBody"></div></section>
 <div id="libraryDialog" class="library-dialog" hidden><section role="dialog" aria-modal="true" aria-labelledby="libraryDialogTitle"><button type="button" id="libraryDialogClose" aria-label="关闭图鉴详情">✕</button><div id="libraryDialogBody"></div></section></div>
@@ -962,13 +919,11 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <script src="data/resource_loader.js?v=86345a44b87fe4c2"></script>
 <script src="data/echo_score_rules.js?v=dd49d83d6e9532cf"></script>
 <script src="data/echo_score.js?v=ee42726ac12ec880"></script>
-<script src="data/role_config.js?v=689ec68aa3f8ba0f"></script>
-<script src="data/account_matrix.js?v=10a6c92aa74e33b9"></script>
-<script src="data/matrix_record_import.js?v=c639da06f0c35ee0"></script>
+<script src="data/role_config.js?v=87e0c0163bd09a5a"></script>
+<script src="data/account_matrix.js?v=cf54b597486a120c"></script>
+<script src="data/matrix_record_import.js?v=e118c380c20aa199"></script>
 <script src="data/monsters.js?v=7c20bb1f1fc291cb"></script>
-<script src="data/matrix.js?v=2b27451987ff7c5f"></script>
-<script src="data/matrix_hp.js?v=a286fd544d7eaa25"></script>
-<script src="data/matrix_boss_details.js?v=381eb164cc8bbb67"></script>
+<script src="data/matrix_current.js?v=fb64b5d2de1aaab0"></script>
 <script>
 /* =========================================================================
    基础常量
@@ -982,10 +937,13 @@ const CUSTOM_BOSSES_ENABLED = false; // 暂停自定义敌人与波次编辑
 const NANOKA_BASE = "https://static.nanoka.cc/ww";
 const NANOKA_ASSET = "https://static.nanoka.cc/assets/ww/";
 
-/* 内置的矩阵数据（由 _数据管线/build/build_matrix.py 生成） */
+/* 运行时只加载当期数据。历史关卡仅保留用于校验导入方案的 ID。 */
 const MX_STAGES = (typeof MATRIX_STAGES !== "undefined") ? MATRIX_STAGES : {};
 const MX_INDEX  = (typeof MATRIX_INDEX  !== "undefined") ? MATRIX_INDEX  : {};
-/* 页面默认最新奇点扩张；血量来源期次单独由 MX_MATCHED_HP 管理。 */
+function supportsMatrixPlan(id){
+  return MX_STAGES[String(id)]?.mode==="singularity" ||
+    (typeof MATRIX_IMPORT_IDS!=="undefined" && MATRIX_IMPORT_IDS.includes(String(id)));
+}
 function singularityStageIds(){
   return Object.keys(MX_STAGES).filter(id=>MX_STAGES[id].mode==="singularity")
     .sort((a,b)=>Number(MX_STAGES[b].cycle?.id||0)-Number(MX_STAGES[a].cycle?.id||0)||Number(b)-Number(a));
@@ -1013,12 +971,21 @@ const ghost = document.getElementById("ghost");
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const fmt = n => Math.round(n).toLocaleString("en-US");
 const num = (v,d) => (v===""||v==null||isNaN(v)) ? d : Number(v);
-const teamColor = i => `hsl(${(i*67+220)%360} 62% 56%)`;
+// 血线、战局总览、贡献排名和导出图片使用同一组队色。
+const TEAM_COLORS = ['#8874d0','#51bab5','#dd996c','#709ddc','#d87cb4'];
+const teamColor = i => TEAM_COLORS[i] || `hsl(${(i*67+220)%360} 62% 65%)`;
 
 /* 数字滚动（纯显示效果）：首次渲染直接落值，之后变化才滚动 */
 function animNum(el, to){
   if(!el) return;
-  if(el.id==="totalScore"){el.textContent=fmt(to);return;}
+  if(el.id==="totalScore"){
+    const value=fmt(to),changed=el.textContent!==value;
+    el.textContent=value;
+    if(changed&&el.animate&&matrixMotionAllowed()){
+      el.animate([{color:"#89f5da",transform:"translateY(2px)"},{color:"#fff",transform:"none"}],{duration:240,easing:"ease-out"});
+    }
+    return;
+  }
   const prev = Number(el.dataset.v);
   el.dataset.v = to;
   const reduce = (typeof matchMedia === "function") && matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -1122,6 +1089,20 @@ function realTableForStage(stage){
 }
 
 /* 名称归一化：把 nanoka 的异体字（万囮牢）对齐到实测表的写法（万囿牢），并去掉间隔号 */
+// 横幅会在正方形槽位内丢失主体。编排血线与战局总览共用图鉴头像。
+const BOSS_PORTRAITS = new Map();
+for(const m of typeof MONSTERS==='undefined'?[]:MONSTERS){
+  BOSS_PORTRAITS.set(normName(m.name),'assets/boss/'+m.id+'.webp');
+}
+// 天演溯心有两种形态，这里使用和矩阵立绘一致的红衣形态。
+BOSS_PORTRAITS.set('天演溯心','assets/boss/340000331.webp');
+function bossPortrait(enemy){
+  const square=BOSS_PORTRAITS.get(normName(enemy.name));
+  if(square)return square;
+  const entry=typeof MATRIX_BOSS_DETAILS!=='undefined' && MATRIX_BOSS_DETAILS[state.stageId]?.[enemy.wid];
+  if(entry?.art && !entry.art.endsWith('/T_Boss.webp') && String(entry.monsterId)===String(enemy.monsterId))return entry.art;
+  return enemy.icon;
+}
 function normName(s){
   return String(s==null?"":s).replace(/囮/g,"囿").replace(/[·\s]/g,"");
 }
@@ -1338,7 +1319,7 @@ async function crawlCurrent(btn){
     let hpSrc = "内置 " + (typeof MATRIX_HP_VERSION!=="undefined"?MATRIX_HP_VERSION:"—");
     try{ hpSrc = "在线解包 " + (await fetchUnpackedWaveHp()) + " 分支"; }catch(e){}
 
-    // 把爬到的期次写进内存数据，供期次下拉使用
+    // 更新内存中的当期信息
     MX_STAGES[String(stage.id)] = stage;
     MX_INDEX[String(stage.id)] = {name:stage.name, mode:stage.mode, cycle:stage.cycle, season:stage.season};
     if(pick.steady)   MX_CUR.steady = String(pick.steady);
@@ -1366,7 +1347,7 @@ async function crawlCurrent(btn){
     const ok = applyStage(sid, {source:"内置数据 " + MX_VER + "（离线）", online:false, resetWaves:true});
     renderAll(); renderSettings(); syncModeTabs(); save();
     toast("在线爬取失败（" + (e && e.message ? e.message : e) + "），已载入内置 " + MX_VER + " 数据");
-    if(!ok) toast("内置数据也不可用，请检查 data/matrix.js");
+    if(!ok) toast("内置数据也不可用，请检查 data/matrix_current.js");
   }finally{
     if(btn){ btn.classList.remove("busy"); btn.textContent = old || "⟳ 爬取当期矩阵"; }
   }
@@ -1630,7 +1611,7 @@ function conflicts(w, team){
   });
   return bad;
 }
-/* 增幅回路仅作选择，不参与任何数值计算；如需查看每条回路的效果，见右侧「矩阵情报」。 */
+/* 增幅回路仅作选择，不参与任何数值计算；如需查看每条回路的效果，见战局总览内的「矩阵情报」。 */
 
 /* =========================================================================
    渲染：角色库
@@ -1640,13 +1621,13 @@ function renderElChips(){
   const opts = ["全部", ...ELEMENTS];
   box.innerHTML = opts.map(o=>{
     const cls = o==="全部" ? "el-全部" : EL_CLASS[o];
-    return `<button class="chip ${cls} ${state.filters.el===o?"on":""}" data-el="${o}">${o}</button>`;
+    return `<button class="chip ${cls} ${state.filters.el===o?"on":""}" data-el="${o}" aria-pressed="${state.filters.el===o}" style="--tone:${EL_COLOR[o]||"transparent"}">${o}</button>`;
   }).join("");
   box.querySelectorAll("[data-el]").forEach(b=>b.onclick=()=>{ state.filters.el=b.dataset.el; renderElChips(); renderPool(); });
 
   const rb = $("#rankChips");
   rb.innerHTML = ["全部","五星","四星"].map(o=>
-    `<button class="chip rank ${state.filters.rank===o?"on":""}" data-rk="${o}">${o}</button>`).join("");
+    `<button class="chip rank ${state.filters.rank===o?"on":""}" data-rk="${o}" aria-pressed="${state.filters.rank===o}">${o}</button>`).join("");
   rb.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{ state.filters.rank=b.dataset.rk; renderElChips(); renderPool(); });
 
   $("#elLegend").innerHTML = ELEMENTS.map(e=>
@@ -1656,10 +1637,10 @@ function renderElChips(){
   const ob = $("#ownChips");
   if(ob){
     if((KURO.ownedNames||[]).length){
-      ob.innerHTML = `<button class="chip own ${KURO.hideUnowned?"on":""}" data-own="1">仅显示已拥有（${KURO.ownedNames.length}）</button>`
+      ob.innerHTML = `<button class="chip own ${KURO.hideUnowned?"on":""}" data-own="1">仅已拥有</button>`
                    + `<button class="chip" data-kuro="1">库街区账号</button>`;
     }else{
-      ob.innerHTML = `<button class="chip" data-kuro="1">＋ 导入已拥有角色</button>`;
+      ob.innerHTML = `<button class="chip" data-kuro="1"><svg class="ui-icon i-import" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14V3m-4 4 4-4 4 4M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></svg> 导入已拥有</button>`;
     }
     ob.querySelectorAll("[data-own]").forEach(b=>b.onclick=()=>{ KURO.hideUnowned=!KURO.hideUnowned; kuroSaveAcc(); renderElChips(); renderPool(); });
     ob.querySelectorAll("[data-kuro]").forEach(b=>b.onclick=()=>setKuroOpen(true));
@@ -1684,9 +1665,9 @@ function renderPool(){
   list.sort((a,b)=> Number(fatigueRemaining(a.id,used)===0)-Number(fatigueRemaining(b.id,used)===0) || (b.rank-a.rank) || a.name.localeCompare(b.name,"zh"));
   if(pickedChar && fatigueRemaining(pickedChar,used)===0) pickedChar=null;
 
-  $("#poolCnt").textContent = list.length + " / " + Object.keys(byId).length +
-    (state.roles.length ? (" · 强化 " + state.roles.length) : "") +
-    (hasKURO ? (" · 已拥有 " + ownedSet.size) : "");
+  const available=list.filter(c=>fatigueRemaining(c.id,used)>0).length;
+  $("#poolCnt").textContent = available + " 可用 / " + list.length + " 人";
+  $("#poolCnt").title = "全图鉴 " + Object.keys(byId).length + " 人 · 强化 " + state.roles.length + (hasKURO ? " · 已拥有 " + ownedSet.size : "");
   const box = $("#pool");
   if(!list.length){ box.innerHTML = `<div class="empty-note" style="grid-column:1/-1">没有匹配的角色 <button class="chip" id="clearFilters">清空筛选</button></div>`; return; }
   box.innerHTML = list.map(c=>{
@@ -1698,17 +1679,18 @@ function renderPool(){
     if(n>0) badge = `<span class="used ${n>=lim?"low":""}">${n}/${lim}</span>`;
     const isSp = state.specialId===c.id;
     const isRole = state.roles.indexOf(c.id)>=0;
-    if(isRole && !badge) badge = `<span class="used buff" title="当期强化共鸣者">强</span>`;
+    if(isRole && !badge)badge='<span class="used buff" title="当期强化共鸣者">强</span>';
+    else if(isRole)badge+='<span class="pool-star" title="当期强化共鸣者">★</span>';
     const title = [characterLabel(c), c.element, c.rank+"星",
       isRole?"强化共鸣者":"", isSp?"危机特勤":"", (n?("出战 "+n+"/"+lim):""),
       hasKURO ? (isOwn?"库街区：已拥有":"库街区：未拥有") : "", exhausted?"体力已用完":"剩余体力 "+fatigueRemaining(c.id,used)].filter(Boolean).join(" · ");
-    return `<div class="unit ${noown?"noown":""} ${exhausted?"exhausted":""}" draggable="${!exhausted}" role="button" tabindex="${exhausted?-1:0}" aria-disabled="${exhausted}" data-cid="${c.id}" title="${esc(title)}">
+    return `<div class="unit ${noown?"noown":""} ${exhausted?"exhausted":""}" draggable="${!exhausted}" role="button" tabindex="${exhausted?-1:0}" aria-disabled="${exhausted}" data-cid="${c.id}" aria-label="${esc(title)}" style="--tone:${EL_COLOR[c.element]}" title="${esc(title)}">
       ${avatarHTML(charIcon(c), c.name)}
       ${elDot(c.element)}
       ${c.gender?`<span class="rover-gender" title="${esc(c.gender)}漂泊者">${c.gender==="男"?"♂":"♀"}</span>`:""}
       ${badge}
       ${isOwn?'<span class="own" title="库街区：已拥有">✓</span>':""}
-      <div class="nm">${esc(c.gender?c.name.replace("漂泊者·","漂·"):characterLabel(c))}${isRole?" ★":""}</div>
+      <div class="nm${c.name.length>=5?' long-name':''}">${esc(c.gender?c.name.replace("漂泊者·","漂·"):characterLabel(c))}</div>
     </div>`;
   }).join("");
   bindUnitDrag(box);
@@ -1723,292 +1705,54 @@ const CH_INDEX = {};
 CHARACTERS.forEach(c=>{ CH_INDEX[c.id]=c; });
 
 /* 队伍位置操作：支持点击换位与拖动边缘滚动，保留队伍对象与全部设置。 */
-function moveTeamTo(tid, position, focusControl){
+function moveTeamTo(tid, position){
   const from = state.teams.findIndex(t=>t.id===tid);
   if(from<0 || !Number.isInteger(position)) return false;
   const to = Math.max(0,Math.min(state.teams.length-1,position));
   if(from===to) return false;
-  const scroller = document.querySelector("#colTeams > .col-body");
-  const scrollTop = scroller ? scroller.scrollTop : 0;
   const [team] = state.teams.splice(from,1);
   state.teams.splice(to,0,team);
-  state.hoverTeam=null; state.selectedTeam=tid; window.plannerUI?.holdSelection();
+  state.selectedTeam=tid;
   renderAll(); save();
-  if(scroller) scroller.scrollTop = scrollTop;
-  const card = [...document.querySelectorAll("#teams .team")].find(c=>c.dataset.tid===tid);
-  if(card){
-    card.classList.add("order-moved");
-    setTimeout(()=>card.classList.remove("order-moved"),800);
-    const control = focusControl==="position" ? card.querySelector("[data-team-position]")
-      : card.querySelector('[data-step="'+focusControl+'"]:not(:disabled)') || card.querySelector("[data-team-position]");
-    if(control && control.focus) control.focus({preventScroll:true});
-    if(card.scrollIntoView) card.scrollIntoView({block:"nearest",behavior:
-      typeof matchMedia==="function" && matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
-  }
-  toast(team.name + " 已移至列表第 " + (to+1) + " 位");
+  toast(team.name + " 已移至第 " + (to+1) + " 位");
   return true;
 }
-let TEAM_DRAG = null;
-function stopTeamDrag(){
-  if(TEAM_DRAG && typeof cancelAnimationFrame==="function") cancelAnimationFrame(TEAM_DRAG.frame);
-  TEAM_DRAG = null;
-  document.querySelectorAll("#teams .team").forEach(c=>{c.style.opacity="";c.classList.remove("drop-on");});
-}
-function startTeamDrag(tid){
-  stopTeamDrag();
-  TEAM_DRAG = {tid,x:-1,y:-1,frame:0,last:0};
-  const tick = time=>{
-    const drag = TEAM_DRAG;
-    if(!drag) return;
-    const scroller = document.querySelector("#colTeams > .col-body");
-    if(scroller && drag.y>=0){
-      const rect = scroller.getBoundingClientRect();
-      const inner = scroller.scrollHeight>scroller.clientHeight+1;
-      const top = inner ? Math.max(0,rect.top) : Math.max(document.querySelector("header").getBoundingClientRect().bottom,0);
-      const bottom = Math.min(window.innerHeight,rect.bottom);
-      const edge = Math.min(64,Math.max(20,(bottom-top)/4));
-      if(drag.x>=rect.left && drag.x<=rect.right && drag.y>=top && drag.y<=bottom){
-        const speed = drag.y<top+edge ? -Math.min(1,(top+edge-drag.y)/edge)
-          : drag.y>bottom-edge ? Math.min(1,(drag.y-bottom+edge)/edge) : 0;
-        const amount = speed * Math.min(32,drag.last ? time-drag.last : 16) * .65;
-        if(inner) scroller.scrollTop += amount;
-        else if(amount) window.scrollBy(0,amount);
-      }
-    }
-    drag.last = time;
-    drag.frame = requestAnimationFrame(tick);
-  };
-  TEAM_DRAG.frame = requestAnimationFrame(tick);
-}
-document.addEventListener("dragover",ev=>{
-  if(TEAM_DRAG){ TEAM_DRAG.x=ev.clientX; TEAM_DRAG.y=ev.clientY; }
-},true);
-document.addEventListener("drop",stopTeamDrag);
-document.addEventListener("dragend",stopTeamDrag);
-window.addEventListener("blur",stopTeamDrag);
-
 function syncTeamNames(){
   state.teams.forEach((team,index)=>{
     const initials=(team.members||[]).slice(0,3).filter(Boolean).map(member=>Array.from(String(member.name||"").trim())[0]||"").join("");
     team.name=initials || "队伍 " + (index+1);
   });
 }
-function renderTeams(){
-  state.hoverTeam=null;
-  syncTeamNames();
-  const box = $("#teams");
-  const sim = simOf();
-  $("#teamCnt").textContent = state.teams.length + " 队 · " + state.teams.filter(t=>t.on).length + " 上场";
-  const lim = state.period.teamLimit;
-  $("#modeHint").textContent = "队伍数量不限";
-
-  const L = layout();
-  const fm = fatigueMap();
-  const activeIdx = {};
-  state.teams.filter(t=>t.on).forEach((t,i)=>{ activeIdx[t.id]=i; });
-
-  box.innerHTML = state.teams.map((t,i)=>{
-    const seq = activeIdx[t.id];
-    const row = L.rows.find(x=>x.team.id===t.id);
-    const covered = row ? row.covered : [];
-    const r = sim.rec[t.id] || {damage:0,dmgScore:0,scoreIn:Math.max(0,Number(t.score)||0),used:0,idle:0,killScore:0,chests:0,score:Math.max(0,Number(t.score)||0),cleared:0,killed:[],perWave:{},shortfall:0,plan:0,from:0,to:-1};
-    const scoreIn = Math.max(0, Number(t.score)||0);
-    const buff = state.buffs.find(x=>x.id===t.buff);
-    const planWaves = Number(t.waves)||0;                 // 自动均分得到的计划波次（内部用）
-    const engaged = Object.keys(r.perWave||{}).length;    // 实际出伤波次；至少两波才算转火
-    const overLimit = t.members.some(m=> m && (fm[m.id]||0) > fatigueLimitOf(m.id));
-    const conflict = state.waves.some(w=>conflicts(w,t).length>0);
-    const color = seq!=null ? teamColor(seq) : "var(--idle)";
-
-    return `<div class="team ${t.on?"":"disabled"} ${state.hoverTeam===t.id?"focus":""}" data-tid="${t.id}" style="--tc:${color}">
-      <div class="team-top">
-        <span class="grip" draggable="true" title="拖动调整次序">⠿</span>
-        <span class="team-seq" style="background:${seq!=null?`linear-gradient(135deg,${color},${color})`:"var(--idle)"}">${seq!=null ? String(seq+1).padStart(2,"0") : "待命"}</span>
-        <span class="team-name" title="按槽位顺序取角色名字的第一个字，自动命名">${esc(t.name)}</span>
-        <button class="mini" data-toggle="${t.id}" title="是否上场">${t.on?"上场":"待命"}</button>
-        <button class="mini" data-delteam="${t.id}" title="删除队伍">✕</button>
-      <div class="team-order" role="group" aria-label="${esc(t.name)}的位置调整">
-        <button class="order-btn" data-team-step="${t.id}" data-step="-1" ${i===0?"disabled":""} aria-label="将${esc(t.name)}上移一位" title="上移一位">↑</button>
-        <button class="order-btn" data-team-step="${t.id}" data-step="1" ${i===state.teams.length-1?"disabled":""} aria-label="将${esc(t.name)}下移一位" title="下移一位">↓</button>
-        <label class="order-jump"><span>移至</span><select title="移至指定位置" data-team-position="${t.id}" aria-label="将${esc(t.name)}移至指定列表位置">
-          ${state.teams.map((other,n)=>`<option value="${n}" ${n===i?"selected":""}>${n+1} 位${other.on?"":" · 待命"}</option>`).join("")}
-        </select></label>
-      </div>
-      </div>
-      <div class="slots">
-        ${t.members.map((m,si)=>`<div class="member-unit">${slotHTML(t,m,si)}${m?roleSettingsButton(m)+roleWeaponStrip(t,m):""}</div>`).join("")}
-      </div>
-      <div class="team-meta">
-        <label>增幅回路</label>
-        <button class="buff-picker" data-buff="${t.id}" aria-haspopup="dialog" title="${buff?esc(fillDesc(buff)):"选择增幅回路"}">${buffButtonHTML(buff)}</button>
-        <label style="margin-left:4px">${t.scoreIncludesKillBonus?"实战总分":"预估得分"}</label>
-        <input aria-label="队伍得分" type="number" min="0" step="100" class="mini" style="width:92px" value="${scoreIn}" data-score="${t.id}" title="${t.scoreIncludesKillBonus?'实战总分已含奇藏击杀奖励，推演不会重复加分。':'不含奇藏击杀奖励的伤害积分预算。'}">
-        <span class="budget-note">${t.scoreIncludesKillBonus?"已含奇藏奖励":"不含奇藏奖励"}</span>
-      </div>
-      <div class="team-foot" role="button" tabindex="0" data-foot="${t.id}" title="${esc(
-          "可用积分 " + fmt(scoreIn) + " · 已消耗 " + fmt(r.used) + " · 折算伤害 " + fmt(r.damage) +
-          (buff ? (" · 回路：" + buff.name) : "")
-        )}　点击查看跨波次推演">
-        <div class="team-result"><span class="team-score">${ scoreIn>0 ? ("最终 " + fmt(r.score) + " 分") : "未填估分" }</span><span class="team-dps" title="120 秒平均 DPS"><small>DPS</small><b>${roleDps(r.damage)}<i> w/s</i></b></span></div>
-      <div class="team-flags">
-        ${t.on && teamSwitchCount(r)>0?`<span class="tag cross" title="自动统计：按血条推演结果，本队实际打到 ${engaged} 个 BOSS 波次，转火 ${teamSwitchCount(r)} 次（含从上一队继承的残血波），其中完全击破 ${r.cleared} 个${engaged!==planWaves?`；均分计划为 ${planWaves} 波`:""}">转火 ${teamSwitchCount(r)} 次</span>`:""}
-        ${overLimit?`<span class="tag bad">疲劳超限</span>`:""}
-        ${conflict?`<span class="tag warn">属性冲突</span>`:""}
-      </div>
-        <span class="open-hint">${state.popTeam===t.id?"▲ 收起详情":"查看推演 →"}</span>
-      </div>
-    </div>`;
-  }).join("");
-
-  window.plannerUI?.sync();
-  /* ---- 事件 ---- */
-  box.querySelectorAll("[data-team-step]").forEach(b=>{
-    b.onclick = ev=>{
-      ev.stopPropagation();
-      const from = state.teams.findIndex(t=>t.id===b.dataset.teamStep);
-      moveTeamTo(b.dataset.teamStep,from+Number(b.dataset.step),b.dataset.step);
-    };
-  });
-  box.querySelectorAll("[data-team-position]").forEach(sel=>{
-    sel.onchange = ()=>moveTeamTo(sel.dataset.teamPosition,Number(sel.value),"position");
-  });
-  box.querySelectorAll("[data-toggle]").forEach(b=>{
-    b.onclick = () => { const t=findTeam(b.dataset.toggle); t.on=!t.on; autoSplitWaves(); renderAll(); save(); };
-  });
-  box.querySelectorAll("[data-delteam]").forEach(b=>{
-    b.onclick = () => {
-      const t = findTeam(b.dataset.delteam);
-      if(!t) return;
-      if(!confirm("删除「" + t.name + "」？")) return;
-      state.teams = state.teams.filter(x=>x.id!==b.dataset.delteam);
-      autoSplitWaves();
-      renderAll(); save();
-    };
-  });
-  box.querySelectorAll("[data-buff]").forEach(sel=>{
-    sel.onclick = ev => {ev.stopPropagation();openBuffDialog(sel.dataset.buff);};
-  });
-  /* 点击队伍底栏 → 弹出 / 收起「跨波次详情」悬浮窗，并顺带把右侧定位到它打到的轮次 */
-  box.querySelectorAll("[data-foot]").forEach(f=>{
-    f.onclick = ev => {
-      ev.stopPropagation();
-      const id = f.dataset.foot;
-      if(window.plannerUI?.toggleMobile(id))return;
-      if(state.popTeam===id){ closeTeamPop(); renderTeams(); return; }   // 再点一次收起
-      state.popTeam = id;
-      const t = findTeam(id), rd = t ? teamFrontRound(t) : null;
-      if(rd!=null) state.openRound[rd] = true;
-      renderWavesKeepScroll();
-      applyTeamHighlight(state.hoverTeam);
-      renderTeams();                                  // 先重排卡片，再定位悬浮窗
-      renderTeamPop();
-      document.querySelector("#teamPop [data-popclose]")?.focus({preventScroll:true});
-    };
-  });
-  /* 鼠标悬停某队 → 右侧预览自动跳转到它打到的轮次并高亮血条 */
-  box.querySelectorAll(".team").forEach(card=>{
-    card.addEventListener("mouseenter", ()=> {if(window.plannerUI?.hoverAllowed() && window.matchMedia?.("(hover:hover) and (min-width:768px)").matches)setHoverTeam(card.dataset.tid);});
-    card.addEventListener("mouseleave", ()=>{ if(state.hoverTeam===card.dataset.tid) setHoverTeam(null); });
-  });
-  box.querySelectorAll("[data-score]").forEach(inp=>{
-    inp.oninput = () => {                                  // 输入时轻量刷新，避免抢焦点
-      const t = findTeam(inp.dataset.score);
-      t.score = Math.max(0, Number(inp.value)||0);
-      invalidateSim();
-      refreshTeamResults(simOf());
-      renderWavesKeepScroll(); renderSummary(); applyTeamHighlight(state.hoverTeam); renderTeamPop(); save();
-    };
-    inp.onchange = () => {                                 // 失焦后完整刷新
-      const t = findTeam(inp.dataset.score);
-      t.score = Math.max(0, Number(inp.value)||0);
-      window.plannerUI?.flash(inp); save();
-    };
-  });
-  box.querySelectorAll(".slot").forEach(s=>{
-    const tid=s.dataset.tid, si=Number(s.dataset.si);
-    s.addEventListener("dragover", e=>{
-      if(Array.from(e.dataTransfer.types||[]).includes("text/team")) return;
-      e.preventDefault(); s.classList.add("drop-on");
-    });
-    s.addEventListener("dragleave", ()=> s.classList.remove("drop-on"));
-    s.addEventListener("drop", e=>{
-      // 队伍拖放由外层卡片处理，头像槽不拦截调整顺序。
-      if(Array.from(e.dataTransfer.types||[]).includes("text/team")) return;
-      e.preventDefault(); e.stopPropagation(); s.classList.remove("drop-on");
-      const cid = e.dataTransfer.getData("text/cid");
-      if(cid) return placeChar(tid, si, cid);
-      const fromT = e.dataTransfer.getData("text/fromTeam");
-      const fromS = e.dataTransfer.getData("text/fromSlot");
-      if(fromT && fromS!=="") return moveChar(fromT, Number(fromS), tid, si);
-    });
-    s.onclick = () => {
-      const t=findTeam(tid);if(!t) return;
-      const cur=t.members[si];
-      if(pickedChar){ placeChar(tid, si, pickedChar); pickedChar=null; return; }
-      if(cur){
-        /* 评审 P1：点击已填槽位打开角色配置；角色替换仍沿用先选再放。
-           改为提示「先选角色再点此替换 / 用 ✕ 移除」。 */
-        setPoolOpen(false);
-        openRoleDialog(tid,cur.id);
-        return;
-      }
-      if(ROLE_DIALOG) closeRoleDialog();closeTeamPop();
-      pendingCharSlot={tid,si};pickedChar=null;pickedBoss=null;
-      setPoolOpen(true);markPicked();                       // 记住空槽位，点击角色即放入
-    };
-    s.addEventListener("keydown",ev=>{if(ev.target===s && (ev.key==="Enter" || ev.key===" ")){ev.preventDefault();s.click();}});
-    const settings=s.parentElement.querySelector(".role-settings");
-    if(settings) settings.onclick=ev=>{
-      ev.stopPropagation();
-      const member=findTeam(tid)?.members[si];
-      if(!member)return;
-      pickedChar=null;pendingCharSlot=null;markPicked();setPoolOpen(false);closeTeamPop();
-      openRoleDialog(tid,member.id);
-    };
-    const del = s.querySelector("[data-rm]");
-    if(del) del.onclick = ev => { ev.stopPropagation(); findTeam(tid).members[si]=null; renderAll(); save(); };
-    if(s.classList.contains("filled")){
-      s.addEventListener("dragstart", e=>{
-        e.dataTransfer.effectAllowed="move";
-        e.dataTransfer.setData("text/fromTeam", tid);
-        e.dataTransfer.setData("text/fromSlot", String(si));
-        const m = findTeam(tid).members[si];
-        if(m){ ghost.innerHTML = `<img src="${charIcon(m)}" alt="">`; ghost.classList.add("on"); }
-      });
-      s.addEventListener("dragend", ()=> ghost.classList.remove("on"));
-    }
-  });
-  box.querySelectorAll(".grip").forEach(g=>{
-    const card = g.closest(".team");
-    g.addEventListener("dragstart", e=>{
-      e.dataTransfer.setData("text/team", card.dataset.tid);
-      e.dataTransfer.effectAllowed="move";
-      startTeamDrag(card.dataset.tid);
-      card.style.opacity=".4";
-    });
-    g.addEventListener("dragend", stopTeamDrag);
-  });
-  box.querySelectorAll(".team").forEach(card=>{
-    card.addEventListener("dragover", e=>{
-      const t=Array.from(e.dataTransfer.types||[]);
-      if(t.indexOf("text/team")<0) return;
-      e.preventDefault(); card.classList.add("drop-on");
-    });
-    card.addEventListener("dragleave", ()=> card.classList.remove("drop-on"));
-    card.addEventListener("drop", e=>{
-      const src = e.dataTransfer.getData("text/team");
-      card.classList.remove("drop-on");
-      if(!src || src===card.dataset.tid) return;
-      e.preventDefault(); e.stopPropagation();
-      const to = state.teams.findIndex(t=>t.id===card.dataset.tid);
-      stopTeamDrag();
-      moveTeamTo(src,to);
-    });
-  });
+/* 调分时只刷新推演与战局数据，保持编辑焦点。 */
+function editTeamScore(tid,value){
+  const team=findTeam(tid);if(!team)return;
+  team.score=Math.max(0,Number(value)||0);
+  invalidateSim();
+  renderWavesKeepScroll();renderSummary();save();
 }
-
-/* 队伍明细面板：以玩家自填的预估得分为准，展示血条削减 */
-/* 悬浮窗内容：队伍得分明细 + 跨波次 / 跨轮次推演（只读展示） */
+function toggleTeam(tid){
+  const team=findTeam(tid);if(!team)return;
+  team.on=!team.on;autoSplitWaves();renderAll();save();
+}
+function deleteTeam(tid){
+  const team=findTeam(tid);
+  if(!team||!confirm("删除「"+team.name+"」？"))return;
+  const index=state.teams.indexOf(team);
+  const wasCurrent=state.selectedTeam===tid||window.haloStudio?.current?.()?.id===tid;
+  state.teams=state.teams.filter(t=>t.id!==tid);
+  if(wasCurrent)state.selectedTeam=(state.teams[index]||state.teams[index-1])?.id??null;
+  autoSplitWaves();renderAll();save();
+}
+function removeTeamMember(tid,si){
+  const team=findTeam(tid);
+  if(!team?.members[si])return;
+  team.members[si]=null;renderAll();save();
+}
+function renderTeams(){
+  syncTeamNames();
+  window.haloStudio?.sync?.();
+}
+/* 得分明细使用与血线推演相同的逐波伤害记录。 */
 function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
   const buff = state.buffs.find(x=>x.id===t.buff);
   const sim = simOf();
@@ -2021,8 +1765,8 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
   }).join("");
 
   /* ---- 跨越范围：起始波 / 结束波 / 跨几个轮次 / 哪些队在同一波上转火 ---- */
-  const fromIdx = r.to>=r.from ? r.from : -1;
-  const toIdx   = r.to>=r.from ? r.to   : -1;
+  const fromIdx = covered.length ? state.waves.indexOf(covered[0]) : -1;
+  const toIdx = covered.length ? state.waves.indexOf(covered.at(-1)) : -1;
   const wFrom = fromIdx>=0 ? state.waves[fromIdx] : null;
   const wTo   = toIdx>=0 ? state.waves[toIdx] : null;
   const heirs = [];
@@ -2031,10 +1775,10 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
       (sim.seg[w.id]||[]).forEach(s=>{ if(s.damage>1e-6 && s.team!==t.id && heirs.indexOf(s.team)<0) heirs.push(s.team); });
     });
   }
-  const cross = `<div class="tpop-cross">
+  const cross = !covered.length ? '<div class="note">本队尚未造成伤害</div>' : `<div class="tpop-cross">
       <span>跨越 <b>${fromIdx>=0?("第 "+(fromIdx+1)+" 波 · R"+(Number(wFrom.round)||0)):"—"}</b> → <b>${toIdx>=0?("第 "+(toIdx+1)+" 波 · R"+(Number(wTo.round)||0)):"—"}</b></span>
       ${teamSwitchCount(r)>0?`<span>转火 <b>${teamSwitchCount(r)}</b> 次</span>`:""}
-      <span>击破 <b>${r.cleared}</b> 波</span>
+      <span>击杀 <b>${r.cleared}</b> 波</span>
       ${heirs.length?`<span>同波共战 <b>${heirs.map(id=>esc((findTeam(id)||{}).name||"")).join("、")}</b></span>`:`<span>无同波共战</span>`}
     </div>`;
 
@@ -2060,7 +1804,7 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
     const newRound = !!(prev && (Number(prev.round)||0)!==(Number(w.round)||0));
     const tnm = id => esc((findTeam(id)||{}).name||"");
     const enemy=(w.enemies||[]).find(e=>e?.name), detail=typeof MATRIX_BOSS_DETAILS!=='undefined' && MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(enemy?.wid)];
-    const bossArt=detail?.background||detail?.art||enemy?.icon||'';
+    const bossArt=detail?.art||enemy?.icon||detail?.background||'';
     return `<div class="wl boss-wave-card">
       ${bossArt?`<img class="wave-boss-backdrop" src="${esc(bossArt)}" alt="" loading="lazy">`:''}
       <div class="top">
@@ -2074,7 +1818,7 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
         ${hp0>0 ? segs.map(s=>{
           const isMine = s.team===t.id;
           /* 颜色只认「队伍」，不认「是否击破」：同一队在每一波的伤害段恒用同一色，
-             与总览血条、悬停高亮保持一致；本队是否收掉这波，交给右侧文字（已击破 / 残留）表达。 */
+             与总览血条、悬停高亮保持一致；本队是否收掉这波，交给右侧文字（击杀 / 残留）表达。 */
           const bg = segColorOf(s.team);
           return `<span class="seg ${isMine?'damage-mine':'damage-other'}" style="width:${Math.min(100,s.damage/hp0*100)}%;background:${bg};" title="${tnm(s.team)}${isMine?"（本队）":""}：造成 ${fmt(s.damage)}"></span>`;
         }).join("") : ""}
@@ -2082,7 +1826,7 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
       </div>
       <div class="hpline">
         <span>本队削减 <b>${fmt(per)}</b> / ${fmt(hp0)}</span>
-        <span>${done ? '<span style="color:var(--ok);font-weight:700">已击破</span>' : ('残留 <b style="color:var(--bad)">'+fmt(left)+'</b>')}</span>
+        <span>${done ? '<span style="color:var(--ok);font-weight:700">击杀</span>' : ('残留 <b style="color:var(--bad)">'+fmt(left)+'</b>')}</span>
       </div>
       ${before.length?`<div class="hpline" style="color:var(--muted)">同波先打：${before.map(s=>tnm(s.team)+" "+fmt(s.damage)).join("、")}</div>`:""}
       ${after.length?`<div class="hpline" style="color:var(--muted)">后续接战：${after.map(s=>tnm(s.team)+" "+fmt(s.damage)).join("、")}</div>`:""}
@@ -2100,13 +1844,13 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
       ${cross}
       <div class="tpop-sec">得分</div>
       <div class="kv"><span>${t.scoreIncludesKillBonus?"导入实战总分（已含奇藏击杀奖励）":"你填的预估得分（不含奇藏击杀分）"}</span><b style="color:var(--accent)">${fmt(scoreIn)}</b></div>
-      <div class="kv"><span>奇藏击杀分（本队击破 ${r.chests||0} 个）</span><b style="color:${(r.killScore||0)>0?"var(--ok)":"var(--muted)"}">${(r.killScore||0)>0?((t.scoreIncludesKillBonus?"已含 ":"+")+fmt(r.killScore)):"0"}</b></div>
+      <div class="kv"><span>奇藏击杀分（本队击杀 ${r.chests||0} 个）</span><b style="color:${(r.killScore||0)>0?"var(--ok)":"var(--muted)"}">${(r.killScore||0)>0?((t.scoreIncludesKillBonus?"已含 ":"+")+fmt(r.killScore)):"0"}</b></div>
       ${t.scoreIncludesKillBonus?`<div class="kv"><span>用于伤害推演的积分（已排除击杀奖励）</span><b>${fmt(r.used)}</b></div>`:""}
       <div class="kv"><span>最终得分＝伤害积分＋奇藏击杀分</span><b style="color:var(--accent);font-size:13px">${fmt(r.score)}</b></div>
       ${r.bonusGap?'<div class="note warn">总分不足以覆盖击杀伤害和奖励，请核对期次、波次与得分。</div>':''}
       ${(r.idle||0)>0.5 && !r.bonusGap ? `<div class="note warn">该队波次已全部打穿，剩余 ${fmt(r.idle)} 分估分未计入——可适当调低估分，或让该队多分几波。</div>` : ""}
       <div class="tpop-sec">伤害推演</div>
-      <div class="kv"><span>位次上需打掉的总血量</span><b>${fmt(totalHp)}</b></div>
+      <div class="kv"><span>涉及波次的满血总量</span><b>${fmt(totalHp)}</b></div>
       <div class="kv"><span>本队推演削减血量</span><b>${fmt(r.damage)}</b></div>
       <div class="kv"><span>伤害折算得分（＝伤害 × 该波系数 ÷ 1e6）</span><b>${fmt(r.dmgScore)}</b></div>
       ${r.shortfall>0 ? `<div class="kv"><span>还需补的输出</span><b style="color:var(--bad)">${fmt(r.shortfall)}</b></div>` : ""}
@@ -2116,30 +1860,7 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
   </div>`;
 }
 
-function slotHTML(t, m, si){
-  if(!m) return `<div class="slot" role="button" tabindex="0" data-tid="${t.id}" data-si="${si}" title="点击打开角色库，为「${esc(t.name)}」的第 ${si+1} 位选择角色"><span class="empty">＋ 选择角色</span></div>`;
-  const isRole = state.roles.indexOf(m.id)>=0;
-  return `<div class="slot filled" style="--portrait:url('${charIcon(m)}')" data-tid="${t.id}" data-si="${si}" draggable="true" role="button" tabindex="0" aria-label="查看${esc(m.name)}的武器、共鸣链和声骸配置" title="${esc(m.name)} · 点击查看角色配置">
-    ${avatarHTML(charIcon(m), m.name)}
-    ${elDot(m.element)}
-    ${roleSlotBadge(t,m)}
-    <button class="del" data-rm="1" title="移除">✕</button>
-    ${isRole?`<span class="rk">★</span>`:""}
-    <div class="nm">${esc(m.name)}</div>
-  </div>`;
-}
 function findTeam(id){ return state.teams.find(t=>t.id===id); }
-function refreshTeamResults(sim){
-  document.querySelectorAll('#teams .team').forEach(card=>{
-    const team=findTeam(card.dataset.tid);if(!team) return;
-    const record=sim.rec[team.id] || {damage:0,score:0};
-    window.plannerUI?.updateFlags(card,team,record);
-    const dps=card.querySelector('.team-dps b'),score=card.querySelector('.team-score');
-    if(dps) dps.innerHTML=roleDps(record.damage)+'<i> w/s</i>';
-    if(score) score.textContent=Number(team.score)>0?'最终 '+fmt(record.score)+' 分':'未填估分';
-  });
-}
-/* 左侧选择以当前上场队伍的体力占用为准。 */
 function fatigueRemaining(cid, used=fatigueMap()){
   return Math.max(0, fatigueLimitOf(cid)-(used[cid]||0));
 }
@@ -2193,13 +1914,6 @@ function visibleWaveGroups(sim){
     (sim.seg[w.id]||[]).some(s=>s.damage>1e-6))})).filter(g=>g.waves.length);
   return reached.length ? reached : groups.slice(0,1);
 }
-/* 某队"打到哪一轮"：以它最后一个覆盖到的波次所在轮次为准（未参战返回 null） */
-function teamFrontRound(t){
-  const r = simOf().rec[t.id];
-  if(!r || r.to < r.from) return null;
-  const w = state.waves[r.to];
-  return w ? (Number(w.round)||0) : null;
-}
 /* 段色 / 归属：以实际推演结果判定 */
 function segColorOf(tid){
   const i = state.teams.filter(t=>t.on).findIndex(t=>t.id===tid);
@@ -2231,22 +1945,7 @@ function jumpToRound(round){
   state.openRound[round] = true;
   renderWavesKeepScroll();
   const el = document.querySelector('#waves .roundgroup[data-round="'+round+'"]');
-  if(el && el.scrollIntoView) el.scrollIntoView({behavior:"smooth", block:"nearest"});
-  applyTeamHighlight(state.hoverTeam);
-}
-/* 高亮：只点亮「该队打到的 BOSS 血条分段」——每个队伍的分段本来就是不同颜色，
-   所以只要把属于它的那些分段点亮即可；不描边整条血条、也不框整轮 / 整个波次行。 */
-function applyTeamHighlight(tid){
-  const inPop = el => !!(el.closest && el.closest("#teamPop"));
-  document.querySelectorAll(".hp .seg").forEach(el=>{
-    if(inPop(el)) return;                            // 悬浮窗内的血条不参与联动
-    el.classList.toggle("glow", !!tid && el.dataset.team===tid);
-  });
-}
-function setHoverTeam(tid){
-  if(state.hoverTeam===tid)return;
-  state.hoverTeam=tid;
-  window.plannerUI?.sync();
+  if(el && el.scrollIntoView) el.scrollIntoView({behavior:matrixMotionAllowed()?"smooth":"instant",block:"start"});
 }
 /* 重新渲染波次列表但保持滚动位置（避免编辑/悬停时跳动） */
 function renderWavesKeepScroll(){
@@ -2260,79 +1959,7 @@ function renderWavesKeepScroll(){
   if(Number.isFinite(pageY) && window.scrollTo) window.scrollTo({top:pageY,left:pageX,behavior:"instant"});
 }
 
-/* ---------- 队伍详情悬浮窗（点击队伍底栏弹出） ---------- */
-function anchorForTeam(tid){
-  return document.querySelector('#teams .team[data-tid="'+tid+'"] .team-foot')
-      || document.querySelector('#teams .team[data-tid="'+tid+'"]');
-}
-function openTeamPop(tid){ state.popTeam = tid; renderTeamPop(); }
-function positionTeamPop(anchor){
-  const pop = document.getElementById("teamPop");
-  if(!pop) return;
-  const w = pop.offsetWidth || 536, h = pop.offsetHeight || 380;
-  const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
-  const vh = window.innerHeight || document.documentElement.clientHeight || 800;
-  let left, top;
-  if(anchor && anchor.getBoundingClientRect && anchor.getBoundingClientRect().width){
-    const b = anchor.getBoundingClientRect();
-    left = b.right + 12;
-    if(left + w > vw - 10) left = b.left - w - 12;    // 右侧放不下就翻到左边
-    top  = b.top - 6;
-  }else{
-    left = (vw - w)/2; top = 80;
-  }
-  left = Math.min(Math.max(10, left), Math.max(10, vw - w - 10));
-  top  = Math.min(Math.max(10, top ), Math.max(10, vh - h - 10));
-  pop.style.left = left + "px";
-  pop.style.top  = top  + "px";
-}
-function renderTeamPop(){
-  const pop = document.getElementById("teamPop");
-  if(!pop) return;
-  clearTimeout(closeTeamPop._t); pop.classList.remove("pop-out");
-  const tid = state.popTeam;
-  const t = tid ? findTeam(tid) : null;
-  if(!t){ pop.hidden = true; pop.innerHTML = ""; return; }
-  const sim = simOf();
-  const r = sim.rec[t.id] || {damage:0,dmgScore:0,scoreIn:Math.max(0,Number(t.score)||0),used:0,idle:0,killScore:0,chests:0,
-                              score:Math.max(0,Number(t.score)||0),cleared:0,killed:[],perWave:{},shortfall:0,plan:0,from:0,to:-1};
-  const engaged = (r.to>=r.from) ? state.waves.slice(r.from, r.to+1) : [];
-  const seq = state.teams.filter(x=>x.on).findIndex(x=>x.id===tid);
-  const color = seq>=0 ? teamColor(seq) : "var(--idle)";
-  pop.innerHTML = `<div class="tpop-head">
-      <span class="dot" style="background:${color}"></span>
-      <span class="tpop-title">${esc(t.name)}${seq>=0?(" · 第 "+(seq+1)+" 顺位"):" · 待命"}</span>
-      <button class="tpop-close" data-popclose="1" title="关闭（Esc）">✕</button>
-    </div>
-    <div class="tpop-body">${teamPreviewHTML(t, r, engaged)}</div>`;
-  const c = pop.querySelector("[data-popclose]");
-  if(c) c.onclick = closeTeamPop;
-  pop.hidden = false;
-  positionTeamPop(anchorForTeam(tid));                // 内容高度变化后重新贴靠
-}
-function closeTeamPop(){
-  const old=state.popTeam;
-  state.popTeam = null;
-  const pop = document.getElementById("teamPop");
-  if(old && pop?.contains?.(document.activeElement))anchorForTeam(old)?.focus({preventScroll:true});
-  if(!pop) return;
-  if(pop.hidden){ pop.innerHTML = ""; return; }
-  window.plannerUI?.sync();
-  /* 先播放淡出/上移动画，再真正隐藏（170ms 与 tpopOut 对齐） */
-  pop.classList.add("pop-out");
-  clearTimeout(closeTeamPop._t);
-  closeTeamPop._t = setTimeout(()=>{
-    pop.classList.remove("pop-out"); pop.hidden = true; pop.innerHTML = "";
-  }, 170);
-}
-/* 点窗外 / 按 Esc / 改窗口尺寸 → 收起悬浮窗 */
-document.addEventListener("click", ev=>{
-  if(!state.popTeam || !ev.target || !ev.target.closest) return;
-  if(ev.target.closest("#teamPop") || ev.target.closest("[data-foot]")) return;
-  closeTeamPop();
-});
-document.addEventListener("keydown", ev=>{ if(ev.key==="Escape") closeTeamPop(); });
-window.addEventListener("resize", ()=>{ if(state.popTeam) closeTeamPop(); });
+function closeTeamPop(){window.plannerUI?.closeReport();}
 /* 单波详情：只读展示 */
 function waveDetailHTML(w, idx){
   const sim = simOf();
@@ -2348,17 +1975,16 @@ function waveDetailHTML(w, idx){
       <span style="font-size:10.5px;color:var(--muted);font-weight:700">轮次</span>
       <span class="wave-mult">R${w.round}</span>
       <span class="wave-mult">倍率 ×${scoreMultOf(w).toFixed(2)}</span>
-      <span class="wave-mult hp" title="${rw?.status==='provided-table'?'按本期逐波表计算，累计值独立取整':'配置血量由基础生命与成长曲线计算，映射仍待实服核对；后续推算使用本期 R3 基准'}">${hpSourceLabel(rw)}</span>
+      <span class="wave-mult source-badge" title="${rw?.status==='provided-table'?'按本期逐波表计算，累计值独立取整':'配置血量由基础生命与成长曲线计算，映射仍待实服核对；后续推算使用本期 R3 基准'}">${hpSourceLabel(rw)}</span>
       <div style="flex:1"></div>
     </div>
     <div class="wave-enemies" style="padding:0;min-height:0">
       ${(w.enemies||[]).map((e,ei)=>eSlotHTML(w,e,ei)).join("")}
     </div>
-    <div class="hpline">
+    <div class="hpline wave-figures">
       <span>满血 <b>${fmt(hp0)}</b></span>
       <span>已造成 <b>${fmt(hp0-left)}</b></span>
-      <span>${dead ? '<span style="color:var(--ok);font-weight:700">已击破</span>' : ('剩余 <b style="color:var(--bad)">'+fmt(left)+'</b> ('+Math.round(left/hp0*100)+'%)')}</span>
-      <div style="flex:1"></div>
+      <span>${dead ? '<span style="color:var(--ok);font-weight:700">击杀</span>' : ('剩余 <b style="color:var(--bad)">'+fmt(left)+'</b> ('+Math.round(left/hp0*100)+'%)')}</span>
       <span>可提供 <b>${fmt(wavePotential(w))}</b> 分</span>
     </div>
     ${segs.length?`<div class="hpline">${segs.map(s=>`<span><span class="dot sq" style="background:${segColor(s.team)};vertical-align:middle"></span> ${esc((findTeam(s.team)||{}).name||"")} ${fmt(s.damage)}</span>`).join("")}</div>`:""}
@@ -2370,7 +1996,7 @@ function waveDetailHTML(w, idx){
 function renderWaves(){
   const sim = simOf();
   const box = $("#waves");
-  $("#waveCnt").textContent = visibleWaveGroups(sim).reduce((n,g)=>n+g.waves.length,0) + " 波 · 已击破 " + countKilled(sim) + " 波";
+  $("#waveCnt").textContent = visibleWaveGroups(sim).reduce((n,g)=>n+g.waves.length,0) + " 波 · 击杀 " + countKilled(sim) + " 波";
 
   const L = layout();
   const groups = visibleWaveGroups(sim);
@@ -2399,12 +2025,12 @@ function renderWaves(){
       </span>` : "";
 
     const head = `<div class="rg-head" role="button" tabindex="0" aria-expanded="${isOpen}" data-rtoggle="${g.round}" title="点击展开 / 收起该轮次的波次">
-      <span class="toggle">▸</span><span class="rg-action">${isOpen?"收起":"展开"}</span>
       <span class="rg-badge">R${g.round}</span>
-      <span class="rg-meta">${alive.length} 波 · 满血 <b>${fmt(hpTot)}</b> · 可提供 <b>${fmt(potTot)}</b></span>
+      <span class="rg-meta">${kd}/${alive.length} 击杀</span>
       ${bar}
-      <span class="rg-meta">${kd}/${alive.length} 击破</span>
-      ${tids.map(id=>{ const t=findTeam(id); return t ? `<span class="wown" style="background:#eef0f5;color:#3a4358;border-left:3px solid ${segColorOf(id)}">${esc(t.name)}</span>` : ""; }).join("")}
+      <span class="rg-action">${isOpen?"收起":"展开"}<svg class="ui-icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      <span class="rg-meta rg-numbers">满血 <b>${fmt(hpTot)}</b>　可提供 <b>${fmt(potTot)} 分</b></span>
+      ${isOpen?"":tids.map(id=>{ const t=findTeam(id); return t ? `<span class="wown" style="--team:${segColorOf(id)}">${esc(t.name)}</span>` : ""; }).join("")}
     </div>`;
 
     const body = g.waves.map(({w,idx})=>{
@@ -2416,11 +2042,11 @@ function renderWaves(){
       const exp = !!state.openWave[w.id];
       const e0 = (w.enemies||[]).find(e=>e&&e.name);
       const nm = (w.enemies||[]).filter(e=>e&&e.name).map(e=>e.name).join(" / ") || "空波次";
-      const st = !has ? "—" : (dead ? "已击破" : (left>=hp0-1e-6 ? "未触及" : "残 "+Math.round(left/hp0*100)+"%"));
+      const st = !has ? "—" : (dead ? "击杀" : (left>=hp0-1e-6 ? "未触及" : "残 "+Math.round(left/hp0*100)+"%"));
       return `<div class="wrow ${dead&&has?"dead":""} ${exp?"exp":""}" data-wid="${w.id}" data-owner="${owner?owner.id:""}" data-teams="${wtids.join(" ")}" title="点击展开 / 收起该波详情">
           <span class="wno">${idx+1}</span>
-          <span class="wico">${e0?`<button class="boss-avatar-btn" data-boss-wave="${w.id}" data-boss-index="${w.enemies.indexOf(e0)}" title="查看 ${esc(e0.name)}" aria-label="查看 ${esc(e0.name)} 大图和信息"><img src="${esc(e0.icon)}" alt="" loading="lazy" draggable="false" onerror="if(!resourceImageError(this))this.style.visibility='hidden'"></button>`:""}</span>
-          <span class="wnm" title="${esc(nm)}">${esc(nm)}</span>
+          <span class="wico">${e0?`<button class="boss-avatar-btn" data-boss-wave="${w.id}" data-boss-index="${w.enemies.indexOf(e0)}" title="查看 ${esc(e0.name)}" aria-label="查看 ${esc(e0.name)} 大图和信息"><img src="${esc(bossPortrait(e0))}" alt="" loading="lazy" draggable="false" onerror="if(!resourceImageError(this))this.style.visibility='hidden'"></button>`:""}</span>
+          <button class="wnm" type="button" aria-expanded="${exp}" title="查看${esc(nm)}的波次详情">${esc(nm)}</button>
           <span class="wbar">${ has && hp0>0
             ? `<span class="hp sm" data-teams="${wtids.join(" ")}">${wsegs.map(s=>`<span class="seg" data-team="${s.team}" style="width:${Math.min(100,s.damage/hp0*100)}%;background:${segColorOf(s.team)}" title="${esc((findTeam(s.team)||{}).name||"")}：造成 ${fmt(s.damage)}"></span>`).join("")}${dead?"":`<span class="rem"></span>`}</span>`
             : `<span class="rg-meta">—</span>` }</span>
@@ -2440,7 +2066,11 @@ function renderWaves(){
     h.onkeydown = e => {if(e.key==="Enter"||e.key===" "){e.preventDefault();h.click();}};
     h.onclick = () => {
       const rd = Number(h.dataset.rtoggle);
-      animateMatrixFold(h.parentElement, !state.openRound[rd], () => {state.openRound[rd] = !state.openRound[rd];renderWavesKeepScroll();});
+      animateMatrixFold(h.parentElement, !state.openRound[rd], () => {
+        const focus=h===document.activeElement;
+        state.openRound[rd]=!state.openRound[rd];renderWavesKeepScroll();
+        if(focus)box.querySelector('[data-rtoggle="'+rd+'"]')?.focus({preventScroll:true});
+      });
     };
   });
 
@@ -2449,7 +2079,9 @@ function renderWaves(){
     row.onclick = () => {
       const wid = row.dataset.wid;
       state.openWave[wid] = !state.openWave[wid];
+      const focus=row.contains(document.activeElement);
       renderWavesKeepScroll();
+      if(focus)[...box.querySelectorAll('.wrow')].find(n=>n.dataset.wid===wid)?.querySelector('.wnm')?.focus({preventScroll:true});
     };
   });
 
@@ -2575,9 +2207,7 @@ function openBuffDialog(tid){
 function selectTeamBuff(tid,buffId){
   const team=findTeam(tid);if(!team || buffId && !state.buffs.some(b=>b.id===buffId)) return;
   team.buff=buffId;
-  const buff=state.buffs.find(b=>b.id===buffId),trigger=[...document.querySelectorAll('[data-buff]')].find(b=>b.dataset.buff===tid);
-  if(trigger){trigger.innerHTML=buffButtonHTML(buff);trigger.title=buff?fillDesc(buff):'选择增幅回路';}
-  save();renderTeamPop();window.plannerUI?.sync();closeBuffDialog();
+  save();window.haloStudio?.sync?.();closeBuffDialog();
 }
 function closeBuffDialog(){
   const previous=BUFF_DIALOG;BUFF_DIALOG=null;document.getElementById('buffDlg').hidden=true;
@@ -2596,6 +2226,17 @@ function initBuffDialog(){
   };
 }
 
+// newtower 的 tag.icon 使用 RoleLabel 编号，与六种属性在角色表中的顺序不同。
+const BOSS_RES_LABELS = new Map([['气动',1],['导电',2],['热熔',3],['冷凝',4],['湮灭',5],['衍射',6]]);
+function resistanceIcon(element){
+  const n=BOSS_RES_LABELS.get(element);
+  return n ? `<img class="resist-symbol" src="assets/ui/resistance/SP_RoleLabelF${n}.webp" alt="" draggable="false" onerror="this.hidden=true">` : '';
+}
+function bossResistanceHTML(elements,suffix='抗性'){
+  if(!Array.isArray(elements)||!elements.length)return `<span class="boss-resist neutral">${suffix?'抗性均衡':'均衡'}</span>`;
+  return elements.map(name=>`<span class="boss-resist" data-element="${esc(name)}">${resistanceIcon(name)}${esc(name)}${suffix}</span>`).join('');
+}
+
 let BOSS_DIALOG=null;
 function bindBossViews(scope){
   scope.querySelectorAll("[data-boss-wave],[data-boss-stage]").forEach(button=>{
@@ -2605,14 +2246,17 @@ function bindBossViews(scope){
   });
 }
 function bossHandbookHTML(enemy){
-  const stage=MX_STAGES[String(state.stageId)];
-  const base=stage?.waves.find(b=>String(b.id)===String(enemy.wid));
-  const entry=typeof MATRIX_BOSS_DETAILS!=="undefined" ? MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(enemy.wid)] : null;
-  if(!base || !entry || String(entry.monsterId)!==String(base.monsterId) || enemy.monsterId!=null && String(enemy.monsterId)!==String(entry.monsterId)) return `<section class="boss-handbook"><h3>BOSS 特性</h3><p class="boss-feature-empty">该关卡暂无对应特性资料。</p></section>`;
+  const base=MX_STAGES[state.stageId]?.waves.find(b=>String(b.id)===String(enemy.wid));
+  const entry=typeof MATRIX_BOSS_DETAILS!=="undefined" && MATRIX_BOSS_DETAILS[state.stageId]?.[enemy.wid];
+  if(!base||!entry||String(entry.monsterId)!==String(base.monsterId)||enemy.monsterId!=null&&String(enemy.monsterId)!==String(base.monsterId))return '<section class="boss-handbook"><h3>BOSS 特性</h3><p class="boss-feature-empty">该关卡暂无对应特性资料。</p></section>';
   const paragraph=text=>esc(String(text)).replace(/\n/g,'<br>');
-  const sections=(entry.sections||[]).map(group=>`<section class="boss-feature-group"><h4>${group.kind===1?'基础特性':'额外特性'}</h4>${group.entries.map(item=>`<article class="boss-feature-card"><h5>${esc(item.title)}</h5><p>${paragraph(item.desc)}</p></article>`).join('')}</section>`).join('');
-  const recommendations=(entry.recommendations||[]).length?`<section class="boss-feature-group boss-recommendation"><h4>阵容方向</h4>${entry.recommendations.map(text=>`<p>${paragraph(text)}</p>`).join('')}</section>`:'';
-  return `<section class="boss-handbook"><h3>BOSS 特性</h3>${entry.desc?`<p>${paragraph(entry.desc)}</p>`:''}${sections||'<p class="boss-feature-empty">暂无特性资料。</p>'}${recommendations}</section>`;
+  const sections=(entry.sections||[]).map(group=>{
+    const heading=group.kind===1?'基础特性':'额外特性';
+    const cards=group.entries.map(item=>`<article class="boss-feature-card">${item.title&&item.title!==heading?`<h5>${esc(item.title)}</h5>`:''}<p>${paragraph(item.desc)}</p></article>`);
+    return `<section class="boss-feature-group"><h4>${heading}</h4>${cards.join('')}</section>`;
+  }).join('');
+  const recommendations=entry.recommendations?.length?`<section class="boss-feature-group boss-recommendation"><h4>阵容方向</h4>${entry.recommendations.map(text=>`<p>${paragraph(text)}</p>`).join('')}</section>`:'';
+  return `<section class="boss-handbook"><h3>BOSS 特性</h3>${entry.desc?`<p>${paragraph(entry.desc)}</p>`:''}${sections||(!entry.desc?'<p class="boss-feature-empty">暂无特性资料。</p>':'')}${recommendations}</section>`;
 }
 function openBossDialog(wid,ei,stageBossId){
   if(stageBossId && typeof window.matrixNavigate==='function'){
@@ -2626,18 +2270,17 @@ function openBossDialog(wid,ei,stageBossId){
     enemy=wave?wave.enemies.find(e=>String(e.wid)===stageBossId):mkBossFromStage(boss);
   }
   if(!enemy || !enemy.name) return;
-  closeTeamPop();if(ROLE_DIALOG) closeRoleDialog();
+  if(ROLE_DIALOG) closeRoleDialog();
   BOSS_DIALOG={focus:document.activeElement};
   const sim=simOf(),left=wave?Math.max(0,sim.hp[wave.id]):null;
-  const info=[['属性抗性',(enemy.res||[]).join(' / ')||'均衡'],['敌人类型',enemy.chest?'奇藏 BOSS':'矩阵 BOSS'],['关卡等级',state.period.monsterLevel??'未提供']];
   const hpEntry=wave?matchedEnemyHp(wave,enemy):null;
+  const info=[['敌人类型',enemy.chest?'奇藏 BOSS':'矩阵 BOSS'],['关卡等级',hpEntry?.level??state.period.monsterLevel??'未提供']];
   if(wave) info.push(['单体血量',fmt(enemyHpOf(wave,enemy))],['血量依据',hpSourceLabel(hpEntry)]);
-  if(hpEntry) info[2]=['关卡等级',hpEntry.level];
-  if(wave) info.push(['当前轮次' ,'R'+wave.round],['本轮总血量',fmt(waveHp(wave))],['剩余血量',fmt(left)],['可提供积分',fmt(wavePotential(wave))+' 分'],['其中击破奖励',fmt(killScoreOf(wave))+' 分']);
+  if(wave) info.push(['当前轮次' ,'R'+wave.round],['本轮总血量',fmt(waveHp(wave))],['剩余血量',fmt(left)],['可提供积分',fmt(wavePotential(wave))+' 分'],['其中击杀奖励',fmt(killScoreOf(wave))+' 分']);
   const handbook=typeof MATRIX_BOSS_DETAILS!=='undefined'?MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(enemy.wid)]:null;
   const art=handbook?.monsterId===enemy.monsterId && handbook.art ? handbook.art : enemy.icon;
   const image=art?`<img src="${esc(art)}" alt="${esc(enemy.name)}" onerror="if(!resourceImageError(this)){this.hidden=true;this.nextElementSibling.hidden=false}"><span hidden>暂无大图</span>`:'<span>暂无大图</span>';
-  document.getElementById('bossDialogBody').innerHTML=`<div class="boss-large-art">${image}</div><div class="boss-info"><span class="boss-eyebrow">MATRIX / BOSS</span><h2 id="bossDialogTitle">${esc(enemy.name)}</h2><p>${esc(state.period.label||'当期矩阵')}</p><dl>${info.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(String(value))}</dd></div>`).join('')}</dl></div>${bossHandbookHTML(enemy)}`;
+  document.getElementById('bossDialogBody').innerHTML=`<div class="boss-large-art">${image}</div><div class="boss-info"><span class="boss-eyebrow">MATRIX / BOSS</span><h2 id="bossDialogTitle">${esc(enemy.name)}</h2><p>${esc(state.period.label||'当期矩阵')}</p><dl><div><dt>属性抗性</dt><dd>${bossResistanceHTML(enemy.res,'')}</dd></div>${info.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(String(value))}</dd></div>`).join('')}</dl></div>${bossHandbookHTML(enemy)}`;
   document.getElementById('bossDlg').hidden=false;
   document.getElementById('bossDialogClose').focus({preventScroll:true});
 }
@@ -2669,9 +2312,9 @@ function eSlotHTML(w, e, ei){
   if((w.enemies||[]).filter(x=>x&&x.name).length===1) left = sim.hp[w.id];
   else left = hp * Math.max(0,sim.hp[w.id]) / Math.max(1,waveHp(w));
   const dead = left <= 1e-6;
-  return `<div class="eSlot filled" role="button" tabindex="0" data-boss-wave="${w.id}" data-boss-index="${ei}" data-wid="${w.id}" data-ei="${ei}" title="${esc(e.name)}${e.res&&e.res.length?(" · "+e.res.join("/")+"抗性"):" · 抗性均衡"}${e.chest?" · 积分 BOSS（倍率 ×"+scoreMultOf(w).toFixed(2)+"｜击破 +"+killScoreOf(w)+"）":""} · 血量 ${fmt(hp)}${dead?" · 已击破":" · 剩余 "+fmt(left)}">
-    ${avatarHTML(e.icon, e.name)}
-    ${e.res&&e.res.length?`<span class="res">${e.res.map(r=>`<s style="background:${EL_COLOR[r]||EL_COLOR.零}">${esc(r)}</s>`).join("")}</span>`:`<span class="res"><s style="background:var(--tag-neutral)">均衡</s></span>`}
+  return `<div class="eSlot filled" role="button" tabindex="0" data-boss-wave="${w.id}" data-boss-index="${ei}" data-wid="${w.id}" data-ei="${ei}" title="${esc(e.name)}${e.res&&e.res.length?(" · "+e.res.join("/")+"抗性"):" · 抗性均衡"}${e.chest?" · 积分 BOSS（倍率 ×"+scoreMultOf(w).toFixed(2)+"｜击破 +"+killScoreOf(w)+"）":""} · 血量 ${fmt(hp)}${dead?" · 击杀":" · 剩余 "+fmt(left)}">
+    ${avatarHTML(esc(bossPortrait(e)), e.name)}
+    <span class="res">${bossResistanceHTML(e.res,'抗')}</span>
     ${e.chest?`<span class="sc">奇藏</span>`:""}
     <div class="nm">${esc(e.name)}</div>
   </div>`;
@@ -2717,8 +2360,8 @@ function renderSummary(){
 
   $("#sumStats").innerHTML = `
     <div class="stat"><i>上场队伍</i><b>${sim.active.length}</b></div>
-    <div class="stat"><i>击破 BOSS</i><b>${killed}</b></div>
-    <div class="stat"><i>折算总伤害</i><b>${fmt(sim.totalDamage)}</b></div>
+    <div class="stat"><i>击杀 BOSS</i><b>${killed}</b></div>
+    <div class="stat"><i>推演总伤害</i><b>${fmt(sim.totalDamage)}</b></div>
   `;
   const fat = fatigueMap();
   $("#contrib").innerHTML = sim.active.map((t,i)=>{
@@ -2726,16 +2369,18 @@ function renderSummary(){
     const engaged = Object.keys(r.perWave||{}).length;   // 实际造成伤害的 BOSS 波次数
     const cross = teamSwitchCount(r)>0;
     const bad = t.members.some(m=>m && (fat[m.id]||0)>fatigueLimitOf(m.id));
-    return `<div class="row">
-      <span class="dot" style="background:${teamColor(i)}"></span>
-      <span class="nm">${esc(t.name)}${cross?` <span class="tag cross" style="padding:0 5px" title="自动统计：实际打到 ${engaged} 个 BOSS 波次，转火 ${teamSwitchCount(r)} 次，完全击破 ${r.cleared} 个">转火 ${teamSwitchCount(r)} 次</span>`:""}${bad?` <span class="tag bad" style="padding:0 5px">疲劳超限</span>`:""}</span>
-      <span class="sc">${fmt(r.score!=null?r.score:Math.max(0,Number(t.score)||0))}${r.chests>0?` <span class="tag" style="padding:0 5px;color:var(--ok)">${t.scoreIncludesKillBonus?"含奇藏 ":"奇藏 +"}${fmt(r.killScore)}</span>`:""}</span>
-    </div>`;
+    return `<button type="button" class="row" data-order="${i}" title="定位到第 ${i+1} 支上场队伍">
+      <span class="rank-place"></span>
+      <span class="nm">${esc(t.name)}${cross?` <span class="tag cross" style="padding:0 5px" title="自动统计：实际打到 ${engaged} 个 BOSS 波次，转火 ${teamSwitchCount(r)} 次，击杀 ${r.cleared} 个">转火 ${teamSwitchCount(r)} 次</span>`:""}${bad?` <span class="tag bad" style="padding:0 5px">疲劳超限</span>`:""}</span>
+      ${r.chests>0?`<span class="rank-chest">${t.scoreIncludesKillBonus?"含奇藏 ":"奇藏 +"}${fmt(r.killScore)}</span>`:""}
+      <span class="sc">${fmt(r.score??0)} 分</span>
+      <span class="share"><i style="--team:${teamColor(i)}"></i><span></span><b></b></span>
+    </button>`;
   }).join("") || `<div class="empty-note" style="padding:10px">还没有上场的队伍</div>`;
 
   renderHpOverview(sim);
   window.plannerUI?.dashboard();
-  window.plannerUI?.sync();
+  window.haloStudio?.sync?.();
 }
 function TOP_TIER(v, rules){
   let idx = -1;
@@ -2757,7 +2402,7 @@ function renderHpOverview(sim){
     const segs = [];
     gw.forEach(w=>(sim.seg[w.id]||[]).forEach(s=>{ if(s.damage>1e-6) segs.push(s); }));
     const tids = roundTeamIds(layout(), sim, gw);
-    const st = !alive.length ? "空" : (allDead ? "击破" : (leftTot>=hpTot-1e-6 ? "未触及" : "残 "+Math.round(leftTot/hpTot*100)+"%"));
+    const st = !alive.length ? "空" : (allDead ? "击杀" : (leftTot>=hpTot-1e-6 ? "未触及" : "残 "+Math.round(leftTot/hpTot*100)+"%"));
     return `<div role="button" tabindex="0" class="rrow ${allDead?"dead":""} ${(state.openRound||{})[g.round]?"on":""}" data-rjump="${g.round}" data-teams="${tids.join(" ")}" title="点击即在下方「波次次序」展开该轮次（高亮行=当前展开的轮次）">
       <span class="rno">R${g.round}</span>
       <span style="flex:0 0 38px;font-size:10.5px;color:var(--faint);font-weight:700">${alive.length} 波</span>
@@ -2795,18 +2440,9 @@ function renderIntel(){
   const p = state.period;
   const tag = (p.season && p.season.tag) || "";
   const ver = (p.season && p.season.start) ? (p.season.start + " – " + (p.season.end||"")) : "";
-  const rt = realTable();                            // 当期是否有实测血量表
-  const nR = rt ? ((rt.singularity && rt.singularity.rounds) || []).length : 0;
 
-  const periodIds = singularityStageIds();
-  const position = periodIds.indexOf(String(state.stageId));
-  const periodSel = `<div class="period-switcher">
-    <button class="period-step" id="periodNewer" aria-label="上一期（更新）" ${position<=0?"disabled":""}>‹</button>
-    <label class="period-select-wrap"><span>矩阵期次</span><select id="periodSel" aria-label="选择矩阵期次">
-    ${periodIds.map((k,i)=>{const v=MX_STAGES[k];return `<option value="${k}" ${String(state.stageId)===k?"selected":""}>${esc(stageLabel(v))}${i===0?" · 最新":""}</option>`;}).join("")}
-    </select></label>
-    <button class="period-step" id="periodOlder" aria-label="下一期（更早）" ${position<0||position>=periodIds.length-1?"disabled":""}>›</button>
-  </div>`;
+  const label=document.getElementById("haloPeriod");
+  if(label)label.textContent=p.label||"奇点扩张";
 
   const buffs = state.buffs.map(b=>`<div class="buffcard">
       <img src="${b.iconUrl || (b.icon ? MATRIX_ASSET + b.icon + ".webp" : "")}" alt="" onerror="if(!resourceImageError(this))this.style.visibility='hidden'">
@@ -2814,7 +2450,7 @@ function renderIntel(){
         <div class="bt">${esc(b.name)}</div>
         <div class="bd">${esc(fillDesc(b))}</div>
       </div>
-    </div>`).join("") || `<div class="note">暂无回路数据，点上方「爬取当期矩阵」获取。</div>`;
+    </div>`).join("") || `<div class="note">本期暂无回路数据。</div>`;
 
   const roleChips = state.roles.map(id=>{
     const c = CH_INDEX[id];
@@ -2828,7 +2464,7 @@ function renderIntel(){
 
   const tiers = (p.scoreLevelRule||[]).filter(r=>r.value>0).map(r=>{
     const hit = (simOf().totalScore >= r.value);
-    return `<span class="${hit?"ok":""}">${fmt(r.value)}</span>`;
+    return `<span data-threshold="${Number(r.value)}" class="${hit?"ok":""}">${fmt(r.value)}</span>`;
   }).join("");
 
   const tasks = [].concat(
@@ -2837,19 +2473,13 @@ function renderIntel(){
   ).map(x=>`<div class="t ${x.t==='循环'?'task-cycle':'task-challenge'}"><b class="task-kind">${x.t}</b><span class="task-description">${esc(x.d)}</span>${x.pt?`<span class="task-points" aria-label="任务分值 ${Number(x.pt)}"><small aria-hidden="true">◇</small>${fmt(Number(x.pt))}</span>`:""}</div>`).join("");
 
   box.innerHTML = `
-    ${periodSel}
     <div class="intel-row period-caption"><span class="period-badge">奇点扩张</span><span class="src" title="${esc(p.source||"—")}">${esc(tag)}${ver?(" · "+esc(ver)):""}</span></div>
-    <div><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px">增幅回路</div>${buffs}</div>
-    ${state.roles.length?`<div><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px">强化共鸣者</div><div class="chips" style="margin-top:0">${roleChips}${spChip}</div></div>`:""}
-    ${tiers?`<div><div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px">积分档位</div><div class="tierlist">${tiers}</div></div>`:""}
+    <div><div class="intel-label">增幅回路</div>${buffs}</div>
+    ${state.roles.length?`<div><div class="intel-label">强化共鸣者</div><div class="chips" style="margin-top:0">${roleChips}${spChip}</div></div>`:""}
+    ${tiers?`<div><div class="intel-label">积分档位</div><div class="tierlist">${tiers}</div></div>`:""}
     ${tasks?`<details class="sec period-tasks" style="border-top:1px dashed var(--border)"><summary>周期 / 挑战任务</summary><div class="tasklist">${tasks}</div></details>`:""}
   `;
 
-  window.plannerUI?.dock();
-  const sel = $("#periodSel");
-  if(sel) sel.onchange = () => switchMatrixPeriod(sel.value);
-  $("#periodNewer").onclick = () => {if(position>0) switchMatrixPeriod(periodIds[position-1]);};
-  $("#periodOlder").onclick = () => {if(position>=0 && position<periodIds.length-1) switchMatrixPeriod(periodIds[position+1]);};
 
 }
 
@@ -2893,7 +2523,7 @@ let pendingCharSlot=null;
 function pendingCharTarget(){
   if(!pendingCharSlot) return null;
   const {tid,si}=pendingCharSlot,t=findTeam(tid);
-  if(!t || !Number.isInteger(si) || si<0 || si>=t.members.length || t.members[si]){pendingCharSlot=null;return null;}
+  if(!t || !Number.isInteger(si) || si<0 || si>=t.members.length || (t.members[si]&&!pendingCharSlot.replace)){pendingCharSlot=null;return null;}
   return pendingCharSlot;
 }
 
@@ -2937,7 +2567,7 @@ function bindUnitDrag(scope){
 }
 
 /* =========================================================================
-   角色库抽屉（中屏 / 手机）：<1360px 时共鸣者库变成可开合的侧边抽屉
+   角色库抽屉（中屏 / 手机）：<1200px 时共鸣者库变成可开合的侧边抽屉
    ========================================================================= */
 let poolOpen = false;
 function setPoolOpen(v){
@@ -2952,9 +2582,7 @@ function setPoolOpen(v){
 /* 选中角色的持续反馈：角色头像打勾，可放入的槽位亮起（跨栏也能看清当前选择） */
 function markPicked(){
   window.plannerUI?.pick();
-  const target=pendingCharTarget();
-  document.querySelectorAll("#pool .unit").forEach(u=> u.classList.toggle("sel", !!pickedChar && u.dataset.cid===pickedChar));
-  document.querySelectorAll("#teams .slot").forEach(s=> s.classList.toggle("armed", !!pickedChar || !!target && s.dataset.tid===target.tid && Number(s.dataset.si)===target.si));
+  document.querySelectorAll("#pool .unit").forEach(u=>u.classList.toggle("sel",!!pickedChar && u.dataset.cid===pickedChar));
 }
 
 /* =========================================================================
@@ -2962,11 +2590,9 @@ function markPicked(){
    ========================================================================= */
 function renderAll(){
   invalidateSim();
-  renderPool(); renderTeams(); renderWavesKeepScroll(); renderSummary(); renderIntel(); renderAccountMatrix(); renderBossChips(); renderBossPool();
+  syncTeamNames();renderPool(); renderWavesKeepScroll(); renderSummary(); renderIntel(); renderAccountMatrix(); renderBossChips(); renderBossPool();
   if(typeof window.renderPersonalDashboard==="function")window.renderPersonalDashboard();
-  applyTeamHighlight(state.hoverTeam || state.selectedTeam);
-  markPicked();                                 // 重建 DOM 后恢复选中/就绪态
-  renderTeamPop();                              // 悬浮窗跟随刷新（未打开时自动跳过）
+  markPicked();
   if(ROLE_DIALOG) renderRoleDialog();
   roleSyncTeams(false).catch(()=>{});
 }
@@ -2983,9 +2609,10 @@ function save(){
 }
 function load(options={}){
   try{
-    const raw = localStorage.getItem(LS_KEY); if(!raw) return false;
-    const d = JSON.parse(raw);
-    if(!d || !Array.isArray(d.waves) || !Array.isArray(d.teams)) return false;
+    const d = options.payload ?? JSON.parse(localStorage.getItem(LS_KEY)||"null");
+    if(!d || !Array.isArray(d.waves) || !Array.isArray(d.teams) || !d.teams.length) return false;
+    if(d.teams.some(t=>!t||(t.members!=null&&!Array.isArray(t.members))))return false;
+    if(d.waves.some(w=>!w||!Array.isArray(w.enemies)||w.enemies.some(e=>!e)))return false;
     repairLoadedIds(d);
     const valid = MX_STAGES[String(d.stageId)]?.mode === "singularity";
     const sid = options.latest || !valid ? MX_CUR.singularity : d.stageId;
@@ -2993,10 +2620,14 @@ function load(options={}){
     if(!applyStage(sid, {source:"内置数据 " + MX_VER, online:false, resetWaves:false})) return false;
     state.fatigueLimit=d.fatigueLimit??1;
     state.specialId=resetPeriod ? state.special : (d.specialId ?? state.special);
-    state.teams=(d.teams||[]).map(t=>({id:t.id,name:t.name,members:(t.members||[null,null,null]).map(id=>id?CH_INDEX[id]||null:null),roleConfigs:cleanRoleConfigs(t.roleConfigs),buff:t.buff||"",waves:t.waves??1,score:Math.max(0,Number(t.score)||0),scoreIncludesKillBonus:t.scoreIncludesKillBonus===true,on:t.on!==false}));
+    state.teams=(d.teams||[]).map(t=>({id:t.id,name:t.name,members:[0,1,2].map(i=>CH_INDEX[t.members?.[i]]||null),roleConfigs:cleanRoleConfigs(t.roleConfigs),buff:t.buff||"",waves:t.waves??1,score:Math.max(0,Number(t.score)||0),scoreIncludesKillBonus:t.scoreIncludesKillBonus===true,on:t.on!==false}));
     syncTeamNames();
-    state.waves=(d.waves||[]).map(w=>({id:w.id,round:w.round||1,enemies:(w.enemies||[]).map(e=>({uid:nid(),wid:e.wid,monsterId:e.monsterId,name:e.name||"",icon:e.icon||"",res:e.res||[],chest:!!e.chest}))}));
-    if(resetPeriod || d.matrixHpSchema!==MATRIX_HP_SCHEMA) {state.waves=wavesFromStage(MX_STAGES[sid]);autoSplitWaves();}
+    if(resetPeriod||d.matrixHpSchema!==MATRIX_HP_SCHEMA||!d.waves.length){
+      state.waves=wavesFromStage(MX_STAGES[sid]);
+      autoSplitWaves();
+    }else{
+      state.waves=d.waves.map(w=>({id:w.id,round:w.round||1,enemies:(w.enemies||[]).map(e=>({uid:nid(),wid:e.wid,monsterId:e.monsterId,name:e.name||"",icon:e.icon||"",res:e.res||[],chest:!!e.chest}))}));
+    }
     const buffIds=new Set(state.buffs.map(b=>b.id));state.teams.forEach(t=>{if(t.buff&&!buffIds.has(t.buff))t.buff="";});
     return state.teams.length>0;
   }catch(e){ return false; }
@@ -3029,14 +2660,14 @@ function defaultStateFor(mode){
 
 $("#search").oninput = e => { state.filters.q=e.target.value; renderPool(); };
 
-$("#btnAddTeam").onclick = () => {
+function addTeam(){
   if(ROLE_DIALOG) closeRoleDialog();closeTeamPop();setPoolOpen(false);pickedChar=null;
   state.teams.push(defaultTeam(state.teams.length));
-  state.selectedTeam=state.teams.at(-1).id;state.hoverTeam=null;window.plannerUI?.holdSelection();
+  state.selectedTeam=state.teams.at(-1).id;
   autoSplitWaves();                       // 新增队伍后重新均分（boss rush 默认编排）
   renderAll(); save();
-  window.plannerUI?.reveal();
-};
+  window.haloStudio?.reveal?.();
+}
 if(CUSTOM_BOSSES_ENABLED && $("#btnAddWave")) $("#btnAddWave").onclick = () => {
   const last = state.waves[state.waves.length-1];
   const rd = last ? (Number(last.round)||1) : 1;
@@ -3051,7 +2682,7 @@ $("#btnToggleRounds").onclick = () => {
   const groups = visibleWaveGroups();
   const anyOpen = groups.some(g=>state.openRound[g.round]);
   groups.forEach(g=>{ state.openRound[g.round] = !anyOpen; });
-  renderWavesKeepScroll(); applyTeamHighlight(state.hoverTeam);
+  renderWavesKeepScroll();
 };
 /* 把波次按「上场队伍」平均分配（boss rush 的默认编排：余数给靠前的队伍）。
    这是工具自己维护的，界面上不再让玩家手调；待命队伍不吃波次。 */
@@ -3075,8 +2706,6 @@ $("#btnClear").onclick = () => {
 
 
 /* ---- 角色库抽屉 / 手机「更多」菜单 ---- */
-const _btnPoolOpen = $("#btnPoolOpen");
-if(_btnPoolOpen) _btnPoolOpen.onclick = () => {pendingCharSlot=null;setPoolOpen(true);};
 const _scrim = $("#poolScrim");
 if(_scrim) _scrim.onclick = () => setPoolOpen(false);
 
@@ -3097,7 +2726,7 @@ document.addEventListener("keydown", ev=>{
   const kd = $("#kuroDlg"), pd = $("#posterDlg");
   if(kd && !kd.hidden){ setKuroOpen(false); return; }
   if(pd && !pd.hidden){ setPosterOpen(false); return; }
-  if(poolOpen){ const restore=!pendingCharTarget();setPoolOpen(false);if(restore)$("#btnPoolOpen").focus({preventScroll:true}); }
+  if(poolOpen)setPoolOpen(false);
 });
 function exportPayload(){
   syncTeamNames();
@@ -3122,9 +2751,10 @@ $("#btnImport").onclick = () => {
     r.onload=()=>{
       try{
         const d=JSON.parse(r.result);
-        localStorage.setItem(LS_KEY, JSON.stringify(d));
-        load(); renderAll(); renderSettings(); syncModeTabs();
-        toast("配置已导入");
+        if(!d?.teams?.length||!load({latest:true,payload:d}))throw Error("无效方案");
+        save();
+        renderAll(); renderSettings(); syncModeTabs();
+        toast(String(d.stageId)===state.stageId?"配置已导入":"队伍已套用当期矩阵，请核对增幅回路");
       }catch(e){ toast("文件解析失败"); }
     };
     r.readAsText(f);
@@ -3497,11 +3127,11 @@ function setKuroOpen(v){
    ========================================================================= */
 const POSTER_W = 1080;
 const PC = {
-  bg:"#eef1f6", panel:"#ffffff", border:"#dde3ee", border2:"#cbd4e3",
-  text:"#172033", muted:"#475569", faint:"#64748b",
-  accent:"#4a63e7", accentSoft:"#e8ecff",
-  em1:"#141d33", em2:"#0f172a", onEm:"#f8fafc", onEm2:"#c8d2e2",
-  ok:"#12a37a", warn:"#d98a00", bad:"#dc3f5c", trough:"#e6eaf2", idle:"#64748b",
+  bg:"#161925", panel:"#202538", border:"#333a50", border2:"#495875",
+  text:"#f2f2fa", muted:"#c5cfe4", faint:"#aebbd3",
+  accent:"#a6c1ff", accentSoft:"#323c57",
+  em1:"#25283a", em2:"#1c2030", onEm:"#fff", onEm2:"#c8d2e2",
+  ok:"#72e1c6", warn:"#efc888", bad:"#ffad9f", trough:"#363e55", idle:"#8796b3",
 };
 const POSTER_FONT = '"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif';
 
@@ -3526,6 +3156,7 @@ function pClipText(g,txt,maxW){
 function pText(g,txt,x,y,o){
   o = o||{};
   pFont(g, o.size||15, o.weight||400);
+  if(o.heading) g.font='700 '+o.size+'px "Songti SC", SimSun, serif';
   g.fillStyle = o.fill||PC.text;
   g.textAlign = o.align||"left";
   g.textBaseline = o.base||"alphabetic";
@@ -3589,12 +3220,12 @@ function pAvatar(g,x,y,d,m,imgs,useArt){
 
 function pPosterBadge(g,x,y,value,color){
   g.save();g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fillStyle=color;g.fill();
-  g.strokeStyle="#fff";g.lineWidth=2;g.stroke();
-  pText(g,String(value),x,y+1,{size:12,weight:800,fill:"#fff",align:"center",base:"middle"});g.restore();
+  g.strokeStyle=PC.bg;g.lineWidth=2;g.stroke();
+  pText(g,String(value),x,y+1,{size:12,weight:800,fill:PC.bg,align:"center",base:"middle"});g.restore();
 }
 function pPosterDps(g,value,x,y){
-  g.save();g.font="italic 800 30px Georgia,serif";g.textAlign="right";g.textBaseline="alphabetic";
-  const ink=g.createLinearGradient(x-180,y-30,x,y);ink.addColorStop(0,"#315fd2");ink.addColorStop(1,"#8d58ba");
+  g.save();g.font="italic 700 30px Bahnschrift, Arial, sans-serif";g.textAlign="right";g.textBaseline="alphabetic";
+  const ink=g.createLinearGradient(x-180,y-30,x,y);ink.addColorStop(0,"#efc888");ink.addColorStop(1,"#ffebbe");
   g.fillStyle=ink;g.fillText(value,x,y);g.restore();
 }
 /* ---------- 主绘制：所有内容一次画进一张长图 ---------- */
@@ -3620,17 +3251,18 @@ function pDrawInto(cv, o, imgs, useArt){
   g.fillStyle = PC.bg; g.fillRect(0,0,W,H);
   /* 顶部一层很淡的品牌色渐变，增加层次 */
   const wash = g.createLinearGradient(0,0,0,420);
-  wash.addColorStop(0,"rgba(74,99,231,.10)"); wash.addColorStop(1,"rgba(74,99,231,0)");
+  wash.addColorStop(0,"rgba(74,99,231,.10)"); wash.addColorStop(1,"rgba(143,164,219,0)");
   g.fillStyle = wash; g.fillRect(0,0,W,420);
 
   let y = PAD;
 
   /* ---- 页头 ---- */
-  pText(g, "终焉矩阵 · 队伍排布", PAD, y+34, {size:30, weight:800, fill:PC.text});
+  pText(g, "终焉矩阵 · 队伍排布", PAD, y+34, {size:30, heading:true, fill:PC.text});
   const per = state.period || {};
-  const sub = [per.label, (per.cycle&&per.cycle.name), (per.season&&per.season.name)].filter(Boolean).join(" · ");
+  const sub = per.label || [per.cycle?.name, per.season?.name].filter(Boolean).join(" · ");
   pText(g, sub || "—", PAD, y+62, {size:14, fill:PC.faint, max:W-2*PAD-260});
-  pText(g, "奇点扩张", PAD, y+84, {size:13, fill:PC.accent, weight:700});
+  pText(g, "奇点扩张", PAD, y+84, {size:13, fill:PC.warn, weight:700});
+  g.fillStyle=PC.warn; g.fillRect(PAD,y+H_HEAD,W-2*PAD,1);
   const now = new Date();
   pText(g, "生成于 " + now.toLocaleString("zh-CN",{hour12:false}), W-PAD, y+34, {size:13, fill:PC.faint, align:"right"});
   pText(g, visibleWaves.length + " 波 · " + rows.length + " 支上场队伍", W-PAD, y+58, {size:13, fill:PC.faint, align:"right"});
@@ -3642,11 +3274,11 @@ function pDrawInto(cv, o, imgs, useArt){
   sg.addColorStop(0, PC.em1); sg.addColorStop(1, PC.em2);
   pFillRR(g, PAD, y, W-2*PAD, H_SUM, 18, sg);
   const rg = g.createRadialGradient(W-PAD-40, y+10, 10, W-PAD-40, y+10, 420);
-  rg.addColorStop(0,"rgba(74,99,231,.42)"); rg.addColorStop(1,"rgba(74,99,231,0)");
+  rg.addColorStop(0,"rgba(143,164,219,.20)"); rg.addColorStop(1,"rgba(143,164,219,0)");
   g.save(); pRR(g,PAD,y,W-2*PAD,H_SUM,18); g.clip(); g.fillStyle=rg; g.fillRect(PAD,y,W-2*PAD,H_SUM); g.restore();
 
   pText(g, fmt(sim.totalScore), PAD+26, y+62, {size:46, weight:800, fill:"#ffffff"});
-  const tw = pText(g, "预估总积分", PAD+26, y+84, {size:13, fill:PC.onEm2});
+  const tw = pText(g, "最终估计得分", PAD+26, y+84, {size:13, fill:PC.onEm2});
   const tierTxt = ($("#tierHint")||{}).textContent || "";
   if(tierTxt){
     pFont(g,12,700); const bw = g.measureText(tierTxt).width + 22;
@@ -3657,7 +3289,7 @@ function pDrawInto(cv, o, imgs, useArt){
   }
   const stats = [
     ["上场队伍", String(sim.active.length)],
-    ["击破 BOSS", String(countKilled(sim))],
+    ["击杀 BOSS", String(countKilled(sim))],
     ["折算总伤害", fmt(sim.totalDamage)],
   ];
   const cw = (W-2*PAD-52-(stats.length-1)*12)/stats.length;
@@ -3687,32 +3319,36 @@ function pDrawInto(cv, o, imgs, useArt){
     g.fillStyle = col; g.fillRect(PAD, y, 6, H_TEAM-14); g.restore();
 
     const bx = PAD+22;
-    pFillRR(g, bx, y+16, 62, 24, 12, col);
-    pText(g, "第 " + (i+1) + " 顺位", bx+31, y+28, {size:11.5, weight:700, fill:"#fff", align:"center", base:"middle"});
-    pText(g, t.name || "—", bx, y+60, {size:19, weight:800, max:250});
+    g.save();
+    g.font="italic 700 28px Bahnschrift, Arial, sans-serif";
+    g.fillStyle=PC.accent; g.textAlign="left"; g.textBaseline="alphabetic";
+    g.fillText(String(i+1).padStart(2,"0"), bx, y+36);
+    g.restore();
+    pText(g, "上场顺位", bx+48, y+32, {size:12, fill:PC.faint});
+    pText(g, t.name || "—", bx, y+68, {size:22, heading:true, max:250});
     const buff = state.buffs.find(b=>b.id===t.buff);
-    pText(g, "增幅回路 " + (buff ? buff.name : "未选择"), bx, y+82, {size:12.5, fill:PC.faint, max:250});
+    pText(g, "增幅回路 " + (buff ? buff.name : "未选择"), bx, y+98, {size:12.5, fill:PC.faint, max:250});
     const engaged = Object.keys(r.perWave||{}).length;
-    pText(g, (teamSwitchCount(r)>0 ? "转火 " + teamSwitchCount(r) + " 次 · " : "") + "击破 " + (r.cleared||0) + " 波",
-          bx, y+104, {size:12, fill: r.shortfall>0 ? PC.bad : PC.muted, max:250});
+    pText(g, (teamSwitchCount(r)>0 ? "转火 " + teamSwitchCount(r) + " 次 · " : "") + "击杀 " + (r.cleared||0) + " 波",
+          bx, y+122, {size:12, fill: r.shortfall>0 ? PC.bad : PC.muted, max:250});
 
     /* 3 个角色 */
-    const ax = PAD+300, d = 58;
+    const d = 60, gap = 50, ax = (W-3*d-2*gap)/2;
     t.members.forEach((m,si)=>{
-      const x = ax + si*(d+16);
+      const x = ax + si*(d+gap);
       if(m){
         pAvatar(g, x, y+22, d, m, imgs, useArt);
         const cfg=roleConfigOf(t,m.id);
         pPosterBadge(g,x+d-2,y+24,cfg.chain??"—",PC.accent);
-        pText(g, characterLabel(m), x+d/2, y+22+d+18, {size:12.5, weight:600, align:"center", max:d+18});
+        pText(g, characterLabel(m), x+d/2, y+22+d+18, {size:12.5, weight:600, align:"center", max:d+gap-6});
         const wi=imgs["weapon:"+cfg.weapon.id],wd=36,wx=x+(d-wd)/2,wy=y+111;
-        pFillRR(g,wx,wy,wd,wd,8,"#eef1fa");
+        pFillRR(g,wx,wy,wd,wd,8,"#333c54");
         if(wi && useArt) g.drawImage(wi,wx,wy,wd,wd);
         else if(imgs["symbol:"+m.weapon]){
           g.save();g.globalAlpha=.65;g.drawImage(imgs["symbol:"+m.weapon],wx+2,wy+2,wd-4,wd-4);g.restore();
         }
         else pText(g,m.weapon||"武器",wx+wd/2,wy+22,{size:10,fill:PC.muted,align:"center"});
-        if(cfg.weapon.id) pPosterBadge(g,wx+wd-1,wy+2,cfg.refinement??"—","#9b7539");
+        if(cfg.weapon.id) pPosterBadge(g,wx+wd-1,wy+2,cfg.refinement??"—",PC.warn);
         pText(g,cfg.weapon.name||"未选择武器",x+d/2,y+167,{size:10.5,fill:PC.muted,align:"center",max:d+18});
         const echoInfo=(cfg.detail.echoes||[]).length ? "声骸 "+cfg.detail.echoes.map(e=>e.cost??"?").join("") : cfg.detail.id?"未装备声骸":"声骸未读取";
         pText(g,echoInfo,x+d/2,y+187,{size:9.5,fill:PC.faint,align:"center",max:d+18});
@@ -3720,7 +3356,7 @@ function pDrawInto(cv, o, imgs, useArt){
         if(echoRating.ready) pText(g,(echoRating.profile.generic?"通用 ":"评分 ")+echoRating.total.toFixed(1)+" "+echoRating.grade,x+d/2,y+204,{size:9.5,fill:PC.accent,align:"center",max:d+18});
       }else{
         g.beginPath(); g.arc(x+d/2, y+22+d/2, d/2-1.5, 0, Math.PI*2);
-        g.fillStyle = "#eef1f7"; g.fill();
+        g.fillStyle = "#333c54"; g.fill();
         g.setLineDash([4,4]); g.strokeStyle = PC.border2; g.lineWidth = 1.5; g.stroke(); g.setLineDash([]);
         pText(g, "空位", x+d/2, y+22+d/2+1, {size:12, fill:PC.faint, align:"center", base:"middle"});
       }
@@ -3763,14 +3399,14 @@ function pDrawInto(cv, o, imgs, useArt){
       if(leftTot > 1e-6){                       // 剩余血量用斜纹底表示
         const lw = Math.max(2, barW * (leftTot/hpTot));
         g.save(); g.beginPath(); g.rect(cx, y+13, lw, 16); g.clip();
-        g.fillStyle = "#dfe4ee"; g.fillRect(cx, y+13, lw, 16);
-        g.strokeStyle = "#cbd4e3"; g.lineWidth = 1.5;
+        g.fillStyle = "#333c54"; g.fillRect(cx, y+13, lw, 16);
+        g.strokeStyle = "#515978"; g.lineWidth = 1.5;
         for(let k=-16; k<lw+16; k+=7){ g.beginPath(); g.moveTo(cx+k, y+29); g.lineTo(cx+k+16, y+13); g.stroke(); }
         g.restore();
       }
     }
     pText(g, "满血 " + fmt(hpTot) + " · 可提供 " + fmt(potTot) + " 分", barX, y+44, {size:11.5, fill:PC.faint});
-    pText(g, kd + "/" + alive.length + " 击破", W-PAD, y+26, {size:12.5, weight:700, align:"right",
+    pText(g, kd + "/" + alive.length + " 击杀", W-PAD, y+26, {size:12.5, weight:700, align:"right",
       fill: kd>=alive.length && alive.length ? PC.ok : PC.muted});
     y += H_RR;
   });
@@ -3796,7 +3432,7 @@ function pDrawInto(cv, o, imgs, useArt){
     const dotX = x+colW-stW-nmW-12;
     g.beginPath(); g.arc(dotX, yy+15, 5, 0, Math.PI*2); g.fillStyle = col; g.fill();
     pText(g, owner ? owner.name : "未覆盖", dotX+12, yy+20, {size:11.5, fill: owner?PC.muted:PC.faint, max:nmW});
-    const st = dead ? "已击破" : (left >= hp0-1e-6 ? "未触及" : ("残 " + Math.round(left/Math.max(1,hp0)*100) + "%"));
+    const st = dead ? "击杀" : (left >= hp0-1e-6 ? "未触及" : ("残 " + Math.round(left/Math.max(1,hp0)*100) + "%"));
     pText(g, st, x+colW, yy+20, {size:11, align:"right", fill: dead ? PC.ok : (left>=hp0-1e-6 ? PC.faint : PC.warn)});
   });
   y += wrows*H_WR;
@@ -3880,7 +3516,7 @@ function setPosterOpen(v){
   else{POSTER.version++;POSTER.busy=false;posterReleaseURL(POSTER.downloadUrl);POSTER.downloadUrl="";POSTER.blob=null;POSTER.url="";}
 }
 
-/* 右栏折叠采用高度动画；期次切换保持滚动位置与队伍。 */
+/* 战局详情折叠。 */
 function matrixMotionAllowed(){return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;}
 function animateMatrixFold(el, opening, commit){
   if(el.dataset.animating) return;
@@ -3900,18 +3536,6 @@ function initMatrixTransitions(){
     animateMatrixFold(detail,!detail.open,()=>{detail.open=!detail.open;});
   });
 }
-function switchMatrixPeriod(id){
-  if(MX_STAGES[String(id)]?.mode!=="singularity" || String(id)===state.stageId)return;
-  const panel=$("#colWaves"),scroll=panel.scrollTop,pageY=window.scrollY;
-  if(!applyStage(id,{source:"内置数据 "+MX_VER,online:false,resetWaves:true}))return;
-  state.openRound={};state.openWave={};closeTeamPop();
-  renderAll();renderSettings();syncModeTabs();save();
-  if(document.body.dataset.workspace==="boss")window.renderBossAtlas?.();
-  panel.scrollTop=scroll;window.scrollTo({top:pageY,behavior:"instant"});
-  if(matrixMotionAllowed()) for(const selector of ["#intel","#waves","#sum"]){const el=$(selector);if(el?.animate)el.animate([{opacity:.3,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)"}],{duration:300,easing:"cubic-bezier(.2,.8,.2,1)"});}
-  toast("已切换到第 "+(state.period.cycle.id||id)+" 期");
-}
-
 /* =========================================================================
    启动
    ========================================================================= */
@@ -3936,13 +3560,12 @@ function switchMatrixPeriod(id){
   setTimeout(()=>document.body.classList.remove("reveal"), 1500);
 })();
 </script>
-<div id="teamPop" class="tpop" hidden></div>
-<script src="data/interface_motion.js?v=7fd69363e913ec0c"></script>
-<script src="data/planner.js?v=96d444c991026c5e"></script>
-<script src="data/character_archive.js?v=8797f604ca135597"></script>
-<script src="data/workspace_nav.js?v=60476c24a3a8758c"></script>
+<script src="data/planner.js?v=7ec5820e92114f55"></script>
+<script src="data/character_archive.js?v=9ce2e8a674e1d661"></script>
+<script src="data/workspace_nav.js?v=2b0434b6a4c31edd"></script>
 <script src="data/weapon_archive.js?v=de13d27d8d1e7522"></script>
-<script src="data/cloud_config.js?v=1b44c1679760a413"></script>
-<script src="data/cloud_plans.js?v=8c7d99216dc4dd73"></script>
+<script src="data/halo_rail.js?v=26c30d6bff93e096"></script>
+<script src="data/halo_battle.js?v=ed5a15c52e87d7e4"></script>
+<script src="data/halo_studio.js?v=2e5dd9915a6acca7"></script>
 </body>
 </html>

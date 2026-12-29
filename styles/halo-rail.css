@@ -1,0 +1,211 @@
+/* 编排顺位。面板独立滚动，动作和动效均由 #haloRail 限定。 */
+#haloRail{
+  --hr-row:90px;
+  --hr-dim:var(--dust,var(--sub));
+  --hr-stroke:var(--line,color-mix(in srgb,var(--ink) 15%,transparent));
+  --hr-duration:var(--dur,300ms);
+  display:block;position:relative;isolation:isolate;min-width:0;min-height:0;
+  max-height:var(--halo-rail-height,calc(5 * var(--hr-row)));
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;overflow-anchor:none;
+  scrollbar-width:thin;scrollbar-color:var(--hr-stroke) transparent;
+}
+#haloRail:empty{display:none}
+#haloStudio .hr-page{display:none}
+#haloRail .hr-row{
+  display:grid;grid-template-columns:clamp(50px,6.3cqw,68px) minmax(0,1fr);
+  align-items:center;gap:6px;text-align:left;position:relative;isolation:isolate;
+  width:100%;height:var(--hr-row);min-width:0;min-height:0;
+  margin:0;padding:0 3px 0 0;background:none;border:0;box-shadow:none;border-radius:0;
+  color:var(--ink);font:inherit;letter-spacing:normal;cursor:pointer;user-select:none;
+  overflow:visible;transform:none;
+}
+/* 数字、队名和头像共用整行的拖放区域，经过子元素时不切断手势。 */
+#haloRail .hr-row>*{pointer-events:none}
+#haloRail .hr-row:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+#haloRail .hr-row:after{
+  content:"";position:absolute;inset:auto 0 0 18px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--hr-stroke) 38%,var(--hr-stroke) 77%,transparent);
+}
+#haloRail .hr-row:before{
+  content:"";position:absolute;inset:2px 0 3px 0;
+  background:linear-gradient(104deg,transparent,var(--soft) 42%,transparent 98%);
+  clip-path:polygon(0 0,100% 0,95% 100%,0 100%);
+  z-index:-1;opacity:0;transition:opacity .2s;
+}
+#haloRail .hr-row[aria-pressed=true]:before{opacity:1}
+#haloRail .hr-row[aria-pressed=true] :is(.hr-name,.hr-score){color:var(--focus)}
+#haloRail .hr-order{
+  display:flex;position:relative;align-items:center;justify-content:center;
+  margin-left:14px;color:var(--hr-dim);height:100%;
+}
+#haloRail .hr-order:before{
+  content:"";position:absolute;width:7px;height:7px;box-sizing:border-box;
+  background:var(--page);border:1px solid var(--hr-dim);left:-11px;top:50%;translate:0 -50%;rotate:45deg;
+}
+#haloRail .hr-order:after{
+  content:"";position:absolute;left:-8px;top:0;height:100%;width:5px;z-index:-1;
+  background:linear-gradient(var(--hr-stroke),var(--hr-stroke)) left center/1px 100% no-repeat,
+             repeating-linear-gradient(180deg,var(--hr-stroke) 0 1px,transparent 1px 8px) left center/5px 41px no-repeat;
+}
+#haloRail .hr-rank{
+  display:block;width:78%;height:auto;max-width:43px;overflow:visible;color:inherit;
+  transition:transform var(--hr-duration) ease,color var(--hr-duration);
+}
+#haloRail .hr-rank path:first-child{opacity:.86}
+#haloRail .hr-row[aria-pressed=true] .hr-rank{color:var(--focus);transform:scale(1.09)}
+#haloRail .hr-row[aria-pressed=true] .hr-rank path:first-child{opacity:1}
+#haloRail .hr-row[aria-pressed=true] .hr-order:before{opacity:0}
+#haloRail .hr-pointer{
+  position:absolute;left:-16px;top:50%;translate:0 -50%;color:var(--trim);
+  display:block;visibility:hidden;z-index:2;pointer-events:none;
+}
+#haloRail .hr-row[aria-pressed=true] .hr-pointer{visibility:visible}
+#haloRail .hr-pointer svg{display:block;width:17px;height:46px;overflow:visible}
+#haloRail .hr-ticket{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+  gap:5px 4px;align-items:center;min-width:0;padding-right:3px;
+}
+#haloRail .hr-name{
+  font:700 16px/1.35 var(--serif);letter-spacing:.03em;white-space:nowrap;
+  max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;
+}
+#haloRail .hr-score{
+  font:700 15px/1.2 var(--num);letter-spacing:0;font-variant-numeric:tabular-nums;
+  max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#haloRail .hr-idle .hr-score{font:inherit;font-size:12px;font-weight:500;color:var(--sub)}
+#haloRail .hr-idle .hr-faces{opacity:.62}
+#haloRail .hr-faces{
+  display:flex;gap:clamp(6px,.85cqw,10px);grid-column:1/-1;align-items:center;
+  min-width:0;margin:3px 0 1px 2px;
+}
+:is(#haloRail,#haloRoster) .hr-face{
+  display:grid;grid-template:100% / 100%;place-items:center;flex:none;width:min(28%,clamp(29px,3.74cqw,39px));
+  aspect-ratio:1;overflow:hidden;border-radius:50%;font-size:13px;
+  background:color-mix(in srgb,var(--sub) 10%,var(--page));
+  box-shadow:0 0 0 1.4px color-mix(in srgb,var(--hr-element) 89%,var(--page)),
+             0 0 6px 1px color-mix(in srgb,var(--hr-element) 23%,transparent);
+}
+:is(#haloRail,#haloRoster) .hr-face img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+:is(#haloRail,#haloRoster) .hr-empty{background:none;box-shadow:none;border:1px dashed var(--hr-stroke)}
+#haloRail .hr-drag{opacity:.45}
+#haloRail .hr-drop{background:var(--soft);box-shadow:inset 0 -2px var(--focus)}
+@media(hover:hover){
+  #haloRail .hr-row:hover:before{opacity:1}
+  #haloRail .hr-row:hover .hr-rank{color:var(--focus)}
+}
+@container orbit (max-width:910px){
+  #haloRail .hr-row{grid-template-columns:49px minmax(0,1fr);gap:4px}
+  #haloRail .hr-ticket{padding-right:0}
+  #haloRail .hr-name{font-size:15px}
+  #haloRail .hr-score{font-size:14px}
+}
+@container orbit (max-width:840px){
+  #haloRail{--hr-row:84px}
+  #haloRail .hr-row{grid-template-columns:44px minmax(0,1fr);gap:3px}
+  #haloRail .hr-name{font-size:14px}
+  #haloRail .hr-score{font-size:13px;letter-spacing:-.02em}
+  #haloRail .hr-ticket{column-gap:2px}
+}
+@container orbit (max-width:705px){
+  #haloStudio .hr-viewport{
+    display:flex;align-items:stretch;min-width:0;
+  }
+  #haloStudio .hr-viewport:has(.hr-long) .hr-page{
+    flex:0 0 clamp(26px,8cqw,36px);display:flex;align-self:stretch;
+    color:var(--trim);cursor:pointer;
+  }
+  #haloStudio .hr-page::before{
+    content:"";width:8px;height:8px;border:solid currentColor;
+    border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);
+  }
+  #haloStudio .hr-page:first-child::before{transform:rotate(135deg)}
+  #haloStudio .hr-page:disabled{cursor:default;opacity:.25}
+  #haloStudio .hr-page:focus-visible{outline-offset:-2px}
+  #haloRail{
+    flex:1 1 0;display:flex;flex-wrap:nowrap;max-height:none;min-height:0;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;overscroll-behavior-y:auto;
+    scrollbar-width:none;
+  }
+  #haloRail.hr-long,#haloRail.hr-long .hr-row{touch-action:pan-y pinch-zoom;cursor:grab}
+  #haloRail.hr-panning .hr-row{cursor:grabbing}
+  #haloRail::-webkit-scrollbar{display:none}
+  #haloRail .hr-row{
+    display:flex;flex:0 0 20%;flex-direction:column;align-items:center;
+    gap:0;width:auto;height:auto;padding:4px 0 2px;
+  }
+  #haloRail .hr-row:after,#haloRail .hr-row:before,#haloRail .hr-faces{display:none}
+  #haloRail .hr-order{width:100%;height:36px;margin-left:0;align-items:flex-start}
+  #haloRail .hr-rank{width:24px;height:18px}
+  #haloRail .hr-order:before{left:50%;top:26px;translate:-50% -50%;width:5px;height:5px}
+  #haloRail .hr-order:after{left:0;top:26px;width:100%;height:1px;background:var(--hr-stroke)}
+  #haloRail .hr-pointer{left:50%;top:26px;translate:-50% -50%}
+  #haloRail .hr-pointer svg{rotate:90deg;width:13px;height:33px}
+  #haloRail .hr-ticket{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding-inline:2px}
+  #haloRail .hr-name{font-size:13px;font-weight:600;line-height:1.4;font-family:inherit;letter-spacing:0}
+  #haloRail .hr-score{font-size:12px;font-weight:500;line-height:1.3}
+  #haloRail:not(.hr-long) .hr-row{flex:1 0 20%}
+}
+@container orbit (max-width:390px){
+  #haloRail .hr-name{font-size:12px}
+}
+@container orbit (max-width:355px){
+  #haloRail.hr-long .hr-row{flex-basis:25%}
+}
+@media(prefers-reduced-motion:reduce){
+  #haloRail .hr-row:before,#haloRail .hr-rank{transition:none}
+}
+
+/* 快速选队与顺位栏共用头像光环及数字字形。 */
+body:has(#haloRoster[open]){overflow:hidden}
+#haloRoster{
+  --sub:var(--night-sub);--page:var(--night-bg);--hr-stroke:var(--night-line);
+  width:min(476px,calc(100vw - 24px));max-width:none;padding:0;margin:auto;
+  max-height:88dvh;border:1px solid #a6c1ff40;border-radius:16px;color:var(--night-ink);
+  background:radial-gradient(ellipse at 0 0,#2c3147,transparent 58%),#181c2b;
+  box-shadow:0 26px 80px #040618a6;overflow:hidden
+}
+#haloRoster::backdrop{background:#0609149e;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#haloRoster[open]{display:flex;flex-direction:column}
+#haloRoster .roster-title{
+  display:flex;justify-content:space-between;align-items:center;padding:16px 14px 14px 20px;
+  background:var(--night-rule) bottom/100% 1px no-repeat
+}
+#haloRoster h2{margin:0 0 2px;font:700 20px/1.4 var(--night-serif);letter-spacing:.06em}
+#haloRoster small{color:var(--night-sub);font-size:12px}
+#haloRoster button{font:inherit;color:inherit;cursor:pointer;border:0;box-shadow:none;background:none}
+#haloRoster #haloRosterClose{width:40px;height:40px;border-radius:50%;font:300 24px/1 var(--night-num);color:var(--night-sub);background:#acc4ff0c}
+#haloRosterRows{
+  position:relative;max-height:min(62dvh,540px);overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#a6c1ff40 transparent;scrollbar-width:thin;padding:6px 10px 10px
+}
+#haloRosterRows button{
+  display:grid;grid-template-columns:30px 1fr 110px 66px;align-items:center;gap:10px;min-height:59px;
+  text-align:left;padding:0 12px;width:100%;border-bottom:1px solid #a6c1ff14;border-radius:0
+}
+#haloRosterRows button[aria-pressed=true]{
+  color:var(--night-blue);background:linear-gradient(90deg,#a6c1ff23,#a6c1ff09);
+  box-shadow:inset 3px 0 var(--night-blue);border-radius:6px
+}
+#haloRosterRows button:focus-visible{outline:2px solid var(--night-gold);outline-offset:-2px}
+#haloRosterRows .hr-rank{width:100%;color:var(--night-sub)}
+#haloRosterRows [aria-pressed=true] .hr-rank{color:var(--night-gold)}
+#haloRosterRows b{font:700 16px/1.4 var(--night-serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#haloRosterRows strong{font:600 15px/1.2 var(--night-num);text-align:right}
+#haloRosterRows .hr-faces{display:flex;gap:7px}
+#haloRosterRows .hr-face{width:calc((100% - 14px) / 3)}
+@media(max-width:440px){
+  #haloRosterRows button{grid-template-columns:26px 1fr 94px 60px;gap:7px;min-height:56px;padding:0 8px}
+  #haloRosterRows b{font-size:15px}
+  #haloRosterRows strong{font-size:14px}
+}
+@media(max-width:355px){
+  #haloRosterRows button{grid-template-columns:24px 1fr 79px 54px;gap:5px;padding:0 4px}
+  #haloRosterRows b{font-size:14px}
+  #haloRosterRows strong{font-size:13px}
+}
+@media(hover:hover){#haloRosterRows button:hover,#haloRoster #haloRosterClose:hover{background-color:#abc2ff14}}
+@media(prefers-reduced-motion:no-preference){
+  #haloRoster[open]{animation:roster-enter .22s ease-out}
+  @keyframes roster-enter{from{opacity:0;transform:translateY(10px) scale(.99)}}
+}

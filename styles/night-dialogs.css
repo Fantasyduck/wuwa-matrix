@@ -1,0 +1,312 @@
+/* 编排的弹层。沿用舞台的蓝色选中态、金色刻度与标题字体。 */
+:is(#colPool,#roleDlg,#buffDlg,#bossDlg,#posterDlg) {
+  color-scheme:dark;
+  --ink:var(--night-ink);
+  --sub:var(--night-sub);
+  --line:var(--night-line);
+  --sea:var(--night-blue);
+  --foam:#a6c1ff14;
+  --accent:var(--night-blue);
+  --faint:var(--night-sub);
+  --muted:var(--night-sub);
+  --border:var(--night-line);
+  --border-2:#acc5f33d;
+  --panel-2:var(--night-deep);
+  --sheet:linear-gradient(135deg,#202538fa,#191d2efa 68%,#1c2233fa);
+  --banner:radial-gradient(ellipse at 0 0,#efc88815,transparent 56%),
+    linear-gradient(112deg,#1f2230,#242c43 75%,#29334d);
+  --glass-edge:inset 0 1px #ffffff09;
+  color:var(--ink);
+}
+:is(#roleDlg,#buffDlg,#bossDlg,#posterDlg) {
+  background:#070b19ae;
+  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);
+}
+#roleDialogBody,#buffDlg .buff-dialog-card,#bossDlg .boss-dialog-card,#posterDlg .dlg-card {
+  background:var(--sheet);
+  border:1px solid var(--border-2);
+  border-radius:16px;
+  box-shadow:var(--glass-edge),0 24px 88px -10px #020410c9;
+  overscroll-behavior:contain;
+}
+#roleDialogBody,#roleDlg .role-weapon-grid,#buffDlg .buff-dialog-card,
+#bossDlg .boss-dialog-card,#colPool .col-body,#posterDlg :is(.dlg-card,.poster-prev) {
+  scrollbar-width:thin;
+  scrollbar-color:#a6c1ff4a transparent;
+}
+#colPool .col-head,#roleDlg .role-hero,#buffDlg .buff-dialog-head,#posterDlg .dlg-h {
+  background:var(--banner);
+  border-color:#edc98950;
+}
+#colPool .col-head h2,#roleDialogTitle,#buffDialogTitle,#bossDialogTitle,
+#bossDlg .boss-handbook h3,#posterDlg .dlg-h>b {
+  color:var(--ink);
+  font-family:var(--night-serif);
+  font-weight:700;
+  letter-spacing:.04em;
+}
+#colPool .col-head h2 .ui-icon,#roleDlg .role-eyebrow,
+#buffDlg .buff-dialog-head>div>span,#bossDlg .boss-eyebrow {color:var(--night-gold)}
+#colPool #closePool,#roleClose,#buffDlg [data-buff-close],#bossDialogClose,#posterDlg #posterClose {
+  padding:0;
+  min-width:36px;
+  min-height:36px;
+  border-radius:50%;
+  background:#181d2ebf;
+  color:var(--sub);
+  border:1px solid var(--border-2);
+  box-shadow:none;
+}
+#colPool #closePool:hover,#roleClose:hover,#buffDlg [data-buff-close]:hover,
+#bossDialogClose:hover,#posterDlg #posterClose:hover {background:#35415e;color:var(--ink)}
+:is(#colPool,#roleDlg,#buffDlg,#bossDlg,#posterDlg) :is(button,select,a,input,[role=button]):focus-visible {
+  outline:2px solid var(--night-blue);
+  outline-offset:2px;
+  box-shadow:none;
+}
+
+/* 共鸣者库 */
+#colPool {
+  border-color:var(--border-2);
+  background:var(--night-bg);
+}
+#colPool .col-head h2 {font-size:18px}
+#colPool .col-head .cnt,#colPool .pool-search .ui-icon,#colPool .empty-note {color:var(--sub)}
+#colPool .pool-tools {
+  background:var(--night-bg);
+  box-shadow:0 6px 16px -11px #000b;
+}
+#colPool #search,#roleDlg .role-config-grid input:not([type=range]),
+#roleDlg .echo-modal-select select {
+  color:var(--ink);
+  background:var(--night-deep);
+  border-color:var(--border-2);
+  border-radius:8px;
+  box-shadow:none;
+}
+#colPool #search::placeholder,#roleDlg .role-config-grid input::placeholder {color:#99a6c0}
+#colPool #search:focus,#roleDlg .role-config-grid input:not([type=range]):focus {
+  border-color:var(--night-blue);
+  box-shadow:0 0 0 3px #a6c1ff17;
+}
+#colPool :is(#elChips,#rankChips),#roleDlg .role-tabs {
+  background:var(--night-panel);
+  box-shadow:inset 0 0 0 1px var(--line);
+  border-radius:9px;
+}
+#colPool .pool-tools .chip {background:transparent;color:var(--sub)}
+#colPool #ownChips .chip,#colPool #clearFilters {color:var(--night-blue);background:var(--foam)}
+#colPool :is(#elChips,#rankChips,#ownChips) .chip.on,
+#roleDlg .role-tabs button.on,#roleDlg :is(.role-level-ticks,.role-weapon-ranks) button[aria-pressed=true] {
+  background:var(--night-blue);
+  color:var(--night-deep);
+  border-color:transparent;
+  box-shadow:none;
+  border-radius:7px;
+}
+#colPool #pickStatus:not([hidden]) {
+  background:linear-gradient(100deg,#efc88818,transparent);
+  color:var(--night-gold);
+  border-left:2px solid var(--night-gold);
+  border-radius:0;
+}
+#colPool #pickStatus button {color:var(--sub)}
+#colPool #pool {gap:9px}
+#colPool #pool .unit {
+  background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 18%,#313851),#1e2338);
+  border-radius:9px;
+  box-shadow:0 0 0 1px var(--line);
+}
+#colPool #pool .unit img {background:transparent;object-fit:contain}
+#colPool #pool .unit .el {box-shadow:0 0 0 1.5px #161925de,0 0 5px var(--tone)}
+#colPool #pool .unit .nm {background:linear-gradient(transparent,#101528ad 48%,#101528f7 100%)}
+#colPool .unit .used.buff {background:var(--night-gold);color:#36260e}
+#colPool .unit .own {background:var(--night-mint);color:#102824}
+#colPool #pool .unit.exhausted {opacity:.58}
+#colPool #pool .unit:not(.exhausted):hover,
+#colPool #pool .unit.sel {box-shadow:0 0 0 1.5px var(--tone),0 0 12px color-mix(in srgb,var(--tone) 35%,transparent)}
+#colPool #pool .unit.sel {outline-color:var(--night-blue)}
+#colPool #pool .unit.sel::after {color:var(--night-deep)}
+
+/* 角色与装备 */
+#roleDlg .role-portrait {
+  background:radial-gradient(circle at 50% 68%,#8896bc,#414c6a 57%,#252b41 85%);
+  border-radius:50%;
+  border-color:var(--night-gold);
+  box-shadow:0 0 0 4px #efc8880e,0 6px 14px #03061740;
+}
+#roleDlg .role-hero p,#buffDlg .buff-dialog-head p {color:var(--sub)}
+#roleDlg .role-source {background:#a6c1ff14;color:var(--night-blue);border-color:#a6c1ff4d}
+#roleDlg .halo-role-actions {background:#151a29;border-color:var(--line)}
+#roleDlg .halo-role-actions button {color:var(--night-blue)}
+#roleDlg .halo-role-actions button:last-child {color:#ffabb1}
+#roleDlg .halo-role-actions button:hover {background:var(--foam)}
+#roleDlg .btn,#roleDlg .role-weapon-ranks button,#roleDlg .role-level-control,
+#roleDlg .role-weapon-trigger,#roleDlg .role-weapon-card,
+#roleDlg .role-stats>div,#roleDlg .role-echoes article,#buffDlg .buff-option:not(.selected) {
+  background:#ffffff05;
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:var(--glass-edge);
+}
+#roleDlg .btn {color:var(--night-blue);background:var(--foam)}
+#roleDlg .btn:disabled,#roleDlg .role-config-grid input:disabled:not([type=range]),
+#roleDlg .role-level-control.unavailable {
+  color:#93a0b9;
+  border-color:#dae2ff16;
+  background:#11152270;
+}
+#roleDlg .role-read-error {background:#ffc28110;border-color:#ffc2814f;color:#ffcf96}
+#roleDlg .role-empty {background:transparent;border-color:var(--line)}
+#roleDlg .role-level-control {--meter:var(--night-gold)}
+#roleDlg .role-level-control:first-child {--meter:var(--night-blue)}
+#roleDlg .role-level-heading output {font-family:var(--night-num);font-style:italic;color:var(--meter)}
+#roleDlg .role-level-heading output small {color:var(--meter)}
+#roleDlg .role-level-control input[type=range] {
+  --rail:var(--meter);
+  background:linear-gradient(90deg,var(--rail) var(--fill),#48516a var(--fill)) center/100% 4px no-repeat;
+}
+#roleDlg .role-level-control input[type=range]:disabled {--rail:#727e97}
+#roleDlg .role-level-control input[type=range]::-webkit-slider-thumb {
+  background:var(--rail);
+  border:4px solid #212738;
+  box-shadow:0 0 0 1px var(--rail),0 0 9px #a6c1ff2e;
+}
+#roleDlg .role-level-control input[type=range]::-moz-range-thumb {
+  background:var(--rail);
+  border:4px solid #212738;
+  box-shadow:0 0 0 1px var(--rail),0 0 9px #a6c1ff2e;
+}
+#roleDlg .role-level-control .role-level-ticks button[aria-pressed=true] {background:var(--meter)}
+#roleDlg .role-level-ticks button:not(:disabled,[aria-pressed=true]):hover {background:#a6c1ff22;color:var(--night-ink)}
+#roleDlg .role-level-ticks button:disabled {color:#8b96af}
+#roleDlg .role-weapon-preview,#roleDlg .role-weapon-catalog {background:#13172694;border-color:var(--line)}
+#roleDlg .role-weapon-current-art,#roleDlg .role-weapon-card-art {
+  background:radial-gradient(ellipse at 50% 44%,#4a5774,#242a3e);
+}
+#roleDlg [data-rank="5"] .role-weapon-card-art {background:radial-gradient(ellipse at 50% 44%,#926f48,#3a3030)}
+#roleDlg [data-rank="4"] .role-weapon-card-art {background:radial-gradient(ellipse at 50% 44%,#6b5597,#30294b)}
+#roleDlg img.weapon-placeholder {opacity:1;filter:grayscale(.65) brightness(1.55)}
+#roleDlg .role-weapon-current-copy small,#roleDlg .role-weapon-card>small {color:var(--night-gold)}
+#roleDlg .role-weapon-selected,#buffDlg .selected .buff-check {background:var(--night-blue);color:var(--night-deep)}
+#roleDlg :is(.role-weapon-card[aria-pressed=true],.role-weapon-trigger[aria-expanded=true]),
+#buffDlg .buff-option.selected {
+  background:linear-gradient(112deg,#a6c1ff20,#a6c1ff08);
+  border-color:var(--night-blue);
+  box-shadow:0 0 12px #a6c1ff0a;
+}
+/* 面板与声骸 */
+#roleDlg .role-stats b,#roleDlg :is(.echo-total,.echo-single)>b {font-family:var(--night-num)}
+#roleDlg .echo-score-overview {
+  background:var(--banner);
+  box-shadow:none;
+  border-color:var(--line);
+  border-radius:10px;
+}
+#roleDlg :is(.role-echoes,.echo-score-overview) h3 {color:var(--ink);font-family:var(--night-serif)}
+#roleDlg :is(.echo-unavailable,.echo-placeholder,.echo-modal-select,.echo-total small,.echo-single small) {color:var(--sub)}
+#roleDlg .echo-grade {background:#a6c1ff17;color:var(--night-blue);border-color:var(--line)}
+#roleDlg .echo-grade:is(.grade-c,.grade-b) {background:#72e1c60e;color:var(--night-mint)}
+#roleDlg .echo-grade.grade-s {background:#bc9bfc19;color:#d6bcff}
+#roleDlg .echo-grade:is(.grade-ss,.grade-sss) {background:#efc88816;color:var(--night-gold);border-color:#efc8884f}
+#roleDlg .echo-props span {color:var(--ink);background:#a6c1ff0a;border-color:var(--line)}
+#roleDlg .echo-props :is(.main,.echo-valid-high),#roleDlg .echo-rule-note {color:var(--night-gold)}
+#roleDlg .echo-props .echo-valid-medium {color:#d1b9ff}
+#roleDlg .echo-props .echo-valid-low {color:var(--night-mint)}
+#roleDlg .echo-score-help {background:transparent;border-color:var(--line)}
+#roleDlg .echo-score-help :is(summary,a) {color:var(--night-blue)}
+
+/* 增幅回路 */
+#buffDlg .buff-option-icon {background:radial-gradient(circle,#384460,#1f2539);border:1px solid var(--line)}
+#buffDlg .buff-option-icon:has(img[src$="/augment.svg"]) {background:#313c56}
+#buffDlg .buff-option-icon img[src$="/augment.svg"] {filter:brightness(2.2) saturate(.55)}
+#buffDlg .buff-option-copy b {font:700 16px/1.45 var(--night-serif)}
+#buffDlg .buff-check {border-color:#b0c9ff70}
+#buffDlg .selected .buff-option-copy b {color:var(--night-gold)}
+
+/* 逐波 BOSS 资料 */
+#bossDlg .boss-large-art {
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse at 50% 48%,#a4baff33,transparent 70%);
+}
+#bossDlg .boss-large-art::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(78%,265px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid #efc88867;
+  outline:1px dashed #efc88840;
+  outline-offset:6px;
+}
+#bossDlg .boss-large-art img {filter:drop-shadow(0 12px 18px #03061666)}
+#bossDlg :is(.boss-large-art span,.boss-info p,.boss-info dt,.boss-handbook p,.boss-feature-empty) {color:var(--sub)}
+#bossDlg .boss-info dd {color:var(--ink);font-variant-numeric:tabular-nums}
+#bossDlg .boss-info dl>div,#bossDlg .boss-handbook h3 {border-color:var(--line)}
+#bossDlg .boss-info dl>div:first-child dd,#bossDlg .boss-feature-group h4 {color:var(--night-gold)}
+#bossDlg .boss-feature-card {
+  padding-inline:14px;
+  background:linear-gradient(95deg,#a6c1ff0e,transparent);
+  border:0;
+  border-left:2px solid #a6c1ff73;
+  border-radius:0;
+}
+#bossDlg .boss-feature-card h5 {color:var(--night-blue);font-size:15px}
+#bossDlg .boss-recommendation {border-color:#72e1c629;background:#72e1c60a}
+#bossDlg .boss-recommendation h4 {color:var(--night-mint)}
+
+/* 仅导出对话框，长图使用其自身的画布样式。 */
+#posterDlg .dlg-h>b {font-size:18px}
+#posterDlg .dlg-h {position:sticky;top:0;z-index:1}
+#posterDlg .kmut {color:var(--sub);font-size:12px}
+#posterDlg .kmut b {color:var(--ink);font-variant-numeric:tabular-nums}
+#posterDlg .kok {color:var(--night-mint)}
+#posterDlg .kwarn {color:#ffbf8e}
+#posterDlg .poster-prev {background:var(--night-deep);border-color:var(--line);padding:5px}
+#posterDlg #posterQuality,#posterDlg #posterOpenImage,#posterDlg #posterDl {
+  min-height:36px;
+  background:var(--foam);
+  border:1px solid var(--border-2);
+  border-radius:8px;
+  color:var(--night-blue);
+  font-size:13px;
+  box-shadow:none;
+}
+#posterDlg #posterDl {color:#272135;background:var(--night-gold);border-color:var(--night-gold)}
+#posterDlg #posterBody button:disabled {background:var(--night-deep);color:#9eabc4;border-color:var(--line)}
+@media (hover:hover) {
+  #colPool .pool-tools .chip:not(.on):hover,#colPool #ownChips .chip:not(.on):hover,
+  #roleDlg :is(.role-level-ticks,.role-weapon-ranks) button:not(:disabled,[aria-pressed=true]):hover,
+  #roleDlg .btn:enabled:hover,#roleDlg .role-tabs button:not(.on):hover,
+  #posterDlg #posterQuality:hover:not(:disabled),#posterDlg #posterOpenImage:hover {
+    color:var(--ink);background:#35415e;
+  }
+  #buffDlg .buff-option:not(.selected):hover,#roleDlg :is(.role-weapon-trigger,.role-weapon-card):hover {
+    background:#a6c1ff12;border-color:var(--night-blue);box-shadow:var(--glass-edge);
+  }
+  #posterDlg #posterDl:enabled:hover {background:#ffe0ab}
+}
+@media (max-width:600px) {
+  #bossDlg .boss-large-art::before {width:170px}
+  #roleDlg .halo-role-actions button {min-height:38px}
+  #posterDlg .krow {gap:6px}
+  #posterDlg .krow>div:empty {display:none}
+  #posterDlg #posterQuality,#posterDlg #posterDl,#posterDlg #posterOpenImage {
+    flex:auto;
+    padding-inline:8px;
+    min-height:40px;
+    text-align:center;
+    justify-content:center;
+  }
+  #posterDlg .dlg-h .kmut {display:none}
+  #roleDlg .role-config-grid input:not([type=range]) {font-size:16px}
+}
+@media (max-width:365px) {
+  #colPool .col-head {gap:6px}
+  #colPool .col-head h2 {font-size:16px}
+  #roleDlg .role-tabs {flex-basis:100%}
+  #roleDlg .role-toolbar .btn {width:100%}
+}

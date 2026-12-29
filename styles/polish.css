@@ -85,13 +85,13 @@ button:disabled{transform:none!important}
   .team-foot:hover .open-hint{color:var(--accent)}
 }
 /* 桌面保留三栏，并允许每栏独立滚动。 */
-@media (min-width:1360px){
+@media (min-width:1200px){
   .col{max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px)}
 }
 /* 平板：角色库为抽屉，编队和结果在同一屏比较。 */
-@media (min-width:768px) and (max-width:1359px){
+@media (min-width:768px) and (max-width:1199px){
   .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.92fr);gap:14px;padding:14px;align-items:start}
-  .layout>#colTeams,.layout>#colWaves{width:100%;max-height:calc(100vh - 144px)!important;max-height:calc(100dvh - 144px)!important;order:initial}
+.layout>#colWaves{width:100%;max-height:calc(100vh - 144px)!important;max-height:calc(100dvh - 144px)!important;order:initial}
   header{gap:10px;padding:10px 14px}
   .hbtns{width:100%;gap:6px}
   .hbtns .btn.secondary{display:inline-flex}
@@ -117,7 +117,7 @@ button:disabled{transform:none!important}
   .hbtns.more .btn.secondary{display:inline-flex;animation:surfaceEnter .2s var(--motion)}
   #btnMore{display:inline-flex!important;margin-left:auto}
   .layout{display:flex;flex-direction:column;padding:12px;gap:14px}
-  .layout>#colTeams,.layout>#colWaves{width:100%;max-height:none!important}
+.layout>#colWaves{width:100%;max-height:none!important}
   #colPool{width:min(360px,90vw);max-height:100vh!important;max-height:100dvh!important;padding-bottom:env(safe-area-inset-bottom,0px)}
   .col-head{padding:12px}
   .col-body{padding:10px}
@@ -141,16 +141,6 @@ button:disabled{transform:none!important}
   .sum .contrib .row{flex-wrap:wrap;gap:5px}
   .rg-head{gap:6px;padding:9px}
   .rg-head .rg-meta{font-size:11px}
-  .wrow{display:grid;grid-template-columns:24px 22px minmax(0,1fr) 48px 65px;gap:5px 6px;padding:7px 4px}
-  .wrow .wno,.wrow .wico,.wrow .wnm,.wrow .wst,.wrow .wown{width:auto;max-width:none;min-width:0}
-  .wrow .wno{grid-column:1;grid-row:1}
-  .wrow .wico{grid-column:2;grid-row:1}
-  .wrow .wnm{grid-column:3;grid-row:1}
-  .wrow .wst{grid-column:4;grid-row:1}
-  .wrow .wown{grid-column:5;grid-row:1;padding-inline:4px}
-  .wrow .wbar{grid-column:3 / 6;grid-row:2;min-width:0;line-height:0}
-  .wrow .hp{width:100%;display:flex}
-  .wrow-detail{margin-left:0}
   .tpop{left:10px!important;right:10px;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom,0px));width:auto;max-width:none;max-height:82vh;max-height:82dvh;border-radius:24px;transform-origin:bottom center;animation:sheetEnter .3s var(--motion)}
   .tpop.pop-out{animation:sheetExit .16s ease-in forwards}
   .tpop-head{padding:14px}

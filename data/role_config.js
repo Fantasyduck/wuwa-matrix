@@ -170,7 +170,7 @@ async function fetchRoleDetail(cid,force){
   try{return await task;}catch(e){if(session===ROLE_SESSION) ROLE_ERRORS.set(cid,kuroSafeText(e.message||e));throw e;}
   finally{if(ROLE_PENDING.get(cid)===task) ROLE_PENDING.delete(cid);}
 }
-function roleRefreshViews(){ renderTeams();renderSummary();renderTeamPop();if(ROLE_DIALOG) renderRoleDialog(); }
+function roleRefreshViews(){ renderSummary();if(ROLE_DIALOG) renderRoleDialog(); }
 let ROLE_SYNC_PROMISE=null;
 function roleSyncTeams(force){
   if(ROLE_SYNC_PROMISE) return ROLE_SYNC_PROMISE;
@@ -266,7 +266,20 @@ function bindRoleConfigControls(root){
   });
   root.querySelectorAll('[data-role-level]').forEach(b=>b.onclick=()=>roleSetConfig(b.dataset.roleLevel,b.dataset.level));
   const trigger=root.querySelector('#roleWeaponPicker');
-  if(trigger)trigger.onclick=()=>{ROLE_DIALOG.weaponPicker=!ROLE_DIALOG.weaponPicker;renderRoleDialog();document.getElementById(ROLE_DIALOG.weaponPicker?'roleWeaponSearch':'roleWeaponPicker')?.focus({preventScroll:true});};
+  if(trigger)trigger.onclick=()=>{
+    ROLE_DIALOG.weaponPicker=!ROLE_DIALOG.weaponPicker;
+    renderRoleDialog();
+    const body=document.getElementById('roleDialogBody');
+    const picker=document.getElementById('roleWeaponPicker');
+    const narrow=window.matchMedia('(max-width:660px)').matches;
+    if(narrow&&picker){
+      // 只移动弹窗内部。触屏下不主动弹出键盘，给武器网格留出空间。
+      const heading=body.querySelector('.role-hero');
+      body.scrollTop+=picker.getBoundingClientRect().top-body.getBoundingClientRect().top-(heading?.offsetHeight||0)-40;
+    }
+    const target=!narrow&&ROLE_DIALOG.weaponPicker?document.getElementById('roleWeaponSearch'):picker;
+    target?.focus({preventScroll:true});
+  };
   const filter=()=>{
     const q=(ROLE_DIALOG.weaponQuery||'').trim().toLocaleLowerCase(),rank=ROLE_DIALOG.weaponRank||0;
     let count=0;root.querySelectorAll('[data-weapon-id]').forEach(b=>{b.hidden=!(b.dataset.weaponName.toLocaleLowerCase().includes(q)&&(!rank||Number(b.dataset.rank)===rank));if(!b.hidden)count++;});
@@ -303,6 +316,7 @@ function renderRoleDialog(){
       :roleEchoesHTML(c,detail)}</div>`;
   document.getElementById("roleDialogBody").innerHTML=html;
   document.getElementById("roleClose").onclick=closeRoleDialog;
+  window.haloStudio?.roleActions?.(root,team,c.id);
   root.querySelectorAll("[data-role-tab]").forEach(b=>b.onclick=()=>{ROLE_DIALOG.tab=b.dataset.roleTab;renderRoleDialog();});
   root.querySelectorAll("[data-role-field]").forEach(el=>el.onchange=()=>roleSetConfig(el.dataset.roleField,el.value));
   bindRoleConfigControls(root);

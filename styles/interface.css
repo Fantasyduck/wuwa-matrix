@@ -75,9 +75,6 @@ header .tabs{border-color:#cfb58a30;background:#ffffff08}
 .rg-head .toggle{color:#826899}.rg-action{color:#6b547d;background:#e8dfef}
 .rg-meta,.rg-meta b,.matrix-real-stats b{font-variant-numeric:tabular-nums}
 .wrow .wnm{color:#3e354d}.wrow:hover{background:#efebf5}
-.period-switcher{background:linear-gradient(110deg,#eee7f3,#f8f3eb);border-color:#d9cee3;border-radius:14px}
-.period-select-wrap select{color:#695178;font-family:var(--font-display);font-size:16px}
-.period-step{color:#745a88;border-color:#d7cce2;background:#fff9}
 .tpop,.role-dialog-card,.dlg-card{background:linear-gradient(135deg,#fffffff0,#efebf5eb);border-color:#ffffffd9;box-shadow:0 1px 0 #fff inset,0 24px 80px -18px #251b4459}
 .role-hero h2,.tpop-title,.dlg-h>b{font-family:var(--font-display);letter-spacing:.7px;color:#44364f}
 .role-hero,.tpop-head{background:linear-gradient(110deg,#f9f5f1aa,#e6ddef88)}
@@ -102,13 +99,13 @@ header .tabs{border-color:#cfb58a30;background:#ffffff08}
 @keyframes orderSpotlight{0%{box-shadow:0 0 0 4px #9b7cb845}100%{box-shadow:0 0 0 0 #9b7cb800}}
 .team.order-moved{animation:orderSpotlight .8s var(--motion)}
 /* 桌面随窗口伸展：取消旧的 1780px 居中限制，避免宽屏两侧空出大片区域。 */
-@media(min-width:1360px){
+@media(min-width:1200px){
   .layout{width:100%;max-width:none;margin:0;grid-template-columns:minmax(288px,1fr) minmax(400px,clamp(400px,30vw,680px)) minmax(456px,1.25fr)}
   .col{max-height:calc(100dvh - 110px)}
-  #colTeams .slots{grid-template-columns:repeat(3,minmax(0,1fr))}
+
   #colPool #pool{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
 }
-@media(min-width:768px) and (max-width:1359px){.layout{padding:14px;gap:14px}header{padding:12px 16px}.brand{font-size:17px}}
+@media(min-width:768px) and (max-width:1199px){.layout{padding:14px;gap:14px}header{padding:12px 16px}.brand{font-size:17px}}
 @media(max-width:767px){
   header{padding:12px}.brand{font-size:15px;letter-spacing:.6px}.layout{padding:10px;gap:12px}
   header .brand{width:auto;flex:1;min-width:0;font-size:14px;letter-spacing:.2px}
@@ -117,7 +114,7 @@ header .tabs{border-color:#cfb58a30;background:#ffffff08}
   .tabs .mode-only{padding:6px 10px;font-size:11px;letter-spacing:.3px}
   .col{border-radius:18px}.col-head{padding:13px 12px}.col-head h2{font-size:16px}.col-body{padding:11px}
   .sum{padding:17px 13px}.slots{gap:8px;padding:12px 10px}.team-foot{padding:11px 10px}
-  .hbtns .btn{min-height:38px}.period-step{height:40px}.team-name{font-size:14px}
+  .hbtns .btn{min-height:38px}.team-name{font-size:14px}
 }
 @media(max-width:360px){header .brand{font-size:12px}.brand .mark{width:26px;height:26px}.tabs .mode-only{font-size:10px;padding:6px 7px}}
 @media(hover:none){.team:hover,.btn:hover,.chip:hover,#pool .unit:hover{transform:none}}

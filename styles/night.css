@@ -1,0 +1,279 @@
+/* 编排、图鉴和个人中心共用同一套夜色、字形和交互状态。 */
+:root{
+  color-scheme:dark;
+  --night-bg:#161925;--night-panel:#202538;--night-deep:#121625;
+  --night-ink:#f2f2fa;--night-sub:#b4bed2;--night-blue:#a6c1ff;
+  --night-gold:#efc888;--night-mint:#72e1c6;--night-line:#dae2ff24;
+  --night-serif:"Songti SC","STSong","SimSun",serif;
+  --night-num:"Bahnschrift","DIN Alternate","Arial",sans-serif;
+  --night-rule:linear-gradient(90deg,var(--night-gold) 0 4%,var(--night-line) 10% 82%,var(--night-gold));
+  --night-wash:radial-gradient(ellipse at 0 5%,#dfbd8a19,transparent 38%),radial-gradient(ellipse at 85% 58%,#a6c1ff17,transparent 64%),var(--night-bg);
+  --night-cut:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+  background:var(--night-bg);scrollbar-color:#48516a #171a28
+}
+body.halo-mode{background:var(--night-wash) fixed;color:var(--night-ink);min-height:100dvh}
+body.halo-mode:before,body.halo-mode:after{display:none}
+body.halo-mode header{background:#151825fa;border-bottom:1px solid #dec48c32;box-shadow:none}
+body.halo-mode header .brand{font-family:var(--night-serif)}
+body.halo-mode header .brand small{font-family:var(--font-body)}
+body.halo-mode header .mode-only{color:var(--night-gold)}
+body.halo-mode header #btnPoster{background:#f5d7a4;color:#272135;border-color:#efcf95}
+body.halo-mode header #btnPoster:hover{background:#ffe7c3}
+body.halo-mode #workspaceNav,body.halo-mode #workspaceNavShow{background:#202537f5;border-color:#dae2ff29;box-shadow:none;color:var(--night-ink)}
+body.halo-mode #workspaceNav button{color:#bbc6df}
+body.halo-mode #workspaceNav button[aria-current=page]{background:#afc7ff;color:#11182c}
+body.halo-mode #workspaceNav button:not([aria-current]):hover{color:#f3d9a9;background:#37415a}
+body.halo-mode :focus-visible{outline:2px solid var(--night-blue);outline-offset:3px}
+body.halo-mode :is(select,input){color-scheme:dark}
+body.halo-mode #planMenu>div{background:#22283c;border-color:#393f55;box-shadow:0 12px 38px #050a1d80}
+body.halo-mode #planMenu button{color:var(--night-ink)}
+body.halo-mode #planMenu button:hover{background:#a6c1ff1c}
+body.halo-mode #planMenu #btnClear{color:#ff9e9e;border-color:var(--night-line)}
+body.halo-mode #toast{background:#252c42;color:var(--night-ink);box-shadow:0 4px 18px #0c0f1d88;border:1px solid #eff1ff20}
+body.halo-mode ::selection{background:#5574aa;color:white}
+
+/* 独立 BOSS 情报。筛选、跳转与期次表和编排共享颜色。 */
+#bossAtlas,#colWaves{
+  --accent:var(--night-blue);--accent-soft:#a6c1ff18;--muted:var(--night-sub);--text:var(--night-ink);
+  --ink:var(--night-ink);--sub:var(--night-sub);--faint:#a4aec5;--line:var(--night-line);
+  --ok:var(--night-mint);--bad:#ffa899;--warn:var(--night-gold);--border:var(--night-line);
+  --sea:var(--night-blue);--foam:#a6c1ff15;--panel:var(--night-panel);--surface:var(--night-panel);
+  color:var(--night-ink)
+}
+#bossAtlas .atlas-heading{gap:14px;flex-wrap:wrap;align-items:center;padding:4px 0 18px;background:var(--night-rule) bottom/100% 1px no-repeat}
+#bossAtlas .atlas-heading>div:first-child{margin-right:auto}
+#bossAtlas .atlas-heading h1{font:700 clamp(23px,2.25vw,36px)/1.4 var(--night-serif);color:var(--night-ink);letter-spacing:.04em}
+#bossAtlas .atlas-heading>div>span,#bossAtlas .atlas-heading p{color:var(--night-gold)}
+#bossAtlas .atlas-heading{margin-bottom:12px}
+#bossAtlas .atlas-heading #bossAtlasPeriod{margin:0;color:var(--night-gold);font:600 15px/1.55 var(--night-serif)}
+#bossAtlasBack{background:#a6c1ff0a;border:1px solid var(--night-line);color:var(--night-ink);box-shadow:none;border-radius:6px}
+#bossAtlasBack:hover{background:var(--night-blue);color:#14192b;border-color:transparent}
+#bossAtlas #bossJump{
+  position:sticky;top:var(--atlas-top,60px);z-index:12;display:flex;gap:0;flex-wrap:nowrap;
+  background:#161a29ee;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--night-line);margin:0 0 12px;isolation:isolate
+}
+#bossAtlas #bossJump button{
+  position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:10px 4px;border:none;background:transparent;box-shadow:none;border-radius:0;color:var(--night-sub)
+}
+#bossAtlas #bossJump button span{
+  display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  font:600 14px/1.45 var(--font-body);color:inherit
+}
+#bossAtlas #bossJump img{
+  width:39px;height:39px;object-fit:contain;border-radius:50%;background:radial-gradient(#414967,#20253b);
+  border:1px solid #a6c1ff50;filter:saturate(.7)
+}
+#bossAtlas #bossJump button[aria-current]{color:var(--night-gold);background:linear-gradient(transparent,#efc57912)}
+#bossAtlas #bossJump button[aria-current] img{border-color:var(--night-gold);box-shadow:0 0 12px #ffc37b25;filter:none}
+#bossAtlas #bossJump button:after{
+  content:"";position:absolute;bottom:-1px;left:12%;right:12%;height:2px;background:var(--night-gold);transform:scaleX(0)
+}
+#bossAtlas #bossJump button[aria-current]:after{transform:scaleX(1)}
+#bossAtlas .atlas-boss{scroll-margin-top:calc(var(--atlas-top,60px) + var(--atlas-nav,62px) + 10px)}
+@media(hover:hover){#bossAtlas #bossJump button:hover{color:var(--night-ink);background-color:#a6c1ff0a}}
+@media(prefers-reduced-motion:no-preference){
+  #bossAtlas #bossJump button:after{transition:transform .23s ease}
+  #bossAtlas #bossJump button,#bossAtlas #bossJump img{transition:color .2s,border-color .2s,filter .2s}
+}
+#bossAtlas .atlas-boss{background:var(--night-deep);border:none;border-radius:0;clip-path:var(--night-cut);box-shadow:none;isolation:isolate}
+/* 立绘保留原图比例，背景低对比，避免缩略图的硬边。 */
+#bossAtlas .atlas-boss:before{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#bossAtlas .atlas-backdrop{background:#171c2c}
+#bossAtlas .atlas-backdrop img{opacity:.22;filter:blur(12px) saturate(.82)}
+#bossAtlas .atlas-art{
+  isolation:isolate;padding:0;min-height:340px;
+  background:radial-gradient(ellipse at 48% 43%,#adbce638,transparent 68%),
+    linear-gradient(0deg,#101524eb,transparent 45%,#1c213959);
+}
+#bossAtlas .atlas-art:before{
+  content:'';position:absolute;z-index:-1;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--boss-tone) 15%,transparent),transparent 72%);
+  border:1px solid #f5dbab38;
+}
+#bossAtlas .atlas-art img{
+  position:absolute;width:100%;height:100%;max-height:570px;max-width:660px;object-fit:contain;
+  scale:1.19;filter:drop-shadow(0 9px 16px #080c1fa8);
+  mask-image:linear-gradient(0deg,transparent 1%,black 23% 92%,transparent);
+}
+#bossAtlas .atlas-art:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,#121628c7,transparent 21%);
+}
+#bossAtlas .atlas-index{z-index:1;background:transparent;border:0;color:var(--night-gold);font:italic 700 30px/1 var(--night-num);text-shadow:0 2px 7px #0c132a;backdrop-filter:none}
+#bossAtlas .atlas-copy{background:linear-gradient(120deg,#191e30da,#1d2236f7);border-left:1px solid var(--night-line);backdrop-filter:blur(22px)}
+#bossAtlas .atlas-boss-heading{border-color:var(--night-line);padding-bottom:12px;background:var(--night-rule) bottom/100% 1px no-repeat}
+#bossAtlas .atlas-copy h2{font:700 clamp(20px,1.9vw,28px)/1.45 var(--night-serif);color:var(--night-ink)}
+#bossAtlas .atlas-copy h3,#bossAtlas .atlas-copy h5{color:var(--night-ink)}
+#bossAtlas .atlas-copy h4,#bossAtlas .boss-feature-card h5{color:var(--night-gold)}
+#bossAtlas .atlas-copy h4:before{background:var(--night-gold)}
+#bossAtlas .atlas-copy p{color:var(--night-sub)}
+#bossAtlas .atlas-res,#bossDlg .boss-info dl>div:first-child dd{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#bossAtlas .atlas-res{font-size:14px}
+.boss-resist{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:600;color:var(--night-sub)}
+.boss-resist[data-element=导电]{color:#ceb2ff}
+.boss-resist[data-element=湮灭]{color:#ffaad9}
+.boss-resist[data-element=衍射]{color:#ffda85}
+.boss-resist[data-element=热熔]{color:#ffac90}
+.boss-resist[data-element=气动]{color:#83e3ca}
+.boss-resist[data-element=冷凝]{color:#92cfff}
+#bossAtlas .boss-resist .resist-symbol{width:34px;height:34px}
+.boss-resist .resist-symbol,#libraryFilter .resist-symbol,#colWaves .wrow-detail .res .resist-symbol{
+  width:21px;height:21px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 4px #080d2180)
+}
+#bossDlg .boss-resist .resist-symbol{width:27px;height:27px}
+#libraryFilter [aria-pressed=true] .resist-symbol{filter:brightness(.17)}
+#libraryGrid .boss .archive-caption .boss-resist{font-size:inherit;color:var(--night-ink)}
+#libraryGrid .boss .archive-caption small{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#libraryGrid .boss .archive-art img{object-position:center}
+#colWaves .wrow-detail .res .resist-symbol{width:18px;height:18px;border-radius:0}
+.resist-symbol[hidden]{display:none!important}
+#bossAtlas .boss-feature-card{background:#a6c1ff08;border:0;border-left:2px solid #a6c1ff4d;box-shadow:none;border-radius:0}
+#bossAtlas .boss-feature-card p{color:#cbd4ea}
+#bossAtlas .boss-recommendation{background:#79e4cf0a;border-color:#79e4cf22;border-radius:6px}
+#bossAtlas .boss-recommendation :is(h4,p){color:var(--night-mint)}
+#bossAtlas .wave-reference{margin-bottom:8px;color:var(--night-ink);background:#171c2cc9;border-color:var(--night-line);border-radius:8px}
+#bossAtlas .wave-reference summary,#bossAtlas .wave-reference summary span{color:var(--night-blue)}
+#bossAtlas .wave-reference summary:hover,#bossAtlas .wave-reference tbody tr:hover{background:#9cbcff12}
+#bossAtlas .wave-reference p{color:var(--night-sub)}
+#bossAtlas .wave-reference :is(th,td){border-color:var(--night-line);color:#d4dff5}
+#bossAtlas .wave-reference thead th{background:#2d344d;color:var(--night-blue)}
+#bossAtlas .wave-reference tbody th{background:#1d2234}
+#bossAtlas .wave-reference .is-chest :is(th,td){background:#332e30;color:var(--night-gold)}
+@media(max-width:767px){
+  #bossAtlas .atlas-heading{gap:8px;padding:0 0 10px}
+  #bossAtlas .atlas-heading{display:grid;grid-template-columns:1fr auto;gap:3px 6px;margin-bottom:10px}
+  #bossAtlas .atlas-heading>div>span{display:none}
+  #bossAtlasBack{grid-column:2;grid-row:1/3}
+  #bossAtlas .atlas-heading #bossAtlasPeriod{font-size:13px}
+  #bossAtlas .atlas-copy{border:0}
+  #bossAtlas #bossJump button{flex-direction:column;gap:4px;padding:7px 1px}
+  #bossAtlas #bossJump img{width:34px;height:34px}
+  #bossAtlas #bossJump button span{font-size:clamp(11px,3.2vw,13px)}
+  #bossAtlas .wave-reference summary{padding:11px 10px;font-size:13px}
+  #bossAtlas .wave-reference summary span{display:inline;float:right;padding:0;font-size:12px}
+
+}
+
+#bossAtlas .atlas-copy .boss-feature-group h4{color:var(--night-blue)}
+#bossAtlas .atlas-copy .boss-recommendation :is(h4,p){color:var(--night-mint)}
+#bossAtlas .atlas-backdrop:after{background:linear-gradient(116deg,#171d322e,#0e1129ad)}
+@media(max-width:899px){
+  #bossAtlas .atlas-art{height:clamp(213px,60vw,315px);min-height:0}
+  #bossAtlas .atlas-art:before{width:auto;height:84%}
+  #bossAtlas .atlas-art img{scale:.96}
+  #bossAtlas .atlas-index{left:14px;bottom:12px;font-size:24px}
+  #bossAtlas .atlas-res{font-size:13px}
+  #bossAtlas .boss-resist .resist-symbol{width:28px;height:28px}
+}
+#bossAtlas .atlas-copy{padding:clamp(18px,2.5vw,38px)}
+/* 从总分、战局总览或队伍菜单打开同一层，保留下方的队伍顺位。 */
+#reportScrim[hidden],#colWaves[hidden],#colWaves [hidden],#colWaves:not([data-pane=battle]) #reportTeam{display:none!important}
+body:has(#colWaves:not([hidden])){overflow:hidden}
+#reportScrim{position:fixed;inset:0;z-index:132;background:#070b19a6;backdrop-filter:blur(7px)}
+body[data-workspace=planner] #colWaves.battle-report{
+  position:fixed;display:block;z-index:133;inset:0 0 0 auto;margin:0;padding:0 0 env(safe-area-inset-bottom);
+  width:min(580px,100vw);height:100dvh;max-height:100dvh!important;min-height:0;overflow:auto;
+  background:radial-gradient(ellipse at 4% 2%,#efc8880e,transparent 55%),#191d2c;
+  border:0;border-left:1px solid var(--night-line);box-shadow:-18px 0 60px #0a0e2190;
+  scrollbar-width:thin;scrollbar-color:#444e66 transparent;overscroll-behavior:contain;scrollbar-gutter:stable;
+  font:14px/1.6 var(--font-body);color:var(--night-ink);animation:none;transform:none
+}
+#colWaves .report-head{position:sticky;z-index:9;top:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#191d2c;border-bottom:1px solid var(--night-line)}
+#colWaves .report-head h2{margin:0;letter-spacing:.075em;font:700 21px var(--night-serif);color:var(--night-ink)}
+#colWaves .report-head h2:before{content:'✦';font:18px var(--font-body);color:var(--night-gold);margin-right:10px}
+#reportClose{width:35px;height:35px;border-radius:50%;border:1px solid var(--night-line);background:#a6c1ff0e;color:var(--night-sub);cursor:pointer}
+#reportClose:hover{background:var(--night-blue);color:var(--night-deep)}
+#colWaves .sum{border:0;border-radius:0;background:linear-gradient(118deg,#222638,#394769);padding:18px 22px}
+#colWaves .sum:before{background:linear-gradient(10deg,#111627ed,transparent 93%),linear-gradient(95deg,#191e32de,transparent)}
+#colWaves .battle-label,#colWaves #tierHint{color:var(--night-gold)}
+#colWaves .sum-total #totalScore{font-family:var(--night-num)}
+#colWaves .tier-track{background:#ffffff19}
+#colWaves .tier-track i{background:linear-gradient(90deg,#9daff7,#ecd39e);box-shadow:none}
+#colWaves .stat i{color:var(--night-sub)}
+#colWaves #battleTabs{background:#1e2336;top:58px;border-bottom:1px solid var(--night-line);box-shadow:none}
+#colWaves #battleTabs:after{background:var(--night-blue);height:2px}
+#colWaves #battleTabs button{color:var(--night-sub);font-weight:600}
+#colWaves #battleTabs button:is(:hover,[aria-pressed=true]){color:var(--night-blue);background:#a6c1ff0a}
+#colWaves :is(.battle-switch,#battleSettings,#reportTeam,#hpOverviewSection,#contribution,#battleIntel,.col-head,.col-body){
+  box-shadow:none;border:0;background:transparent;border-radius:0;color:var(--night-ink)
+}
+#colWaves .battle-switch{display:flex;align-items:center;gap:6px;padding:10px 8px}
+#colWaves .battle-switch b{color:var(--night-ink);font:700 17px var(--night-serif);margin-right:auto}
+#colWaves .battle-switch button,#colWaves #btnToggleRounds{color:var(--night-sub);font-size:13px;padding:7px 12px;border:0;border-radius:6px;background:#a6c1ff10}
+#colWaves .battle-switch button:is(:hover,[aria-pressed=true]),#colWaves #btnToggleRounds:hover{background:var(--night-blue);color:var(--night-deep)}
+#colWaves #contrib .row{background:linear-gradient(100deg,#a6c1ff10,transparent);border:0;border-bottom:1px solid var(--night-line);border-radius:0;padding:12px;transition:background .22s}
+#colWaves #contrib .row:hover{background:#a6c1ff16}
+#colWaves #contrib .row .nm,#colWaves #contrib .row .sc{color:var(--night-ink)}
+#colWaves #contrib .row .nm{font:700 16px var(--night-serif)}
+#colWaves #contrib .row .sc{font:italic 700 19px var(--night-num)}
+#colWaves #contrib .rank-place{color:var(--night-blue);font:italic 700 19px var(--night-num)}
+#colWaves #contrib .row:nth-child(-n+3) .rank-place{color:var(--night-gold)}
+#colWaves #contrib .row .tag.cross,#colWaves .tierlist span.ok{background:#72e1c617;color:var(--night-mint)}
+#colWaves #contrib .row .tag.bad{background:#f699a31c;color:#ffacac}
+#colWaves .rank-chest,#colWaves .wrow-detail .eSlot .sc{color:var(--night-gold);background:#efc88816}
+#colWaves .share{color:var(--night-sub);gap:9px}
+#colWaves .share i{border-radius:0;transform:skewX(-22deg);background:linear-gradient(90deg,var(--team) var(--share),var(--night-line) var(--share))}
+#colWaves #hpOverview{padding:0 9px 16px!important}
+#colWaves .hpwrap{background:none;padding:0}
+#colWaves .rrow{min-height:40px;border-radius:4px;color:var(--night-sub)}
+#colWaves .rrow:is(:hover,.on),#colWaves .wrow:hover{background:#a6c1ff11}
+#colWaves .rrow .rno,#colWaves .rg-badge,#colWaves .wno,#colWaves .wrow.dead .wno{background:#a6c1ff1a;color:var(--night-blue)}
+#colWaves .rrow.dead .rno,#colWaves .wrow.dead .wst{color:var(--night-mint);background:#72e1c616}
+#colWaves .hp{border-radius:2px;background:#333a52;box-shadow:none;border:0;transform:skewX(-15deg)}
+#colWaves .hp .rem{background:repeating-linear-gradient(-50deg,#ffffff0d 0 4px,transparent 4px 8px)}
+#colWaves .hp-legend,#colWaves .hp-legend i,#colWaves .rg-head .rg-meta,#colWaves .hint,#colWaves .wst{color:var(--night-sub)}
+#colWaves .hp-legend{margin-top:12px;gap:9px 12px;line-height:1.5}
+#colWaves .col-head{position:static;padding-inline:9px;background:transparent}
+#colWaves .col-body{padding:8px;height:auto;min-height:0}
+#colWaves #waves .roundgroup{background:#a6c1ff07;border-color:var(--night-line);border-radius:9px;scroll-margin-top:116px}
+#colWaves #waves .rg-head{background:#a6c1ff0a;color:var(--night-ink)}
+#colWaves #waves .rg-head:is(:hover,:focus-visible),#colWaves #waves .roundgroup.open .rg-head{background:#a6c1ff14}
+#colWaves .rg-action,#colWaves .rg-head .wown,#colWaves .wrow .wown,#colWaves .wave-mult{background:#a6c1ff14!important;color:var(--night-blue)!important}
+#colWaves .rg-meta b,#colWaves .wave-figures b,#colWaves .wrow .wnm,#colWaves .wrow-detail .eSlot :is(.nm,.res){color:var(--night-ink)}
+#colWaves .wrow .wnm:before{color:var(--night-gold)}
+#colWaves .wrow-detail{background:#141928;color:var(--night-sub);border-color:var(--night-line)}
+#colWaves .wrow-detail .eSlot{background:#252c42;border-color:var(--night-line)}
+#colWaves .wrow .wico{background:#353c50}
+#colWaves .wrow-detail .eSlot>img,#colWaves .wrow .wico img{object-fit:contain}
+#colWaves .wrow-detail .eSlot:hover{border-color:var(--night-blue)}
+#colWaves #battleIntel .intel{padding:6px 10px 0}
+#colWaves .intel .intel-label{color:var(--night-gold);font:700 16px var(--night-serif);margin-block:16px 11px}
+#colWaves .intel .period-badge{background:#a6c1ff18;color:var(--night-blue)}
+#colWaves .intel .buffcard{background:#a6c1ff0a;border-radius:0;border-left:1px solid #a6c1ff44}
+#colWaves .intel .buffcard img{background:transparent;padding:2px}
+#colWaves .buffcard .bt{color:var(--night-ink)}
+#colWaves .buffcard .bd,#colWaves .intel .src,#colWaves .tierlist span,#colWaves .settings label{color:var(--night-sub)}
+#colWaves .intel .chips .chip,#colWaves .tierlist span:not(.ok){background:#a6c1ff0c;border-color:var(--night-line);color:var(--night-sub)}
+#colWaves .intel .chips .chip{color:var(--night-blue)}
+#colWaves #reportTeam,#colWaves #battleSettings{margin:16px 18px 0}
+#colWaves :is(#reportTeam,#battleSettings,.period-tasks)>summary{padding:10px 12px;font-weight:600;color:var(--night-blue);background:#a6c1ff0c;border:1px solid var(--night-line);border-radius:6px}
+#colWaves :is(#reportTeam,#battleSettings,.period-tasks)>summary:after{color:var(--night-blue);background:transparent}
+#colWaves .settings :is(input,select){background:var(--night-deep);color:var(--night-ink);border-color:var(--night-line)}
+#colWaves .tasklist .t{color:var(--night-sub);background:none;border-color:var(--night-line)}
+#colWaves .tasklist .task-kind,#colWaves .tasklist .task-points{background:#a6c1ff15;color:var(--night-blue)}
+#colWaves .tasklist .task-description{color:var(--night-ink)}
+#reportBreakdown .tprev{padding:10px 4px;color:var(--night-sub);background:none}
+#reportBreakdown .tprev-head{display:none}
+#reportBreakdown .tprev-body{background:transparent;padding:0}
+#reportBreakdown :is(.tpop-sec,.kv b){color:var(--night-ink)}
+#reportBreakdown .tpop-sec{font:700 16px var(--night-serif);color:var(--night-gold);margin:14px 0 8px}
+#reportBreakdown :is(.tpop-cross,.note,.mem i){background:#a6c1ff09;color:var(--night-sub);border-color:var(--night-line)}
+#reportBreakdown .kv{display:flex;justify-content:space-between;gap:8px;border-color:var(--night-line);padding:4px 0;color:var(--night-sub)}
+#reportBreakdown .kv b{font-family:var(--night-num)}
+#colWaves #reportBreakdown .tpop-cross{background:none}
+#colWaves #reportBreakdown .tpop-cross span{background:#a6c1ff12;border:1px solid var(--night-line);border-radius:5px;color:var(--night-sub);box-shadow:none}
+#colWaves #reportBreakdown .tpop-cross b{color:var(--night-ink)}
+#colWaves #reportBreakdown .tpop-sec{color:var(--night-gold);border-color:var(--night-gold)}
+#colWaves #reportBreakdown .tprev-body{border:0;box-shadow:none}
+#colWaves #waveCnt{color:var(--night-sub)}
+#colWaves .sec>summary:before,#colWaves .wrow .wnm:before{color:var(--night-gold)}
+@media(max-width:600px){
+  #colWaves .report-head{padding:0 14px}
+  #colWaves .sum{padding:14px 15px}
+  #colWaves .sum-total #tierHint{font-size:12px}
+  #colWaves .battle-switch button{padding:8px 10px}
+  #colWaves .col-body{padding:3px}
+  #colWaves #hpOverview{padding-inline:4px!important}
+}

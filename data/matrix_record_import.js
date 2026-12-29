@@ -4,7 +4,7 @@ function prepareMatrixTeamImport(){
   const data=ACCOUNT_MATRIX.account===roleAccountKey()?ACCOUNT_MATRIX.data:null,mode=data?.mode;
   if(!data?.isUnlock||mode?.isUnlock===false||!mode?.hasRecord||!mode.teams?.length)throw Error('暂无可导入的实战队伍');
   if(ACCOUNT_MATRIX.busy)throw Error('请等待战绩同步完成');
-  if(!MX_STAGES[String(state.stageId)]||state.mode!=='singularity')throw Error('请先选择奇点扩张期次');
+  if(!MX_STAGES[String(state.stageId)]||state.mode!=='singularity')throw Error('当期矩阵数据暂不可用');
   if(mode.teams.length>64)throw Error('一次最多导入 64 支队伍');
   let unknown=0,missingScores=0,unmatchedBuffs=0,known=0;
   const teams=mode.teams.map(record=>{
@@ -27,7 +27,7 @@ function prepareMatrixTeamImport(){
 }
 function matrixImportBackup(){
   try{const saved=JSON.parse(localStorage.getItem(MATRIX_IMPORT_BACKUP_KEY)||'null'),p=saved?.payload;
-    return p&&MX_STAGES[String(p.stageId)]?.mode==='singularity'&&Array.isArray(p.teams)&&p.teams.length&&Array.isArray(p.waves)?saved:null;
+    return p&&supportsMatrixPlan(p.stageId)&&Array.isArray(p.teams)&&p.teams.length&&Array.isArray(p.waves)?saved:null;
   }catch(e){return null;}
 }
 function importMatrixTeams(){
@@ -59,11 +59,11 @@ function restoreMatrixTeamImport(){
   const previousState=JSON.parse(JSON.stringify(state)),previousRaw=localStorage.getItem(LS_KEY);
   try{
     localStorage.setItem(LS_KEY,JSON.stringify(backup.payload));
-    if(!load())throw Error('备份内容无法载入');
+    if(!load({latest:true}))throw Error('备份内容无法载入');
     localStorage.setItem(LS_KEY,JSON.stringify(exportPayload()));
   }catch(e){state=previousState;try{if(previousRaw==null)localStorage.removeItem(LS_KEY);else localStorage.setItem(LS_KEY,previousRaw);}catch(ignored){}throw e;}
   closeTeamPop();if(ROLE_DIALOG)closeRoleDialog();setPoolOpen(false);pickedChar=null;
   renderAll();renderSettings();syncModeTabs();
   if(typeof window.matrixNavigate==='function')window.matrixNavigate('planner');
-  toast('已恢复导入前编排');return true;
+  toast(String(backup.payload.stageId)===state.stageId?'已恢复导入前编排':'已恢复队伍并套用当期矩阵，请核对增幅回路');return true;
 }

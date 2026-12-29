@@ -1,0 +1,77 @@
+/* 账号与实战区配色、库街区连接弹窗。 */
+#personalPage,#kuroDlg {
+  --account-line:var(--night-line);
+  --account-dim:var(--night-sub);
+  --account-teal:var(--night-mint);
+  --account-surface:#a6c1ff0d;
+  --account-dark:#101521;
+  --account-active:#a6c1ff19;
+  --account-alert:#ffadb4;
+  --account-outline:#a6c1ff4d;
+  --border:var(--night-line);
+  --border-2:var(--account-outline);
+  --accent:var(--night-blue);
+  --muted:var(--night-sub);
+  --faint:var(--night-sub);
+  --warn:var(--night-gold);
+  --ok:var(--night-mint);
+  --text:var(--night-ink);
+  color:var(--night-ink);
+  color-scheme:dark;
+}
+#kuroDlg :is(.btn,.chip.own) {
+  background:var(--account-active);color:var(--night-blue);border:1px solid var(--account-outline);
+  border-radius:4px;box-shadow:none;text-shadow:none
+}
+#kuroDlg :is(.btn.primary,.chip.own.on) {
+  background:var(--night-blue);border-color:transparent;color:var(--night-deep);font-weight:700
+}
+#kuroDlg #kuroOut {color:var(--account-alert);border-color:#ffadb42d;background:#ffadb409}
+#kuroDlg :focus-visible {outline:2px solid var(--night-blue);outline-offset:2px}
+#kuroDlg .kwrap :is(input,textarea,select) {
+  color:var(--night-ink);background:var(--account-dark);border:1px solid var(--account-outline);
+  border-radius:4px;box-shadow:none;caret-color:var(--night-gold)
+}
+#kuroDlg .kwrap :is(input,textarea,select):focus {
+  border-color:var(--night-blue);outline:3px solid #a6c1ff22;outline-offset:0
+}
+#kuroDlg .kwrap ::placeholder {color:#97a3bd}
+#kuroDlg .dlg-card {scrollbar-color:#65738e transparent;scrollbar-width:thin}
+
+/* 库街区连接与已绑定信息 */
+#kuroDlg {
+  background:#090d1cc4;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+  align-items:center
+}
+#kuroDlg .dlg-card {
+  background:linear-gradient(135deg,#202538fa,#191d2efa 68%,#1c2233fa);color:var(--night-ink);
+  border:1px solid #acc5f33d;border-radius:7px;box-shadow:inset 0 1px #ffffff09,0 24px 88px -10px #020410c9;overscroll-behavior:contain
+}
+#kuroDlg .dlg-h {
+  position:sticky;top:0;z-index:1;gap:10px;
+  background:radial-gradient(ellipse at 0 0,#efc88815,transparent 56%),linear-gradient(112deg,#1f2230,#242c43 75%,#29334d);
+  border-color:#edc98950
+}
+#kuroDlg .dlg-h b {font:700 19px/1.4 var(--night-serif);color:var(--night-ink);white-space:nowrap}
+#kuroDlg #kuroHead {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--night-mint)}
+#kuroDlg #kuroClose {height:35px;width:35px;border-radius:50%;flex:none;padding:0}
+#kuroDlg .dlg-b {gap:14px}
+#kuroDlg :is(.kmut,.kcard .k,.kwrap>label) {font-size:13px;color:var(--night-sub);line-height:1.7}
+#kuroDlg :is(.kwarn,.kok) {font-size:13px;line-height:1.65}
+#kuroDlg :is(.kmut,.kwarn,.kok,.kcard .v) {overflow-wrap:anywhere}
+#kuroDlg :is(.kcard,.sec) {background:var(--account-surface);border-color:var(--night-line)}
+#kuroDlg .kcard {grid-template-columns:auto minmax(0,1fr);align-items:baseline}
+#kuroDlg :is(.kcard .v,.kmut b,.kwrap>label) {color:var(--night-ink)}
+#kuroDlg :is(.sec>summary,.kmut a) {color:var(--night-blue);background:none}
+#kuroDlg .sec[open]>summary {color:var(--night-gold)}
+#kuroDlg .kraw {background:var(--account-dark);color:var(--night-sub);font-size:12px}
+#kuroDlg .kwrap :is(input,textarea,select) {min-height:40px;padding:10px 12px}
+#kuroDlg .kwrap textarea {min-height:84px;font-size:13px}
+#kuroDlg #kuroGo {min-height:42px;padding-inline:18px}
+
+@media (hover:hover) and (pointer:fine) {
+  #kuroDlg button:hover:not(:disabled) {filter:brightness(1.1)}
+}
+@media (max-width:640px) {
+  #kuroDlg .kwrap :is(input,textarea,select) {font-size:16px}
+}

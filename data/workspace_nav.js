@@ -22,31 +22,85 @@
       `<tr class="${w.chest?'is-chest':''}"><th scope="row">R${r.round} · ${w.wave}</th><td>${esc(names.get(w.enemies[0].wid))}</td><td>${fmt(w.hp)}</td><td>${fmt(w.totalHp)}</td><td>${fmt(w.score)}</td><td>${fmt(w.totalScore)}</td></tr>`
     ).join('')).join('');
   }
+  function currentBosses(){
+    const seen=new Set();
+    return (MX_STAGES[state.stageId]?.waves||[]).filter(b=>{
+      const id=String(b.monsterId);
+      if(seen.has(id))return false;
+      seen.add(id);
+      return true;
+    });
+  }
+  const atlas=document.getElementById('bossAtlas'),jump=document.getElementById('bossJump');
+  const header=document.querySelector('body>header');
+  let atlasStage,atlasRows=[],currentLink,scrollFrame;
+  function trackBoss(){
+    scrollFrame=0;
+    if(active!=='boss'||!atlasRows.length)return;
+    const top=header.offsetHeight+jump.offsetHeight;
+    const line=top+Math.min(170,Math.max(10,(innerHeight-top)*.25));
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+    let link=jump.firstElementChild;
+    for(const {button,row} of atlasRows){
+      if(!atEnd&&row.getBoundingClientRect().top>line)break;
+      link=button;
+    }
+    if(link!==currentLink){
+      currentLink?.removeAttribute('aria-current');
+      link.setAttribute('aria-current','location');
+      currentLink=link;
+    }
+  }
+  function sizeAtlas(){
+    if(active!=='boss')return;
+    atlas.style.setProperty('--atlas-top',header.offsetHeight+'px');
+    atlas.style.setProperty('--atlas-nav',jump.offsetHeight+'px');
+    trackBoss();
+  }
+  function locateBoss(id,instant=false){
+    const target=document.getElementById('atlasBoss-'+id);
+    if(!target)return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:instant||reduced.matches?'instant':'smooth'});
+    trackBoss();
+  }
+  jump.onclick=e=>{
+    const btn=e.target.closest('[data-jump]');
+    if(btn)locateBoss(btn.dataset.jump);
+  };
+  window.addEventListener('scroll',()=>{
+    if(active==='boss'&&!scrollFrame)scrollFrame=requestAnimationFrame(trackBoss);
+  },{passive:true});
+  if(window.ResizeObserver){
+    const observer=new ResizeObserver(sizeAtlas);
+    observer.observe(header);observer.observe(jump);
+  }else window.addEventListener('resize',sizeAtlas);
+
   window.renderBossAtlas=()=>{
-    const stage=MX_STAGES[String(state.stageId)],seen=new Set();
-    const bosses=(stage?.waves||[]).filter(b=>{const key=String(b.monsterId);if(seen.has(key))return false;seen.add(key);return true;});
+    if(active!=='boss')return;
+    const stage=MX_STAGES[state.stageId];
+    if(atlasStage===stage&&atlasRows.length){sizeAtlas();return;}
+    atlasStage=stage;
+    const bosses=currentBosses();
     document.getElementById('bossAtlasPeriod').textContent=state.period.label||stage?.name||'';
     renderWaveReference(stage);
-    const jump=document.getElementById('bossJump');
-    jump.innerHTML=bosses.map((b,i)=>`<button data-jump="${b.id}"><span>0${i+1}</span>${esc(b.name)}</button>`).join('');
-    jump.onclick=e=>{
-      const btn=e.target.closest('[data-jump]');
-      if(!btn)return;
-      const target=document.getElementById('atlasBoss-'+btn.dataset.jump);
-      target.focus({preventScroll:true});
-      target.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
-    };
+    jump.innerHTML=bosses.map(b=>{
+      const portrait=bossPortrait({...b,wid:b.id,icon:b.iconUrl||'assets/matrix/'+b.icon+'.webp'});
+      return `<button type="button" data-jump="${b.id}" aria-controls="atlasBoss-${b.id}" title="${esc(b.name)}"><img alt="" src="${esc(portrait)}" draggable="false" onerror="if(!resourceImageError(this))this.hidden=true"><span>${esc(b.name)}</span></button>`;
+    }).join('');
     document.getElementById('bossAtlasRows').innerHTML=bosses.map((b,index)=>{
       const entry=typeof MATRIX_BOSS_DETAILS!=='undefined'?MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(b.id)]:null;
       const valid=entry && String(entry.monsterId)===String(b.monsterId);
       const icon=b.iconUrl || (b.icon?'assets/matrix/'+b.icon+'.webp':'');
       const art=valid && entry.art || icon,background=valid && entry.background || art;
-      return `<article class="atlas-boss ${valid&&entry.art?"":"icon-only"}" tabindex="-1" id="atlasBoss-${b.id}" style="--row:${index}">
+      return `<article class="atlas-boss ${valid&&entry.art?"":"icon-only"}" tabindex="-1" id="atlasBoss-${b.id}" style="--row:${index};--boss-tone:${EL_COLOR[b.res?.[0]]||'#dfbd85'}">
         <div class="atlas-backdrop" aria-hidden="true">${background?`<img src="${esc(background)}" alt="" loading="lazy" onerror="this.hidden=true">`:''}</div>
         <div class="atlas-art">${art?`<img src="${esc(art)}" alt="${esc(b.name)}" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">`:''}<span class="atlas-index">${String(index+1).padStart(2,'0')}</span></div>
-        <div class="atlas-copy"><div class="atlas-boss-heading"><h2>${esc(b.name)}</h2><div class="atlas-res"><span>属性抗性</span>${(b.res||[]).length?b.res.map(e=>`<b>${esc(e)}</b>`).join(''):'<b>均衡</b>'}</div></div>${bossHandbookHTML(mkBossFromStage(b))}</div>
+        <div class="atlas-copy"><div class="atlas-boss-heading"><h2>${esc(b.name)}</h2><div class="atlas-res">${bossResistanceHTML(b.res)}</div></div>${bossHandbookHTML({...b,wid:b.id})}</div>
       </article>`;
     }).join('');
+    atlasRows=[...jump.children].map(button=>({button,row:document.getElementById(button.getAttribute('aria-controls'))}));
+    sizeAtlas();
     atlasObserver?.disconnect();
     if(!reduced.matches && typeof IntersectionObserver==='function'){
       atlasObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
@@ -60,20 +114,23 @@
     const count=(KURO.ownedIds||[]).length||(KURO.ownedNames||[]).length;
     const cached=ROLE_CACHE.account===roleAccountKey()?Object.keys(ROLE_CACHE.roles||{}).length:0;
     const linked=Boolean(KURO.user&&KURO_CRED.token);
-    const name=KURO.user?.roleName||KURO.user?.name;
-    document.getElementById('activePlan').textContent=(state.period.label||'当前编排')+' · '+state.teams.filter(t=>t.on).length+' 队上场';
-    document.getElementById('personalKuro').textContent=linked?'管理账号':'连接库街区';
-    box.innerHTML=`<span class="page-eyebrow">KURO BBS　 /　 游戏账号</span>
-      <h2>${esc(name||(linked?'已连接鸣潮账号':'连接你的鸣潮账号'))}</h2>
-      <div class="personal-game-stats">${linked||count?`<span><b>${count}</b> 已拥有角色</span><span><b>${cached}</b> 已读取配置</span>`:''}
-      <span>${linked?'已连接 · 凭据仅保存在本机':count?'本机缓存 · 重新连接后可同步':'同步角色配置与矩阵战绩，游戏凭据仅保存在本机'}</span></div>`;
+    const name=KURO.user?.roleName||KURO.user?.nickname||KURO.user?.name;
+    const level=Number(KURO.user?.level);
+    const expired=linked&&matrixLoginExpired();
+    const teamCount=state.teams.filter(t=>t.on).length;
+    document.getElementById('activePlan').innerHTML=`<span>${esc(state.period.label||'当前编排')}</span><span>${teamCount} 队上场</span>`;
+    const action=document.getElementById('personalKuro');
+    action.textContent=linked?'管理账号':'连接库街区';
+    action.classList.toggle('is-connect',!linked);
+    box.innerHTML=`<div class="account-caption">KURO BBS<span class="account-state ${expired?'expired':linked?'connected':''}">${expired?'登录过期':linked?'已连接':count?'本机缓存':'未连接'}</span></div>
+      <h2 id="personalName">${esc(name||(linked?'鸣潮账号':'连接鸣潮账号'))}${linked&&level>0?`<small>Lv. ${level}</small>`:''}</h2>
+      ${linked||count?`<div class="personal-game-stats"><span>已拥有角色 <b>${count}</b></span><span>已读取配置 <b>${cached}</b></span></div>`:'<p>登录凭据仅保存在本机</p>'}`;
   };
   function sync(){
     document.body.dataset.workspace=active;delete document.body.dataset.mobilePanel;
     ['bossAtlas','libraryPage','personalPage','characterPage'].forEach((id,i)=>document.getElementById(id).hidden=active!==['boss','library','personal','character'][i]);
-    const page=active==='boss'?'planner':active==='character'?'library':active;
+    const page=active==='boss'?bossOrigin:active==='character'?'library':active;
     nav.querySelectorAll('[data-workspace]').forEach(b=>{if(b.dataset.workspace===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-    document.querySelectorAll('[data-bookmark]').forEach(b=>{if(b.dataset.bookmark===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
     nav.classList.toggle('collapsed',collapsed);nav.inert=collapsed;nav.setAttribute('aria-hidden',String(collapsed));show.hidden=!collapsed;show.setAttribute('aria-expanded',String(!collapsed));
 
   }
@@ -81,33 +138,33 @@
     if(['pool','teams','waves'].includes(view))view='planner';
     if(!routes[view] && view!=='character')return;
     const changed=active!==view;
-    if(changed){if(active==='planner')setHoverTeam(null);scrolls[active]=window.scrollY;document.getElementById('libraryDialog').hidden=true;closeTeamPop();if(ROLE_DIALOG)closeRoleDialog();if(BOSS_DIALOG)closeBossDialog();setPoolOpen(false);}
+    if(changed){scrolls[active]=window.scrollY;document.getElementById('libraryDialog').hidden=true;closeTeamPop();if(ROLE_DIALOG)closeRoleDialog();if(BOSS_DIALOG)closeBossDialog();setPoolOpen(false);}
     if(changed&&view==='boss')bossOrigin=active==='library'?'library':'planner';
     if(view==='boss')document.getElementById('bossAtlasBack').textContent=bossOrigin==='library'?'返回图鉴':'返回编排';
     if(changed&&view==='character')scrolls.character=0;
-    active=view;sync();
+    active=view;sync();window.haloStudio?.workspace?.();
     const route=view==='character'?'#character/'+window.ARCHIVE_CHARACTER_ID:routes[view];
-    if(options.history!==false && location.hash!==route)history.pushState(null,'',route);
+    if(options.history!==false && location.hash!==route)history.pushState(null,'',new URL(route,location.href).href);
     if(view==='boss')window.renderBossAtlas();
     if(view==='library')renderLibrary();
     if(view==='character' && window.renderCharacterArchive)window.renderCharacterArchive();
-    if(view==='personal'){window.renderPersonalDashboard();renderAccountMatrix();if(typeof window.openPersonalCloud==='function')window.openPersonalCloud();}
+    if(view==='personal')renderAccountMatrix();
     if(changed)window.scrollTo({top:scrolls[view]||0,behavior:'instant'});
     if(changed&&view==='library'&&returnCard){
       document.querySelector('[data-archive-id="'+returnCard+'"]')?.focus({preventScroll:true});
       returnCard='';
     }
-    animate(document.getElementById({planner:'colTeams',library:'libraryPage',personal:'personalPage',boss:'bossAtlas',character:'characterPage'}[view]));
-    if(options.focusId)document.getElementById('atlasBoss-'+options.focusId)?.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    if(view!=='boss')animate(document.getElementById({planner:'haloStudio',library:'libraryPage',personal:'personalPage',boss:'bossAtlas',character:'characterPage'}[view]));
+    if(view==='boss'){
+      if(options.focusId)locateBoss(options.focusId,changed);
+      else trackBoss();
+    }
   };
   nav.addEventListener('click',e=>{const b=e.target.closest('[data-workspace]');if(b)window.matrixNavigate(b.dataset.workspace);});
-  document.querySelectorAll('[data-bookmark]').forEach(b=>b.onclick=()=>window.matrixNavigate(b.dataset.bookmark));
   document.getElementById('workspaceNavHide').onclick=()=>{collapsed=true;sync();show.focus({preventScroll:true});};
   show.onclick=()=>{collapsed=false;sync();nav.querySelector('[aria-current]').focus({preventScroll:true});};
   document.getElementById('bossAtlasBack').onclick=()=>window.matrixNavigate(bossOrigin);
   document.getElementById('personalKuro').onclick=()=>setKuroOpen(true);
-  function fullResults(){if(active!=='planner')window.matrixNavigate('planner');window.plannerUI?.showBattle('battle','round');const section=document.querySelector('#colWaves.empty-run')?document.getElementById('battleStart'):document.getElementById('bloodSwitch');section.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});}
-  document.getElementById('bookmarkResults').onclick=fullResults;
   window.addEventListener('resize',sync,{passive:true});
   small.addEventListener('change',()=>{setPoolOpen(false);sync();});
   const categories={character:['冷凝','热熔','导电','气动','衍射','湮灭'],weapon:['长刃','迅刀','佩枪','臂铠','音感仪'],boss:['冷凝','热熔','导电','气动','衍射','湮灭']};
@@ -115,7 +172,7 @@
     const options=['',...categories[libraryKind]];
     if(libraryKind==='weapon')options.push('投影');
     const ranks=libraryKind==='character'?['5','4']:['5','4','3','2','1'];
-    document.getElementById('libraryFilter').innerHTML=options.map(value=>`<button type="button" data-archive-filter="${esc(value)}" aria-pressed="${filterValue===value}" style="--filter-color:${EL_COLOR[value]||'#8b729c'}">${value?`<i aria-hidden="true"></i>`:''}${esc(value||'全部')}</button>`).join('');
+    document.getElementById('libraryFilter').innerHTML=options.map(value=>`<button type="button" data-archive-filter="${esc(value)}" aria-pressed="${filterValue===value}" style="--filter-color:${EL_COLOR[value]||'#8b729c'}">${libraryKind==='boss'?resistanceIcon(value):value?'<i aria-hidden="true"></i>':''}${esc(value||'全部')}</button>`).join('');
     document.getElementById('libraryRarity').innerHTML=[['','全部星级'],...ranks.map(n=>[n,n+' 星'])].map(([v,name])=>`<button type="button" data-archive-rarity="${v}" aria-pressed="${rarityValue===v}">${name}</button>`).join('');
     document.getElementById('libraryRarity').hidden=libraryKind==='boss'||filterValue==='投影';
   }
@@ -123,19 +180,19 @@
   function libraryItems(){
     if(libraryKind==='character')return CHARACTERS;
     if(libraryKind==='weapon')return WEAPONS;
-    const seen=new Set();return (MX_STAGES[String(state.stageId)]?.waves||[]).filter(b=>{if(seen.has(b.monsterId))return false;seen.add(b.monsterId);return true;});
+    return currentBosses();
   }
   function itemIcon(item){if(libraryKind==='character')return charIcon(item);if(libraryKind==='weapon')return 'assets/weapon/'+item.id+'.webp';const detail=MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(item.id)];return detail?.art||('assets/matrix/'+item.icon+'.webp');}
   function renderLibrary(){
     const query=document.getElementById('librarySearch').value.trim().toLowerCase(),filter=filterValue,rank=rarityValue;
     const items=libraryItems().filter(item=>!query||String(libraryKind==='character'?characterLabel(item):item.name).toLowerCase().includes(query)||String(item.en||'').toLowerCase().includes(query)).filter(item=>!filter||(libraryKind==='weapon'?(filter==='投影'?skin(item):item.type===filter):libraryKind==='boss'?(item.res||[]).includes(filter):item.element===filter)).filter(item=>!rank||String(item.rank)===rank&&(libraryKind!=='weapon'||!skin(item)));
     const projections=WEAPONS.filter(skin).length;
-    document.querySelector('.library-counts').innerHTML=[[CHARACTERS.length,'共鸣者'],[WEAPONS.length-projections,'武器'],[projections,'投影'],[new Set(MX_STAGES[state.stageId]?.waves.map(w=>w.monsterId)).size,'当期 BOSS']].map(([n,label])=>`<span>${n}<small>${label}</small></span>`).join('');
+    document.querySelector('.library-counts').innerHTML=[[CHARACTERS.length,'共鸣者'],[WEAPONS.length-projections,'武器'],[projections,'投影'],[currentBosses().length,'当期 BOSS']].map(([n,label])=>`<span>${n}<small>${label}</small></span>`).join('');
     document.getElementById('libraryReset').disabled=!(query||filter||rank);
     document.getElementById('libraryGrid').dataset.kind=libraryKind;
     document.getElementById('libraryResultsCount').textContent=items.length+' 条档案';
     document.querySelectorAll('[data-library-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.libraryKind===libraryKind)));
-    document.getElementById('libraryGrid').innerHTML=items.map(item=>`<button type="button" class="archive-card ${libraryKind}" data-archive-id="${item.id}" style="--archive-color:${EL_COLOR[item.element]||'#baa172'}"><div class="archive-art"><img src="${esc(itemIcon(item))}" alt="${esc(item.name)}" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">${libraryKind==='weapon'&&skin(item)?'<span class="archive-rarity projection">投影</span>':item.rank?`<span class="archive-rarity">${'★'.repeat(item.rank)}</span>`:''}</div><div class="archive-caption"><small>${esc(libraryKind==='weapon'?item.type:libraryKind==='boss'?((item.res||[]).join(' · ')||'均衡')+'抗性':item.element)}</small><b>${esc(libraryKind==='character'?characterLabel(item):item.name)}</b><span>${esc(libraryKind==='character'?item.weapon:libraryKind==='weapon'?(skin(item)?'外观':WEAPON_DETAILS[item.id]?.stats?.['90']?.[1]?.Name||'武器'):'查看特性 ↗')}</span></div></button>`).join('')||'<div class="archive-empty">没有匹配的档案 <button type="button" data-clear-library>清空筛选</button></div>';
+    document.getElementById('libraryGrid').innerHTML=items.map(item=>`<button type="button" class="archive-card ${libraryKind}" data-archive-id="${item.id}" style="--archive-color:${EL_COLOR[item.element||item.res?.[0]]||'#baa172'}"><div class="archive-art"><img src="${esc(itemIcon(item))}" alt="${esc(item.name)}" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">${libraryKind==='weapon'&&skin(item)?'<span class="archive-rarity projection">投影</span>':item.rank?`<span class="archive-rarity">${'★'.repeat(item.rank)}</span>`:''}</div><div class="archive-caption"><small>${libraryKind==='boss'?bossResistanceHTML(item.res):esc(libraryKind==='weapon'?item.type:item.element)}</small><b>${esc(libraryKind==='character'?characterLabel(item):item.name)}</b><span>${esc(libraryKind==='character'?item.weapon:libraryKind==='weapon'?(skin(item)?'外观':WEAPON_DETAILS[item.id]?.stats?.['90']?.[1]?.Name||'武器'):'查看特性 ↗')}</span></div></button>`).join('')||'<div class="archive-empty">没有匹配的档案 <button type="button" data-clear-library>清空筛选</button></div>';
   }
   document.querySelectorAll('[data-library-kind]').forEach(b=>b.onclick=()=>{
     if(libraryKind===b.dataset.libraryKind)return;

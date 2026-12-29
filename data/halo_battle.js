@@ -1,0 +1,186 @@
+/* 终焉矩阵 · 仅展示当前推演结果 */
+(() => {
+  "use strict";
+  const tones=['#695387','#526697','#5b6c85','#4d7d9b','#aa7547'];
+  const chest=`<svg class="hb-monster" viewBox="0 0 120 108" fill="none" aria-hidden="true"><path d="m8 40 18-21 34-7 35 7 16 21-6 41-45 17-47-17Z" fill="#524359" stroke="#ffe2a1" stroke-width="3"/><path d="m8 40 52-10 51 10-51 17Z" fill="#d9b476"/><path d="m8 40 52 17 51-17-6 41-45 17-47-17Z" fill="#3a384f" stroke="#fccb78" stroke-width="2"/><path d="m18 58 42 14 42-14M60 62v36M26 22l34 8 34-9" stroke="#d6aa70" stroke-width="4"/><path d="m60 43 14 16-14 17-14-17Z" fill="#fff1c0" stroke="#9a7858" stroke-width="3"/><path d="M80 10q0 12 11 12-11 0-11 12 0-12-12-12 12 0 12-12" fill="#fff6d3"/></svg>`;
+  const orbit=`<svg class="hb-orbit" viewBox="0 0 130 120" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="65" cy="61" r="47" stroke-width=".7" opacity=".62"/><circle cx="65" cy="61" r="53" stroke-width="2.8" stroke-dasharray=".75 5.2" opacity=".55"/><path d="M19 27A56 56 0 0 1 101 18M17 89A56 56 0 0 1 12 43M115 38A56 56 0 0 1 108 95" stroke-width="1.2"/><path d="M22 17 24 24 31 26 24 28 22 35 20 28 13 26 20 24ZM115 81l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z" fill="currentColor" stroke="none"/></svg>`;
+  const icon=(d,c='hb-icon')=>`<svg aria-hidden="true" class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const win=icon('M12 2 21 6v6c0 5-5.5 8.5-9 10-3.5-1.5-9-5-9-10V6ZM8 12l3 3 5-6');
+  const next=icon('M4 12h16m-6-6 6 6-6 6');
+  const waveCircle=`<svg class="hb-sweep" viewBox="0 0 52 52" fill="none" stroke="currentColor" aria-hidden="true"><path d="M4 17Q10 2 26 2M48 17Q42 2 26 2M4 35Q10 50 26 50M48 35Q42 50 26 50" opacity=".74" stroke-width="1.1"/><path d="m26 0 2 3-2 3-2-3Zm0 46 2 3-2 3-2-3Z" fill="currentColor" stroke="none"/></svg>`;
+
+  const wan = hp => (hp / 1e4).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const percent = value => value > 0 && value < .05 ? '＜0.1%' : value.toFixed(1) + '%';
+  const number = n => String(n).padStart(2, '0');
+  const bossBtn = f => `type="button" data-hb-wave="${esc(f.id)}" aria-haspopup="dialog" title="R${f.round} · 第 ${f.wave} 波 · ${f.name}"`;
+  function image(f) {
+    if (f.enemy.chest) return chest;
+    const enemy = f.enemy, src = bossPortrait(enemy);
+    if (!/^assets\/(boss|matrix)\//.test(src)) return '';
+    return `<img class="hb-monster${src === enemy.icon ? ' hb-crop' : ''}" src="${esc(src)}" alt="" draggable="false">`;
+  }
+
+  // 保留最后一个接战轮次的全部目标，后续轮次不占用翻页空间。
+  function roundsOf(sim, team) {
+    const index = new Map(sim.active.map((t, i) => [t.id, {name:esc(t.name), fill:teamColor(i)}]));
+    const groups = waveGroups();
+    let last = groups.length - 1;
+    while (last > 0 && !groups[last].waves.some(({w}) => sim.seg[w.id]?.some(s => s.damage > 1e-6))) last--;
+    return groups.slice(0, last + 1).map(({round, waves}) => waves.map(({w, idx}, i) => {
+      const enemy = w.enemies[0] || {};
+      const name = esc(enemy.name || '未知目标') + (w.enemies.length > 1 ? ' ×' + w.enemies.length : '');
+      const left = Math.max(0, sim.hp[w.id] ?? waveHp(w));
+      const hp = (sim.seg[w.id] || []).reduce((total, s) => total + s.damage, left);
+      const segments = (sim.seg[w.id] || []).filter(s => s.damage > 1e-6).map(s => ({
+        ...s, ...index.get(s.team), selected:s.team === team?.id, percent:hp ? s.damage / hp * 100 : 0
+      }));
+      const hit = segments.find(s => s.selected);
+      const killed = hp > 0 && left <= 1e-6;
+      const score = hit ? scoreOfDamage(w, hit.damage) + (sim.rec[team.id].killed.includes(w.id) ? killScoreOf(w) : 0) : 0;
+      return {id:w.id, wave:idx + 1, round, enemy, name, tone:tones[i % tones.length],
+        segments, hit, score, killed, left, remaining:hp ? left / hp * 100 : 100};
+    }));
+  }
+
+  function route(round) {
+    return round.map(f => {
+      const label = `R${f.round} 第 ${f.wave} 波 ${f.name}，${f.killed ? '击杀' : '剩余 ' + percent(f.remaining)}`;
+      return `<button ${bossBtn(f)} class="hb-node${!f.killed && f.segments.length ? ' hb-live' : ''}" aria-label="${label}">
+        <span class="hb-disc" style="--tone:${f.tone}">${image(f)}${waveCircle}
+          ${f.killed ? `<span class="hb-done">${icon('m4.5 12.5 5 5 10-11')}</span>` : ''}
+        </span></button>`;
+    }).join('<span aria-hidden="true" class="hb-node-divider"></span>');
+  }
+
+  function progress(round) {
+    const f = round.find(f => !f.killed);
+    const counter = `击杀 ${round.filter(f => f.killed).length} / ${round.length}`;
+    const track = round.map(f => `<span><i style="width:${100 - f.remaining}%"></i></span>`).join('');
+    update('haloMobileProgress', f ? `<button ${bossBtn(f)}>${f.name}<strong>余 ${percent(f.remaining)}</strong></button>` : `R${round[0].round} · ${counter}`);
+    const target = f ? `<button class="hb-last-foe" ${bossBtn(f)}>
+      <span class="hb-dial">
+        <svg class="hb-meter" viewBox="0 0 60 60" fill="none" aria-hidden="true">
+          <circle cx="30" cy="30" r="28" stroke="currentColor" stroke-width="1.7" opacity=".7" stroke-dasharray=".8 3.6"/>
+          <circle cx="30" cy="30" r="24" stroke="currentColor" opacity=".3" stroke-width="3"/>
+          <circle class="hb-remain" cx="30" cy="30" r="24" transform="rotate(-90 30 30)" pathLength="100" stroke-width="3" stroke-linecap="round" stroke-dasharray="${f.remaining} 100"/>
+          <path d="m30-2 3 5-3 4-3-4Z" fill="currentColor"/>
+        </svg>${image(f)}
+      </span>
+      <span class="hb-label"><small>当前目标 · 第 ${f.wave} 波</small><b class="hb-foe-title">${f.name}</b>
+        <span class="hb-readout">剩余 <span class="hb-num">${wan(f.left)}</span> 万</span></span>
+      ${icon('m9 6 6 6-6 6')}
+      </button>` : `<span class="hb-complete">${win} 本轮全部击杀</span>`;
+    update('haloProgress', `<div class="hb-line hb-spread hb-tiny"><b>R${round[0].round} 进度</b><span>${counter}</span></div>
+      <div class="hb-round-summary">${track}</div>${target}`);
+  }
+
+  function encounter(f, all, hint = '') {
+    const killer = f.segments.at(-1);
+    const result = f.killed && killer
+      ? `<span class="hb-result">${win}${killer.selected ? '本队' : killer.name} 击杀</span>`
+      : `<span class="hb-result hb-left">${f.segments.length ? '剩余 ' + percent(f.remaining) : '未接战'}</span>`;
+    const bar = f.segments.map(s => `<span class="hb-segment${s.selected ? ' hb-selected' : ''}" data-hb-part="${esc(f.id)}:${esc(s.team)}" style="--fill:${s.fill};width:${s.percent}%"></span>`).join('');
+    const legend = f.segments.map(s => `<button type="button" class="hb-share" style="--fill:${s.fill}" data-hb-team="${esc(s.team)}" aria-pressed="${s.selected}" title="${s.name} · 削减 ${wan(s.damage)} 万"><i></i>${s.name} <span class="hb-share-pct">${percent(s.percent)}</span></button>`).join(`<span class="hb-to">${next}</span>`);
+    const damage = f.hit && !all ? `<div class="hb-damage">本队削减 <b class="hb-num">${wan(f.hit.damage)}</b> 万 <span class="hb-turn">+${fmt(f.score)} 分</span></div>` : '';
+    return `<div class="hb-encounter${f.hit ? ' hb-involved' : ''}" style="--tone:${f.tone}">
+      <button ${bossBtn(f)} aria-label="查看${f.name}详情" class="hb-boss-art">${orbit}${image(f)}</button>
+      <div class="hb-spec">
+        <div class="hb-boss-cap hb-line hb-spread"><div class="hb-target"><span class="hb-wave-no">R${f.round} · ${number(f.wave)}</span><h3>${f.name}</h3></div>${result}</div>
+        ${damage}
+        <div class="hb-track" aria-hidden="true">${bar}</div>
+        <div class="hb-parts">${legend}</div>${hint ? `<div class="hb-tiny">${hint}</div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  // 切换查看范围或轮次仅影响此面板，编排顺序、分数和波次均来自现有推演。
+  let whole = false, pinnedRound = null, selected, simulation, stage;
+  const rendered = new WeakMap();
+  function handle(event) {
+    const button = event.target.closest('button');
+    if (!button || !event.currentTarget.contains(button)) return;
+    const {hbWave, hbTeam, hbView, hbRound} = button.dataset;
+    if (hbWave) openBossDialog(hbWave, 0);
+    else if (hbTeam) window.haloStudio.select(hbTeam);
+    else if (hbRound) showRound(+hbRound);
+    else if (hbView) {
+      whole = hbView === 'all';
+      pinnedRound = null;
+      sync(selected, simulation);
+    }
+  }
+
+  // 逐键输入分数时仅更新内容发生变化的容器，保留切换按钮的键盘焦点。
+  function update(id, html, slide = false) {
+    const root = document.getElementById(id);
+    if (!root || rendered.get(root) === html) return;
+    if (!rendered.has(root)) root.addEventListener('click', handle);
+    const buttons = () => Array.from(root.querySelectorAll('button'));
+    const current = root.contains(document.activeElement) ? buttons().indexOf(document.activeElement) : -1;
+    const animate = id === 'haloBlood' && matrixMotionAllowed() && root.animate;
+    const widths = animate && !slide ? new Map(Array.from(root.querySelectorAll('[data-hb-part]'), el => [el.dataset.hbPart, el.style.width])) : null;
+    root.innerHTML = html;
+    rendered.set(root, html);
+    if (current >= 0) buttons()[current]?.focus({preventScroll:true});
+    if (!animate) return;
+    const options = {duration:300, easing:'cubic-bezier(.16,.76,.25,1)'};
+    if (slide) root.querySelectorAll('.hb-encounter').forEach((el, i) => {
+      el.animate([{opacity:.45, transform:'translateY(8px)'}, {opacity:1, transform:'none'}],
+        {...options, delay:Math.min(i, 5) * 28, fill:'backwards'});
+    });
+    else root.querySelectorAll('[data-hb-part]').forEach(el => {
+      const before = widths.get(el.dataset.hbPart) || '0%';
+      if (before !== el.style.width) el.animate([{width:before}, {width:el.style.width}], options);
+    });
+  }
+
+  function pager(rounds, i) {
+    const arrow = (target, label, path) => `<button type="button" aria-label="${label}" ${target ? `data-hb-round="${target[0].round}"` : 'disabled'}>${icon(path)}</button>`;
+    return `<div class="hb-pager">${arrow(rounds[i - 1], '上一轮', 'm15 6-6 6 6 6')}
+      <span>R${rounds[i][0].round}　·　击杀 ${rounds[i].filter(f => f.killed).length} / ${rounds[i].length}</span>
+      ${arrow(rounds[i + 1], '下一轮', 'm9 6 6 6-6 6')}</div>`;
+  }
+
+  let lastView;
+  function sync(t, sim) {
+    if (selected?.id !== t?.id || stage !== state.stageId) pinnedRound = null;
+    selected = t;
+    stage = state.stageId;
+    simulation = sim;
+    const rounds = roundsOf(sim, t);
+    if (!rounds.length) {
+      for (const id of ['haloRoute','haloProgress','haloMobileProgress','haloBlood']) update(id,'');
+      return;
+    }
+    const hits = rounds.flat().filter(f => f.hit);
+    const latest = rounds.at(-1);
+    const fallback = hits.at(-1)?.round ?? latest[0].round;
+    const round = rounds.find(r => r[0].round === pinnedRound) || rounds.find(r => r[0].round === fallback);
+    if (round[0].round !== pinnedRound) pinnedRound = null;
+    update('haloRoute', route(round));
+    progress(latest);
+    const title = whole ? `R${round[0].round}　·　${round.filter(f => f.hit).length} 波涉及本队`
+      : hits.length ? (hits.length > 1 ? `转火 ${hits.length - 1} 次　·　` : '') + `本队削减 ${wan(sim.rec[t.id].damage)} 万` : '';
+    const focus = latest.find(f => !f.killed);
+    const hint = !t ? '选择队伍查看推演' : !t.on ? '本队未上场' : !Number(t.score) ? '填写预估得分后查看本队推演' : '本队未接战';
+    const rows = whole || hits.length ? (whole ? round : hits).map(f => encounter(f, whole)).join('')
+      : focus ? encounter(focus, false, hint) : '<div class="hb-complete">全部目标已击杀</div>';
+    const view = [stage, t?.id, whole, round[0].round].join('/');
+    update('haloBlood', `<div class="hb-boss-head hb-line hb-spread">
+      <div class="hb-line">${icon('M3 12h4l3-8 4 16 3-8h4')}<h3 class="hb-heading">血线推演</h3><span class="hb-tiny hb-over">${title}</span></div>
+      <div class="hb-tabs" role="group" aria-label="血线范围">
+        <button type="button" data-hb-view="team" aria-pressed="${!whole}">本队</button>
+        <button type="button" data-hb-view="all" aria-pressed="${whole}">整轮</button>
+      </div></div>
+      ${whole && rounds.length > 1 ? pager(rounds, rounds.indexOf(round)) : ''}
+      <div class="hb-encounters${whole ? ' hb-all' : ''}">${rows}</div>`, lastView !== view);
+    lastView = view;
+  }
+
+  function showRound(round) {
+    whole = true;
+    pinnedRound = Number(round);
+    if (simulation) sync(selected, simulation);
+  }
+  window.haloBattle = {sync, showRound};
+})();

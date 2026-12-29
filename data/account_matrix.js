@@ -87,21 +87,53 @@ function matrixRankedTeams(teams){
   return teams.map((team,index)=>({team,index,score:matrixNumber(team.score),name:matrixTeamShortName(team,index)})).sort((a,b)=>a.score==null?(b.score==null?a.index-b.index:1):b.score==null?-1:b.score-a.score||a.index-b.index);
 }
 function matrixTeamLabel(team){return team.roles.map(r=>CH_INDEX[r.id]?characterLabel(CH_INDEX[r.id]):"未识别角色").join(" · ")||"角色资料未提供";}
-function matrixScoreChartHTML(teams){
-  if(!teams.length)return '<p class="matrix-empty">官方接口暂未提供逐队记录，暂无可绘制的得分。</p>';
-  const ranked=matrixRankedTeams(teams),series=ranked.map(entry=>entry.score),known=teams.map(t=>matrixNumber(t.score)).filter(n=>n!=null),max=known.length?Math.max(...known):null,average=known.length?known.reduce((a,b)=>a+b,0)/known.length:null;
-  const width=Math.max(560,teams.length*58+70),height=232,left=62,right=24,top=24,bottom=42,plotH=height-top-bottom;
+function matrixPlotHTML(ranked,selected,width,height){
+  const series=ranked.map(entry=>entry.score);
+  const left=54,right=28,top=20,bottom=36,plotH=height-top-bottom;
   const highest=Math.max(1,...series.filter(n=>n!=null)),unit=10**Math.floor(Math.log10(highest)),step=Math.max(1,Math.ceil(highest/4/unit*10)/10*unit),ceiling=step*4;
-  const x=i=>teams.length===1?(width+left-right)/2:left+i*(width-left-right)/(teams.length-1),y=n=>top+plotH*(1-n/ceiling);
+  const x=i=>ranked.length===1?(width+left-right)/2:left+i*(width-left-right)/(ranked.length-1),y=n=>top+plotH*(1-n/ceiling);
   let paths=[],path=[];series.forEach((n,i)=>{if(n==null){if(path.length)paths.push(path);path=[];}else path.push([x(i),y(n)]);});if(path.length)paths.push(path);
   const axis=n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,"")+"万":fmt(n);
-  const selected=MATRIX_RECORD_VIEW.selected,selectedRank=ranked.findIndex(entry=>entry.index===selected),team=teams[selected],selectedScore=matrixNumber(team.score);
-  return `<section class="matrix-score-card" aria-labelledby="matrixScoreTitle"><div class="matrix-score-heading"><div><span class="matrix-eyebrow">TEAM PERFORMANCE</span><h3 id="matrixScoreTitle">实战得分排名</h3></div><span class="matrix-score-order">得分从高到低</span></div><div class="matrix-chart-stats"><span>最高单队 <b>${max==null?'—':fmt(max)}</b></span><span>平均单队 <b>${average==null?'—':fmt(Math.round(average))}</b></span><span>${known.length} / ${teams.length} 队有得分</span></div>
-    <div class="matrix-chart-scroll" tabindex="0" aria-label="队伍得分图，可横向滚动"><svg class="matrix-score-chart" style="min-width:${width}px" viewBox="0 0 ${width} ${height}" aria-labelledby="matrixChartTitle matrixChartDesc"><title id="matrixChartTitle">队伍实战得分排名折线图</title><desc id="matrixChartDesc">横轴为队伍简称，按实战得分从高到低排列，纵轴为实战积分。点选数据点查看队伍；缺失分数不按零分计算。</desc><defs><linearGradient id="matrixScoreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d897f" stop-opacity=".27"/><stop offset="1" stop-color="#0d897f" stop-opacity="0"/></linearGradient></defs>
-    ${[0,1,2,3,4].map(i=>{const n=i*step;return `<line x1="${left}" x2="${width-right}" y1="${y(n)}" y2="${y(n)}" class="matrix-gridline"/><text x="${left-12}" y="${y(n)+4}" text-anchor="end" class="matrix-axis">${axis(n)}</text>`;}).join('')}
+  return `${[0,1,2,3,4].map(i=>{const n=i*step;return `<line x1="${left}" x2="${width-right}" y1="${y(n)}" y2="${y(n)}" class="matrix-gridline"/><text x="${left-12}" y="${y(n)+4}" text-anchor="end" class="matrix-axis">${axis(n)}</text>`;}).join('')}
     ${paths.map(points=>`<path d="M${points.map(p=>p.join(',')).join(' L')} L${points.at(-1)[0]},${top+plotH} L${points[0][0]},${top+plotH} Z" fill="url(#matrixScoreFill)"/><path d="M${points.map(p=>p.join(',')).join(' L')}" class="matrix-score-line"/>`).join('')}
-    ${ranked.map(({team:t,index,score,name},i)=>`<text x="${x(i)}" y="${height-15}" text-anchor="middle" class="matrix-axis matrix-team-axis ${index===selected?'selected':''}">${esc(name)}</text>${score==null?'':`<circle cx="${x(i)}" cy="${y(score)}" r="16" class="matrix-point-hit" data-matrix-point="${index}" data-matrix-rank="${i+1}" role="button" tabindex="0" aria-label="第 ${i+1} 名，${esc(name)}，${fmt(score)} 分，原第 ${index+1} 队，${esc(matrixTeamLabel(t))}" aria-pressed="${index===selected}"><title>${esc(name)} · ${fmt(score)} 分 · 原第 ${index+1} 队</title></circle><circle cx="${x(i)}" cy="${y(score)}" r="${index===selected?6:4}" class="matrix-score-dot ${index===selected?'selected':''}" pointer-events="none"/>`}`).join('')}</svg></div>
-    <div class="matrix-chart-selection" aria-live="polite"><div><span>${selectedScore==null?'分数未提供':'第 '+(selectedRank+1)+' 名'} · 原第 ${selected+1} 队</span><b>${esc(matrixTeamShortName(team,selected))}<small class="matrix-selection-roles">${esc(matrixTeamLabel(team))}</small></b></div><strong>${selectedScore==null?'未提供':fmt(selectedScore)}<small> 实战积分</small></strong><button type="button" id="matrixChartTeam">查看队伍 ↗</button></div><p class="matrix-chart-caption">选择数据点查看队伍详情。${teams.length>7?' 可左右滑动查看全部队伍。':''}</p></section>`;
+    ${ranked.map(({team:t,index,score,name},i)=>`<text x="${x(i)}" y="${height-15}" text-anchor="middle" class="matrix-axis matrix-team-axis ${index===selected?'selected':''}">${esc(name)}</text>${score==null?'':`<circle cx="${x(i)}" cy="${y(score)}" r="16" class="matrix-point-hit" data-matrix-point="${index}" data-matrix-rank="${i+1}" role="button" tabindex="0" aria-label="第 ${i+1} 名，${esc(name)}，${fmt(score)} 分，原第 ${index+1} 队，${esc(matrixTeamLabel(t))}" aria-pressed="${index===selected}"><title>${esc(name)} · ${fmt(score)} 分 · 原第 ${index+1} 队</title></circle><circle cx="${x(i)}" cy="${y(score)}" r="${index===selected?6:4}" class="matrix-score-dot ${index===selected?'selected':''}" pointer-events="none"/>`}`).join('')}`;
+}
+function matrixScoreChartHTML(teams){
+  if(!teams.length)return '<p class="matrix-empty">官方接口暂未提供逐队记录，暂无可绘制的得分。</p>';
+  const ranked=matrixRankedTeams(teams),known=ranked.map(entry=>entry.score).filter(n=>n!=null),max=known.length?Math.max(...known):null,average=known.length?known.reduce((a,b)=>a+b,0)/known.length:null;
+  const width=Math.max(282,(teams.length-1)*50+82),height=206;
+  const selected=teams[MATRIX_RECORD_VIEW.selected]?MATRIX_RECORD_VIEW.selected:ranked[0].index,selectedRank=ranked.findIndex(entry=>entry.index===selected),team=teams[selected],selectedScore=matrixNumber(team.score);
+  return `<section class="matrix-score-card" aria-labelledby="matrixScoreTitle">
+    <div class="matrix-score-heading"><h3 id="matrixScoreTitle">实战得分排名</h3><span class="matrix-score-order">得分从高到低 ↓</span></div>
+    <div class="matrix-chart-stats"><span>最高单队 <b>${max==null?'—':fmt(max)}</b></span><span>平均单队 <b>${average==null?'—':fmt(Math.round(average))}</b></span>${known.length<teams.length?`<span>${known.length} / ${teams.length} 队有得分</span>`:''}</div>
+    <div class="matrix-chart-scroll" tabindex="0" aria-label="队伍得分图，可横向滚动"><svg class="matrix-score-chart" style="min-width:${width}px" viewBox="0 0 ${width} ${height}" aria-labelledby="matrixChartTitle matrixChartDesc"><title id="matrixChartTitle">队伍实战得分排名折线图</title><desc id="matrixChartDesc">横轴为队伍简称，按实战得分从高到低排列，纵轴为实战积分。点选数据点查看队伍；缺失分数不按零分计算。</desc><defs><linearGradient id="matrixScoreFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--night-blue,#a6c1ff)" stop-opacity=".27"/><stop offset="1" stop-color="var(--night-blue,#a6c1ff)" stop-opacity="0"/></linearGradient></defs>
+    <g class="matrix-plot">${matrixPlotHTML(ranked,selected,width,height)}</g></svg></div>
+    <div class="matrix-chart-selection" aria-live="polite"><div><span>${selectedScore==null?'分数未提供':'第 '+(selectedRank+1)+' 名'} · 原第 ${selected+1} 队</span><b>${esc(matrixTeamShortName(team,selected))}<small class="matrix-selection-roles">${esc(matrixTeamLabel(team))}</small></b></div><strong>${selectedScore==null?'未提供':fmt(selectedScore)}<small> 实战积分</small></strong><button type="button" id="matrixChartTeam">查看队伍 ↗</button></div></section>`;
+}
+// 按实际像素重算坐标，调整窗口时不重建整个战绩列表。
+let matrixPlotObserver;
+function fitMatrixPlot(chart,teams){
+  matrixPlotObserver?.disconnect();
+  if(!chart||typeof ResizeObserver==='undefined')return;
+  const svg=chart.querySelector('.matrix-score-chart');
+  const ranked=matrixRankedTeams(teams);
+  const order=chart.parentElement.querySelector('.matrix-score-order');
+  matrixPlotObserver=new ResizeObserver(()=>{
+    const width=svg.clientWidth,height=svg.clientHeight;
+    if(!width||!height)return;
+    order.textContent=chart.scrollWidth>chart.clientWidth?'左右滑动查看 ↔':'得分从高到低 ↓';
+    const view=svg.viewBox.baseVal;
+    if(view.width===width&&view.height===height)return;
+    const focused=svg.contains(document.activeElement);
+    svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    svg.querySelector('.matrix-plot').innerHTML=matrixPlotHTML(ranked,MATRIX_RECORD_VIEW.selected,width,height);
+    if(focused)svg.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  });
+  matrixPlotObserver.observe(svg);
+  matrixPlotObserver.observe(chart);
+}
+function matrixLoginExpired(){
+  return /登录失效|未登录|登录过期|重新登录|凭据失效|token.*(?:过期|失效|expired)/i.test(ACCOUNT_MATRIX.error);
 }
 function renderAccountMatrix(){
   if(typeof window.renderPersonalDashboard==="function")window.renderPersonalDashboard();
@@ -109,34 +141,80 @@ function renderAccountMatrix(){
   const m=ACCOUNT_MATRIX,data=m.account===roleAccountKey()?m.data:null,mode=data?.mode;
   const value=n=>n==null?"—":fmt(n);
   const connected=Boolean(KURO.user&&KURO_CRED.token);
-  const expired=connected&&/登录失效|未登录|登录过期|重新登录|凭据失效|token.*(?:过期|失效|expired)/i.test(m.error);
-  const message=m.busy?'正在同步库街区战绩…':expired?'登录状态已过期，请重新连接库街区。':m.error?'本次读取失败，请检查网络或账号绑定后重试。':connected?'已连接库街区，点击同步最新战绩。':'连接库街区后，这里将展示队伍得分排行与逐队战绩。';
+  const expired=connected&&matrixLoginExpired();
+  const message=m.busy?'正在同步库街区战绩…':expired?'登录状态已过期，请重新连接库街区。':connected?'尚未同步本期战绩。':'连接库街区后可查看得分排名和逐队战绩。';
   const time=data?.endTime?new Date(data.endTime*(data.endTime>1e12?1:1000)).toLocaleDateString("zh-CN",{timeZone:"Asia/Hong_Kong"}):"";
   const teams=mode?.teams||[];
-  if(MATRIX_RECORD_VIEW.account!==m.account){MATRIX_RECORD_VIEW.account=m.account;MATRIX_RECORD_VIEW.selected=matrixRankedTeams(teams)[0]?.index||0;}
-  MATRIX_RECORD_VIEW.selected=Math.max(0,Math.min(MATRIX_RECORD_VIEW.selected,teams.length-1));
-  const summary=document.querySelector("#accountMatrixSection > summary");
-  if(summary)summary.textContent="矩阵实战";
-  const scroll=box.querySelector('.matrix-chart-scroll')?.scrollLeft||0,opened=[...box.querySelectorAll('.matrix-real-team[open]')].map(el=>el.dataset.matrixTeam);
-  box.innerHTML=`<div class="account-matrix-tools"><div><span class="matrix-eyebrow">SINGULARITY</span><h2>奇点扩张</h2><span>${m.at&&data?"读取于 "+new Date(m.at).toLocaleString("zh-CN",{timeZone:"Asia/Hong_Kong",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"未同步"}</span></div><button class="btn matrix-sync" id="matrixRead" ${!connected&&!m.busy?"hidden":""} ${m.busy?'disabled aria-busy="true"':''}>${m.busy?(m.phase||"读取中…"):expired?"重新登录":connected?(m.error?"重试同步":"同步最新战绩"):"连接库街区"}</button></div>
-    <div class="matrix-import-actions">${data?.isUnlock&&mode?.isUnlock!==false&&mode?.hasRecord&&teams.length?`<button type="button" class="btn matrix-import-button" id="matrixImportTeams" ${m.busy?'disabled':''}>↗ 导入到编排</button><span>按实战上场顺序 · 目标：${esc(state.period.label||'当前期次')}</span>`:''}${typeof matrixImportBackup==='function'&&matrixImportBackup()?'<button type="button" class="matrix-import-restore" id="matrixRestoreTeams">恢复导入前编排</button>':''}</div><p id="matrixImportError" class="matrix-read-error" role="status" hidden></p>
-    ${m.error?`<p class="matrix-read-error" role="status">${esc(m.error)}</p>`:""}
-    ${!data?`<p class="matrix-empty">${message}</p>`:
-      !data.isUnlock || mode?.isUnlock===false?'<p class="matrix-empty">库街区当前返回矩阵未解锁，暂无可读取的实战记录。</p>':
-      !mode?.hasRecord?'<p class="matrix-empty">本期还没有奇点扩张记录。完成挑战后，请同步最新战绩。</p>':
-      `<div class="matrix-real-stats"><div class="matrix-total-score"><small>实战总得分</small><b>${value(mode.score)}</b><span>${teams.length} 支队伍 · 官方战绩</span></div><div><small>已击破</small><b>${value(mode.passBoss)}${mode.bossCount!=null?" / "+value(mode.bossCount):""}</b></div><div><small>到达轮次</small><b>${mode.round!=null?"R"+mode.round:"—"}</b></div>${mode.rank>0?`<div><small>排名</small><b>${value(mode.rank)}</b></div>`:""}</div>
-       <div class="matrix-real-meta">${time?"结束日期 "+esc(time):""}${data.reward!=null&&data.totalReward!=null?" · 奖励 "+value(data.reward)+" / "+value(data.totalReward):""}</div>
-       ${matrixScoreChartHTML(teams)}<div class="matrix-teams-heading"><h3>上场队伍</h3><span>${teams.length} 队</span></div>
-       <div class="matrix-real-teams">${teams.map((team,i)=>`<details class="matrix-real-team ${i===MATRIX_RECORD_VIEW.selected?'chart-selected':''}" data-matrix-team="${i}" ${opened.includes(String(i))?'open':''}><summary><span class="matrix-team-order">${String(i+1).padStart(2,'0')}</span><span class="matrix-team-name"><strong>${esc(matrixTeamShortName(team,i))}</strong><small>${esc(matrixTeamLabel(team))}</small></span><b>${value(team.score)}<small> 分</small></b><span class="matrix-team-chevron">⌄</span></summary><div class="matrix-team-content"><div class="matrix-real-roles">${team.roles.map(r=>{const c=CH_INDEX[r.id];return `<div>${avatarHTML(c?charIcon(c):r.icon,c?characterLabel(c):"角色未识别")}<span>${esc(c?characterLabel(c):"角色未识别")}</span></div>`;}).join("")}</div><div class="matrix-team-meta">${team.round!=null?"R"+team.round+" · ":""}击破 ${value(team.passBoss)}${team.bossCount!=null?" / "+value(team.bossCount):""}</div><div class="matrix-real-buffs">${team.buffs.map(b=>`<span title="${esc(b.description)}">${b.icon?`<img src="${esc(b.icon)}" alt="" loading="lazy" onerror="this.hidden=true">`:""}${esc(b.name||"增幅回路")}</span>`).join("")}</div></div></details>`).join("")}</div><p class="matrix-record-note">实战积分来自官方记录，与编排中的估分独立。</p>`}`;
-  if(box.querySelector('.matrix-chart-scroll'))box.querySelector('.matrix-chart-scroll').scrollLeft=scroll;
-  document.getElementById("matrixRead").onclick=()=>{if(!connected||expired){setKuroOpen(true);return;}readAccountMatrix(true).catch(()=>{});};
+  const changed=MATRIX_RECORD_VIEW.account!==m.account;
+  if(changed||!teams[MATRIX_RECORD_VIEW.selected]){
+    MATRIX_RECORD_VIEW.account=m.account;
+    MATRIX_RECORD_VIEW.selected=matrixRankedTeams(teams)[0]?.index??-1;
+  }
+  const sync=document.getElementById('matrixRead');
+  sync.hidden=!connected&&!m.busy;
+  sync.disabled=m.busy;
+  sync.setAttribute('aria-busy',String(m.busy));
+  sync.textContent=m.busy?(m.phase||"读取中…"):expired?"重新登录":m.error?"重试同步":"同步最新战绩";
+  const updated=m.at&&data?new Date(m.at).toLocaleString("zh-CN",{timeZone:"Asia/Hong_Kong",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+  const meta=[updated&&'同步于 '+updated,time&&'结束日期 '+time,data?.reward!=null&&data?.totalReward!=null?'奖励 '+value(data.reward)+' / '+value(data.totalReward):''].filter(Boolean);
+  const scroll=changed?0:box.querySelector('.matrix-chart-scroll')?.scrollLeft||0;
+  const opened=changed?[]:[...box.querySelectorAll('.matrix-real-team[open]')].map(el=>el.dataset.matrixTeam);
+  const previousTop=changed?0:box.querySelector('.matrix-real-teams')?.scrollTop||0;
+  box.innerHTML=`
+    <div class="matrix-import-actions">${data?.isUnlock&&mode?.isUnlock!==false&&mode?.hasRecord&&teams.length?`<button type="button" class="matrix-import-button" id="matrixImportTeams" ${m.busy?'disabled':''}>导入到编排 ↗</button>`:''}${typeof matrixImportBackup==='function'&&matrixImportBackup()?'<button type="button" class="matrix-import-restore" id="matrixRestoreTeams">恢复导入前编排</button>':''}</div><p id="matrixImportError" class="matrix-read-error" role="status" hidden></p>
+    ${m.error?`<p class="matrix-read-error" role="status">${esc(expired?message:m.error)}</p>`:""}
+    ${!data?(m.error?'':`<p class="matrix-empty" role="status">${message}</p>`):
+      !data.isUnlock || mode?.isUnlock===false?'<p class="matrix-empty">当前账号尚未解锁矩阵。</p>':
+      !mode?.hasRecord?'<p class="matrix-empty">本期还没有战绩，完成挑战后可同步。</p>':
+      `<div class="matrix-real-stats"><div class="matrix-total-score"><small>实战总得分</small><b>${value(mode.score)}</b></div><div><small>击杀</small><b>${value(mode.passBoss)}${mode.bossCount!=null?" / "+value(mode.bossCount):""}</b></div><div><small>到达轮次</small><b>${mode.round!=null?"R"+mode.round:"—"}</b></div>${mode.rank>0?`<div><small>排名</small><b>${value(mode.rank)}</b></div>`:""}</div>
+       <div class="matrix-real-meta">${meta.map(text=>`<span>${esc(text)}</span>`).join('')}</div>
+       <div class="matrix-results">${matrixScoreChartHTML(teams)}${teams.length?`<section class="matrix-lineup" aria-label="实战上场队伍">
+       <div class="matrix-teams-heading"><h3>上场队伍</h3><span>${teams.length} 队</span></div>
+       <div class="matrix-real-teams">${teams.map((team,i)=>`<details class="matrix-real-team ${i===MATRIX_RECORD_VIEW.selected?'chart-selected':''}" data-matrix-team="${i}" ${opened.includes(String(i))?'open':''}><summary><span class="matrix-team-order">${String(i+1).padStart(2,'0')}</span><span class="matrix-team-name"><strong>${esc(matrixTeamShortName(team,i))}</strong><small>${esc(matrixTeamLabel(team))}</small></span><b>${value(team.score)}<small> 分</small></b><span class="matrix-team-chevron">⌄</span></summary><div class="matrix-team-content"><div class="matrix-real-roles">${team.roles.map(r=>{const c=CH_INDEX[r.id];return `<div style="--role-ring:${c?EL_COLOR[c.element]||EL_COLOR.零:EL_COLOR.零}">${avatarHTML(c?charIcon(c):r.icon,c?characterLabel(c):"角色未识别")}<span>${esc(c?characterLabel(c):"角色未识别")}</span></div>`;}).join("")}</div><div class="matrix-team-meta">${team.round!=null?"R"+team.round+" · ":""}击杀 ${value(team.passBoss)}${team.bossCount!=null?" / "+value(team.bossCount):""}</div><div class="matrix-real-buffs">${team.buffs.map(b=>`<span title="${esc(b.description)}">${b.icon?`<img src="${esc(b.icon)}" alt="" loading="lazy" onerror="this.hidden=true">`:""}${esc(b.name||"增幅回路")}</span>`).join("")}</div></div></details>`).join("")}</div></section>`:''}</div>`}`;
+  const chart=box.querySelector('.matrix-chart-scroll'),list=box.querySelector('.matrix-real-teams');
+  fitMatrixPlot(chart,teams);
+  if(chart)chart.scrollLeft=scroll;
+  if(list)list.scrollTop=previousTop;
+  sync.onclick=()=>{
+    if(!connected||expired){setKuroOpen(true);return;}
+    document.getElementById('accountMatrixSection').open=true;
+    readAccountMatrix(true).catch(()=>{});
+  };
   const importError=error=>{const message=box.querySelector('#matrixImportError');message.hidden=false;message.textContent=error.message||'操作未完成';};
   const importButton=box.querySelector('#matrixImportTeams');if(importButton)importButton.onclick=()=>{try{importMatrixTeams();}catch(e){importError(e);}};
   const restoreButton=box.querySelector('#matrixRestoreTeams');if(restoreButton)restoreButton.onclick=()=>{try{restoreMatrixTeamImport();}catch(e){importError(e);}};
-  const select=(index,focus=false)=>{MATRIX_RECORD_VIEW.selected=index;renderAccountMatrix();if(focus)box.querySelector(`[data-matrix-point="${index}"]`)?.focus({preventScroll:true});};
-  box.querySelectorAll('[data-matrix-point]').forEach(point=>{
-    point.onclick=()=>select(Number(point.dataset.matrixPoint));
-    point.onkeydown=e=>{let index=Number(point.dataset.matrixPoint);if(e.key==='Enter'||e.key===' '){e.preventDefault();select(index,true);}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const ranked=matrixRankedTeams(teams).filter(entry=>entry.score!=null),position=ranked.findIndex(entry=>entry.index===index),next=position+(e.key==='ArrowRight'?1:-1);if(ranked[next])select(ranked[next].index,true);}};
-  });
+  const select=(index,focus=false)=>{
+    MATRIX_RECORD_VIEW.selected=index;
+    renderAccountMatrix();
+    const selected=box.querySelector(`[data-matrix-point="${index}"]`);
+    if(focus&&selected){
+      selected.focus({preventScroll:true});
+      const viewport=selected.closest('.matrix-chart-scroll');
+      const view=viewport.getBoundingClientRect(),pt=selected.getBoundingClientRect();
+      viewport.scrollLeft+=Math.min(0,pt.left-view.left-8)||Math.max(0,pt.right-view.right+8);
+    }
+    const team=box.querySelector(`[data-matrix-team="${index}"]`);
+    if(team&&team.parentElement.scrollHeight>team.parentElement.clientHeight){
+      const target=team.getBoundingClientRect(),pane=team.parentElement.getBoundingClientRect();
+      team.parentElement.scrollTop+=Math.min(0,target.top-pane.top)||Math.max(0,target.bottom-pane.bottom);
+    }
+  };
+  if(chart){
+    chart.onclick=e=>{
+      const point=e.target.closest('[data-matrix-point]');
+      if(point)select(Number(point.dataset.matrixPoint));
+    };
+    chart.onkeydown=e=>{
+      const point=e.target.closest('[data-matrix-point]');
+      if(!point||!['Enter',' ','ArrowRight','ArrowLeft'].includes(e.key))return;
+      e.preventDefault();
+      const index=Number(point.dataset.matrixPoint);
+      if(e.key==='Enter'||e.key===' '){select(index,true);return;}
+      const ranked=matrixRankedTeams(teams).filter(entry=>entry.score!=null);
+      const position=ranked.findIndex(entry=>entry.index===index);
+      const next=ranked[position+(e.key==='ArrowRight'?1:-1)];
+      if(next)select(next.index,true);
+    };
+  }
   const jump=box.querySelector('#matrixChartTeam');if(jump)jump.onclick=()=>{const team=box.querySelector(`[data-matrix-team="${MATRIX_RECORD_VIEW.selected}"]`);if(team){team.open=true;team.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});team.querySelector('summary')?.focus({preventScroll:true});}};
 }
