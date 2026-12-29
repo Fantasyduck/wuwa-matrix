@@ -83,10 +83,6 @@
 #battleIntel .buffcard img{width:34px;height:34px;background:#25435f;border-radius:9px;padding:5px;object-fit:contain}
 #battleIntel .buffcard .bt{font-size:14px;color:#1a3147}
 #battleIntel .buffcard .bd{font-size:13px;color:#445b70;line-height:1.7;margin-top:3px}
-#battleIntel .tierlist span{font-size:12px;padding:4px 8px}
-#battleIntel .tierlist span.ok{background:#e2f4ee;color:#046458}
-#battleIntel .tierlist span.ok:before{content:'✓ ';font-weight:700}
-#battleIntel .chips .chip{font-size:12px}
 #colWaves #contribution,#colWaves #battleSettings{overflow:hidden}
 #colWaves:after{content:"";display:block;min-height:18px}
 @media(prefers-reduced-motion:no-preference){

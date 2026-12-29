@@ -35,10 +35,6 @@
   scrollbar-width:thin;
   scrollbar-color:#a6c1ff4a transparent;
 }
-#colPool .col-head,#roleDlg .role-hero,#buffDlg .buff-dialog-head,#posterDlg .dlg-h {
-  background:var(--banner);
-  border-color:#edc98950;
-}
 #colPool .col-head h2,#roleDialogTitle,#buffDialogTitle,#bossDialogTitle,
 #bossDlg .boss-handbook h3,#posterDlg .dlg-h>b {
   color:var(--ink);
@@ -46,7 +42,7 @@
   font-weight:700;
   letter-spacing:.04em;
 }
-#colPool .col-head h2 .ui-icon,#roleDlg .role-eyebrow,
+#roleDlg .role-eyebrow,
 #buffDlg .buff-dialog-head>div>span,#bossDlg .boss-eyebrow {color:var(--night-gold)}
 #colPool #closePool,#roleClose,#buffDlg [data-buff-close],#bossDialogClose,#posterDlg #posterClose {
   padding:0;
@@ -66,12 +62,75 @@
   box-shadow:none;
 }
 
+/* 弹层框架和标题。短金线标出标题起点，列表直接铺在同一个底面。 */
+:is(#roleDlg,#buffDlg,#colPool,#kuroDlg,#posterDlg,#planMenu) {
+  --sheet:linear-gradient(122deg,#20273b,#191e2d 64%,#1d2335);
+  --banner:var(--night-rule) bottom / 100% 1px no-repeat,
+    radial-gradient(ellipse at 0 0,#efc8880e,transparent 60%),
+    linear-gradient(105deg,#232a3c,#212a41 76%,#283553);
+  --dialog-star:var(--night-star);
+}
+:is(#kuroDlg,#posterDlg) {
+  padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
+          max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+  align-items:center
+}
+#roleDialogBody,#buffDlg .buff-dialog-card,:is(#kuroDlg,#posterDlg) .dlg-card {
+  background:var(--sheet);border-radius:4px;border-color:#acbde23d;
+  box-shadow:0 24px 78px -18px #030819cc;
+  -webkit-backdrop-filter:none;backdrop-filter:none
+}
+:is(#kuroDlg,#posterDlg) .dlg-card {max-height:min(100%,calc(100dvh - 28px));scroll-padding-top:68px}
+#colPool .col-head,#roleDlg .role-hero,#buffDlg .buff-dialog-head,:is(#kuroDlg,#posterDlg) .dlg-h {
+  background:var(--banner);border-bottom:0
+}
+:is(#kuroDlg,#posterDlg) .dlg-h {gap:8px;padding:9px 16px}
+:is(#kuroDlg,#posterDlg) .dlg-h>b {display:flex;align-items:center;gap:8px;flex:none;letter-spacing:.04em}
+:is(#kuroDlg,#posterDlg) .dlg-h>b::before,#colPool .col-head h2::before,
+#roleDlg .role-eyebrow::before,#buffDlg .buff-dialog-head>div>span::before {
+  content:"";display:inline-block;position:static;width:10px;height:16px;flex:none;
+  background:var(--night-gold);clip-path:var(--dialog-star);transform:none;border-radius:0
+}
+#roleDlg .role-eyebrow,#buffDlg .buff-dialog-head>div>span {
+  display:flex;align-items:center;gap:6px;font:600 11px/1.3 var(--night-num);letter-spacing:.12em
+}
+#roleDlg .role-eyebrow::before,#buffDlg .buff-dialog-head>div>span::before {width:8px;height:13px}
+#colPool #closePool,#roleClose,#buffDlg [data-buff-close],#kuroDlg #kuroClose,#posterDlg #posterClose {
+  min-width:38px;min-height:38px;flex:none;border-radius:3px;padding:0;border-color:transparent;
+  background:transparent;color:var(--night-sub);font-size:17px
+}
+#colPool #closePool:hover,#roleClose:hover,#buffDlg [data-buff-close]:hover,
+#kuroDlg #kuroClose:hover,#posterDlg #posterClose:hover {background:#a6c1ff16;color:var(--night-ink)}
+
+/* 方案菜单沿用原有的导入、导出和重置操作。 */
+body.halo-mode #planMenu[open] summary {color:var(--night-blue);border-color:#a6c1ff80;background:#a6c1ff12}
+body.halo-mode #planMenu>div {
+  min-width:160px;padding:4px;background:var(--sheet);border:1px solid var(--night-line);
+  border-top-color:var(--night-gold);border-radius:3px;box-shadow:0 15px 32px #090d2080
+}
+body.halo-mode #planMenu button {
+  display:flex;align-items:center;gap:10px;min-height:38px;padding:7px 12px;
+  font:500 14px/1.5 var(--font-body);border-radius:2px
+}
+body.halo-mode #planMenu button::before {
+  content:"";width:6px;height:6px;transform:rotate(45deg);
+  border:1px solid currentColor;color:var(--night-blue)
+}
+body.halo-mode #planMenu #btnClear::before {color:inherit}
+body.halo-mode #planMenu button:is(:hover,:focus-visible)::before {background:currentColor}
+
 /* 共鸣者库 */
+body.halo-mode[data-workspace=planner] #colPool {border-radius:0;border-width:0 1px 0 0}
+#colPool .col-head h2 {padding-left:0;font-size:18px}
+#colPool .col-head h2 .ui-icon {display:none}
+#colPool .col-head .cnt {min-width:0;white-space:normal;font-size:12px;line-height:1.4}
+#colPool .pool-tools .chip {border-radius:3px;background:transparent;color:var(--night-sub)}
+#colPool .pool-tools .chip:focus-visible {outline-offset:-1px}
+
 #colPool {
   border-color:var(--border-2);
   background:var(--night-bg);
 }
-#colPool .col-head h2 {font-size:18px}
 #colPool .col-head .cnt,#colPool .pool-search .ui-icon,#colPool .empty-note {color:var(--sub)}
 #colPool .pool-tools {
   background:var(--night-bg);
@@ -82,7 +141,7 @@
   color:var(--ink);
   background:var(--night-deep);
   border-color:var(--border-2);
-  border-radius:8px;
+  border-radius:3px;
   box-shadow:none;
 }
 #colPool #search::placeholder,#roleDlg .role-config-grid input::placeholder {color:#99a6c0}
@@ -91,11 +150,9 @@
   box-shadow:0 0 0 3px #a6c1ff17;
 }
 #colPool :is(#elChips,#rankChips),#roleDlg .role-tabs {
-  background:var(--night-panel);
-  box-shadow:inset 0 0 0 1px var(--line);
-  border-radius:9px;
+  background:var(--night-deep);box-shadow:none;border-radius:3px;padding:2px
 }
-#colPool .pool-tools .chip {background:transparent;color:var(--sub)}
+#roleDlg .role-tabs button {border-radius:2px}
 #colPool #ownChips .chip,#colPool #clearFilters {color:var(--night-blue);background:var(--foam)}
 #colPool :is(#elChips,#rankChips,#ownChips) .chip.on,
 #roleDlg .role-tabs button.on,#roleDlg :is(.role-level-ticks,.role-weapon-ranks) button[aria-pressed=true] {
@@ -103,7 +160,7 @@
   color:var(--night-deep);
   border-color:transparent;
   box-shadow:none;
-  border-radius:7px;
+  border-radius:2px;
 }
 #colPool #pickStatus:not([hidden]) {
   background:linear-gradient(100deg,#efc88818,transparent);
@@ -112,10 +169,10 @@
   border-radius:0;
 }
 #colPool #pickStatus button {color:var(--sub)}
-#colPool #pool {gap:9px}
+#colPool #pool {gap:7px;margin-top:6px}
 #colPool #pool .unit {
   background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 18%,#313851),#1e2338);
-  border-radius:9px;
+  border-radius:3px;
   box-shadow:0 0 0 1px var(--line);
 }
 #colPool #pool .unit img {background:transparent;object-fit:contain}
@@ -137,22 +194,30 @@
   box-shadow:0 0 0 4px #efc8880e,0 6px 14px #03061740;
 }
 #roleDlg .role-hero p,#buffDlg .buff-dialog-head p {color:var(--sub)}
-#roleDlg .role-source {background:#a6c1ff14;color:var(--night-blue);border-color:#a6c1ff4d}
-#roleDlg .halo-role-actions {background:#151a29;border-color:var(--line)}
-#roleDlg .halo-role-actions button {color:var(--night-blue)}
+#roleDlg .role-source {background:none;color:var(--night-blue);border:none;padding:0;margin-top:2px;font-size:12px}
+#roleDlg .role-source::before {content:"";display:inline-block;background:currentColor;width:4px;height:4px;rotate:45deg;margin:0 7px 3px 1px}
+#roleDlg .halo-role-actions {background:transparent;border-color:var(--line);padding-block:3px;gap:6px}
+#roleDlg .halo-role-actions button {color:var(--night-blue);border-radius:2px}
 #roleDlg .halo-role-actions button:last-child {color:#ffabb1}
 #roleDlg .halo-role-actions button:hover {background:var(--foam)}
-#roleDlg .btn,#roleDlg .role-weapon-ranks button,#roleDlg .role-level-control,
-#roleDlg .role-weapon-trigger,#roleDlg .role-weapon-card,
-#roleDlg .role-stats>div,#roleDlg .role-echoes article,#buffDlg .buff-option:not(.selected) {
-  background:#ffffff05;
-  border:1px solid var(--line);
-  border-radius:10px;
-  box-shadow:var(--glass-edge);
+#roleDlg .btn,#roleDlg .role-weapon-ranks button,#roleDlg .role-weapon-trigger,#roleDlg .role-weapon-card {
+  background:#a6c1ff06;border:1px solid var(--line);border-radius:3px;box-shadow:none
 }
+#roleDlg .role-level-control,#roleDlg .role-level-control.unavailable {
+  border-inline:0;background:none;box-shadow:none;border-color:var(--line)
+}
+#roleDlg :is(.role-level-ticks button,.role-read-error,.role-empty,.role-weapon-preview,
+  .role-weapon-selected,.role-weapon-current-art,.role-weapon-card-art) {border-radius:2px}
+#roleDlg .role-stats {gap:0 20px}
+#roleDlg .role-echoes {gap:0}
+#roleDlg .role-stats>div,#roleDlg .role-echoes article {
+  border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent;box-shadow:none
+}
+#roleDlg .role-stats>div {padding:9px 2px;min-width:0;overflow-wrap:anywhere}
+#roleDlg .role-echoes article {padding:12px 0}
+#roleDlg :is(.echo-props span,.echo-placeholder,.echo-score-help,.role-echoes article>img) {border-radius:3px}
 #roleDlg .btn {color:var(--night-blue);background:var(--foam)}
-#roleDlg .btn:disabled,#roleDlg .role-config-grid input:disabled:not([type=range]),
-#roleDlg .role-level-control.unavailable {
+#roleDlg .btn:disabled,#roleDlg .role-config-grid input:disabled:not([type=range]) {
   color:#93a0b9;
   border-color:#dae2ff16;
   background:#11152270;
@@ -181,17 +246,20 @@
 #roleDlg .role-level-control .role-level-ticks button[aria-pressed=true] {background:var(--meter)}
 #roleDlg .role-level-ticks button:not(:disabled,[aria-pressed=true]):hover {background:#a6c1ff22;color:var(--night-ink)}
 #roleDlg .role-level-ticks button:disabled {color:#8b96af}
-#roleDlg .role-weapon-preview,#roleDlg .role-weapon-catalog {background:#13172694;border-color:var(--line)}
+#roleDlg .role-weapon-preview {background:#13172694;border-color:var(--line)}
+#roleDlg .role-weapon-catalog {background:transparent;border-radius:0}
+#roleDlg .role-weapon-ranks {margin:8px 0}
+#roleDlg .role-weapon-grid {padding:3px;scroll-padding-block:4px}
+#roleDlg .role-weapon-card-art {border-bottom:1px solid var(--night-blue)}
 #roleDlg .role-weapon-current-art,#roleDlg .role-weapon-card-art {
   background:radial-gradient(ellipse at 50% 44%,#4a5774,#242a3e);
 }
-#roleDlg [data-rank="5"] .role-weapon-card-art {background:radial-gradient(ellipse at 50% 44%,#926f48,#3a3030)}
-#roleDlg [data-rank="4"] .role-weapon-card-art {background:radial-gradient(ellipse at 50% 44%,#6b5597,#30294b)}
+#roleDlg [data-rank="5"] .role-weapon-card-art {border-color:var(--night-gold);background:radial-gradient(ellipse at 50% 44%,#926f48,#3a3030)}
+#roleDlg [data-rank="4"] .role-weapon-card-art {border-color:#c8a4ef;background:radial-gradient(ellipse at 50% 44%,#6b5597,#30294b)}
 #roleDlg img.weapon-placeholder {opacity:1;filter:grayscale(.65) brightness(1.55)}
 #roleDlg .role-weapon-current-copy small,#roleDlg .role-weapon-card>small {color:var(--night-gold)}
 #roleDlg .role-weapon-selected,#buffDlg .selected .buff-check {background:var(--night-blue);color:var(--night-deep)}
-#roleDlg :is(.role-weapon-card[aria-pressed=true],.role-weapon-trigger[aria-expanded=true]),
-#buffDlg .buff-option.selected {
+#roleDlg :is(.role-weapon-card[aria-pressed=true],.role-weapon-trigger[aria-expanded=true]) {
   background:linear-gradient(112deg,#a6c1ff20,#a6c1ff08);
   border-color:var(--night-blue);
   box-shadow:0 0 12px #a6c1ff0a;
@@ -202,7 +270,7 @@
   background:var(--banner);
   box-shadow:none;
   border-color:var(--line);
-  border-radius:10px;
+  border-radius:3px;
 }
 #roleDlg :is(.role-echoes,.echo-score-overview) h3 {color:var(--ink);font-family:var(--night-serif)}
 #roleDlg :is(.echo-unavailable,.echo-placeholder,.echo-modal-select,.echo-total small,.echo-single small) {color:var(--sub)}
@@ -218,48 +286,24 @@
 #roleDlg .echo-score-help :is(summary,a) {color:var(--night-blue)}
 
 /* 增幅回路 */
-#buffDlg .buff-option-icon {background:radial-gradient(circle,#384460,#1f2539);border:1px solid var(--line)}
+#buffDlg .buff-option {
+  border:0;border-bottom:1px solid var(--line);box-shadow:none;background:transparent
+}
+#buffDlg .buff-option:not(.selected) {border-color:var(--line);background:none}
+#buffDlg .buff-option.selected {
+  border-color:#a6c1ff66;background:linear-gradient(100deg,#a6c1ff20,transparent);
+  box-shadow:inset 2px 0 var(--night-blue)
+}
+#buffDlg .buff-option-icon {background:radial-gradient(circle,#414e6d,#22283b);border:0;border-radius:3px}
 #buffDlg .buff-option-icon:has(img[src$="/augment.svg"]) {background:#313c56}
 #buffDlg .buff-option-icon img[src$="/augment.svg"] {filter:brightness(2.2) saturate(.55)}
 #buffDlg .buff-option-copy b {font:700 16px/1.45 var(--night-serif)}
 #buffDlg .buff-check {border-color:#b0c9ff70}
 #buffDlg .selected .buff-option-copy b {color:var(--night-gold)}
 
-/* 逐波 BOSS 资料 */
-#bossDlg .boss-large-art {
-  position:relative;
-  isolation:isolate;
-  background:radial-gradient(ellipse at 50% 48%,#a4baff33,transparent 70%);
-}
-#bossDlg .boss-large-art::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  width:min(78%,265px);
-  aspect-ratio:1;
-  border-radius:50%;
-  border:1px solid #efc88867;
-  outline:1px dashed #efc88840;
-  outline-offset:6px;
-}
-#bossDlg .boss-large-art img {filter:drop-shadow(0 12px 18px #03061666)}
-#bossDlg :is(.boss-large-art span,.boss-info p,.boss-info dt,.boss-handbook p,.boss-feature-empty) {color:var(--sub)}
-#bossDlg .boss-info dd {color:var(--ink);font-variant-numeric:tabular-nums}
-#bossDlg .boss-info dl>div,#bossDlg .boss-handbook h3 {border-color:var(--line)}
-#bossDlg .boss-info dl>div:first-child dd,#bossDlg .boss-feature-group h4 {color:var(--night-gold)}
-#bossDlg .boss-feature-card {
-  padding-inline:14px;
-  background:linear-gradient(95deg,#a6c1ff0e,transparent);
-  border:0;
-  border-left:2px solid #a6c1ff73;
-  border-radius:0;
-}
-#bossDlg .boss-feature-card h5 {color:var(--night-blue);font-size:15px}
-#bossDlg .boss-recommendation {border-color:#72e1c629;background:#72e1c60a}
-#bossDlg .boss-recommendation h4 {color:var(--night-mint)}
-
-/* 仅导出对话框，长图使用其自身的画布样式。 */
-#posterDlg .dlg-h>b {font-size:18px}
+/* 账号连接与导出预览。长图使用其自身的画布样式。 */
+#posterDlg .dlg-h>b {font-size:19px}
+#posterDlg .poster-prev,#posterDlg .poster-prev img {border-radius:2px;box-shadow:none}
 #posterDlg .dlg-h {position:sticky;top:0;z-index:1}
 #posterDlg .kmut {color:var(--sub);font-size:12px}
 #posterDlg .kmut b {color:var(--ink);font-variant-numeric:tabular-nums}
@@ -270,7 +314,7 @@
   min-height:36px;
   background:var(--foam);
   border:1px solid var(--border-2);
-  border-radius:8px;
+  border-radius:3px;
   color:var(--night-blue);
   font-size:13px;
   box-shadow:none;
@@ -288,9 +332,42 @@
     background:#a6c1ff12;border-color:var(--night-blue);box-shadow:var(--glass-edge);
   }
   #posterDlg #posterDl:enabled:hover {background:#ffe0ab}
+  #roleDlg .role-weapon-card:hover .role-weapon-card-art img {transform:scale(1.06)}
+  #buffDlg .buff-option:hover .buff-option-icon img {transform:scale(1.06)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes dialog-rise {
+    from {opacity:0;transform:translateY(6px)}
+    to {opacity:1;transform:none}
+  }
+  #roleDialogBody,#buffDlg .buff-dialog-card,:is(#kuroDlg,#posterDlg) .dlg-card,
+  body.halo-mode #planMenu[open]>div {animation:dialog-rise .19s ease-out}
+  #roleDlg .role-weapon-catalog,#roleDlg .role-content {animation:dialog-rise .14s ease-out}
+  #roleDlg .role-weapon-card-art img,#buffDlg .buff-option-icon img,
+  #planMenu summary .ui-icon {transition:transform .2s ease}
+}
+@media (prefers-reduced-motion:reduce) {
+  #roleDlg .role-weapon-card:hover .role-weapon-card-art img,
+  #buffDlg .buff-option:hover .buff-option-icon img,
+  #colPool #pool .unit:not(.exhausted):hover img {transform:none}
+}
+@media (pointer:coarse) {
+  #colPool #closePool,#roleClose,#buffDlg [data-buff-close],#kuroDlg #kuroClose,#posterDlg #posterClose,
+  body.halo-mode #planMenu button {min-width:44px;min-height:44px}
+  #colPool #search {font-size:16px}
+}
+@media (max-height:500px) {
+  #colPool .pool-tools {position:static}
+  #colPool .col-body {scroll-padding-top:0}
+}
+@media (max-width:660px) {
+  #roleDlg .role-stats {gap:0 12px}
+  #roleDlg .role-echoes article {gap:10px}
+  #roleDlg .role-eyebrow {letter-spacing:.06em;font-size:10px}
+  :is(#posterDlg,#kuroDlg) :is(.dlg-h,.dlg-b) {padding-inline:12px}
+  #buffDlg .buff-dialog-head>div {min-width:0;overflow-wrap:anywhere}
 }
 @media (max-width:600px) {
-  #bossDlg .boss-large-art::before {width:170px}
   #roleDlg .halo-role-actions button {min-height:38px}
   #posterDlg .krow {gap:6px}
   #posterDlg .krow>div:empty {display:none}
@@ -307,6 +384,12 @@
 @media (max-width:365px) {
   #colPool .col-head {gap:6px}
   #colPool .col-head h2 {font-size:16px}
+  #colPool .col-head .cnt {font-size:11px}
+  #roleDlg .role-eyebrow {letter-spacing:0;font-size:9px}
+  #roleDlg .role-portrait {width:56px;height:56px}
+  #roleDialogTitle {font-size:17px}
+  #roleDlg .role-weapon-ranks button {padding-inline:0}
+  #roleDlg .role-weapon-card>small {letter-spacing:0}
   #roleDlg .role-tabs {flex-basis:100%}
   #roleDlg .role-toolbar .btn {width:100%}
 }

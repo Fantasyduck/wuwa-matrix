@@ -1,7 +1,7 @@
 {
   "index.html": {
-    "bytes": 206616,
-    "sha256": "48d65151601592897e3104ee766cb09533e7e9cb01b9d377a60dd0c62462d571"
+    "bytes": 211484,
+    "sha256": "59cc90a9492d80c991ecf6f41cfcf95f84a1caab8839d047bb8cd03b1e51503b"
   },
   "_headers": {
     "bytes": 144,
@@ -16,8 +16,8 @@
     "sha256": "56039c41d33ab40cdf8249491e2f13592ca6d5aa3673fb725672269c5e543be9"
   },
   "data/character_archive.js": {
-    "bytes": 7489,
-    "sha256": "9ce2e8a674e1d6613e22a2cf9898f579f3dc1e8bd46c8c3a24901c61a9260730"
+    "bytes": 8245,
+    "sha256": "a84c624a90fa207955b32ad8d15c38a75e67e271e19bc10292f751abff208a00"
   },
   "data/character_details.js": {
     "bytes": 1137617,
@@ -48,8 +48,8 @@
     "sha256": "dd49d83d6e9532cfa78e9e43b8df19c19afc190ebe8f3e1b680f99a226a58ef6"
   },
   "data/halo_battle.js": {
-    "bytes": 13027,
-    "sha256": "ed5a15c52e87d7e4b59dbf07014b9b154a07e199dc66546fd69a2ff1a1dbe0f9"
+    "bytes": 15665,
+    "sha256": "134dde8665e8f9c56c35f197018d0ea9460a1ccb1097131d569a76f44da9c329"
   },
   "data/halo_rail.js": {
     "bytes": 15967,
@@ -104,44 +104,48 @@
     "sha256": "e6b9fd3646f53de49bc2e7b46e273ff8f987b62266b0d4e146eb68cd95ba2fa6"
   },
   "data/workspace_nav.js": {
-    "bytes": 18979,
-    "sha256": "2b0434b6a4c31edd0d677d4b2fb1d17099a199d9d15decef26a191597dd8df8d"
+    "bytes": 20800,
+    "sha256": "7d2bda3395f7aa0ad262f24df028d20de4cb85d0c16aecc6c19c3f34de8cb81a"
   },
   "styles/archives.css": {
     "bytes": 25975,
     "sha256": "b9c8e2ba2f98b4a3eed013159883eff5f87c17555b5787dd1aed43b51964db93"
   },
   "styles/battle.css": {
-    "bytes": 12811,
-    "sha256": "ead6a461d550abea05af2bec42c08907bf4a7a2faf934ae1ea5489819e488d39"
+    "bytes": 12570,
+    "sha256": "242a665978616ff2d4dd9dba1ea94db517d907f2745a8f55f6423a2fd8859785"
   },
   "styles/boss-view.css": {
-    "bytes": 3374,
-    "sha256": "11159bd749b5657bc2266b69a6c1769252c046362ed97dedb32e98a6de952096"
+    "bytes": 9580,
+    "sha256": "2f5e96269e622412e2ccb8dcbe32f77e62017855e8d76b3d784d573918aa8719"
   },
   "styles/buff-picker.css": {
     "bytes": 3064,
     "sha256": "54cabcacf5533d708e49874cea569ea96c79673133dfb6efaedf1e731c1c109e"
   },
   "styles/dialog-finish.css": {
-    "bytes": 13106,
-    "sha256": "97bc82141a14c220ab7d22639202d6bf0e40630ab2812907323c47894563e89e"
+    "bytes": 13262,
+    "sha256": "87844cbad9e1b2713afda4b65932b7937049fd44ffd4b3238c575c019d034213"
   },
   "styles/echo-score.css": {
     "bytes": 3480,
     "sha256": "9cafa0b758605bec43c7900871967ad6e50e7ab22e29268cb47e7ca1d8e2a47e"
   },
   "styles/halo-battle.css": {
-    "bytes": 14555,
-    "sha256": "1765d6a2a651621ad1a018fbc0c93966e6a98875f49641dbfbbe31e370c2ae37"
+    "bytes": 17611,
+    "sha256": "89de9749fd98ebe15baca0b86738babc810a6ad19e09d3b86390434050820051"
   },
   "styles/halo-rail.css": {
-    "bytes": 11101,
-    "sha256": "632b99e207c40fbfb1eebb67b37517b6f85df69d500284a96f4940e281df21d0"
+    "bytes": 11740,
+    "sha256": "a59ac97cb9957b86d9d678ccdfb848444d0a07ff2a354c9fc5b89676755caeaa"
   },
   "styles/halo.css": {
-    "bytes": 19673,
-    "sha256": "2925641d0fa64b49dc2fde702e8d3774b29c88dbad0d0e0c3a6944d29021dbb9"
+    "bytes": 21461,
+    "sha256": "16848e277416693c8ef33d7566bdd548f2bb61fb17c1c1e8b370687fef80f7c6"
+  },
+  "styles/intel-detail.css": {
+    "bytes": 5873,
+    "sha256": "ac627486f1b5e270f312ec1f6ae9b5eb6c2d0680ffeb16acd0fe1c794bfe5621"
   },
   "styles/interface.css": {
     "bytes": 19852,
@@ -152,20 +156,20 @@
     "sha256": "e0610f280449c49936c9dd8596170ebcc5699ac48ef76737c6a95846e8450150"
   },
   "styles/night-dialogs.css": {
-    "bytes": 14247,
-    "sha256": "53d91abd2d792db3ba146256218141460f7c69edf8be087b298dcffaf9d28999"
+    "bytes": 19841,
+    "sha256": "8f9cf2ece74c7c87fd33120257d2571edaf4fb2632b303d662dc8187c7cd2cd8"
   },
   "styles/night-library.css": {
-    "bytes": 14451,
-    "sha256": "4e0b01601d60f64b8808cf11fb4f64fff2c97874712f151e0a99dcc3d90d59c5"
+    "bytes": 20965,
+    "sha256": "03c9a108f1d8d512c76a3917b89d8cf9a733b741852f03c08ab7d42489ddf15b"
   },
   "styles/night-personal.css": {
-    "bytes": 3673,
-    "sha256": "94aecb5d14477b17c947c91b14f4eab297cdc029b18b0c943be1b3c64ba61d7f"
+    "bytes": 9025,
+    "sha256": "74dd370da209e60d43cc6540ed033adbfa3bf71ad5794e2c91bf0f482759e6c5"
   },
   "styles/night.css": {
-    "bytes": 21212,
-    "sha256": "dc2cbed246ea684308649d529ca10eae106a155fe85efa2b7868301de5df066b"
+    "bytes": 22949,
+    "sha256": "8a756959af09634ec137a74b2225c376f94f448f386cf9a963d9a9f64f128313"
   },
   "styles/planner.css": {
     "bytes": 17419,
@@ -176,8 +180,8 @@
     "sha256": "efb515cc029d6ee29f1231282e26867c921d96371e2c66b0ae6e06948f0ac4b6"
   },
   "styles/profile-finish.css": {
-    "bytes": 19112,
-    "sha256": "3351ff421f6964a207161c51f294ad021f7a6f366db3f65a52e317d6da99a2cf"
+    "bytes": 21957,
+    "sha256": "ba1b7c964d52b4354606a4b2a6a8d3059b2393e9271e36faa32348373357541b"
   },
   "styles/role-material.css": {
     "bytes": 10400,
@@ -3737,6 +3741,6 @@
   },
   "release.json": {
     "bytes": 36,
-    "sha256": "a1f8fe578275ed6c4996408f04556459e5e86b75b6e83ee7caff37ad44d4adaf"
+    "sha256": "87c5b721b966491f9d937135173545bc62656dc7537acd322c44bc923934ac76"
   }
 }

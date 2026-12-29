@@ -14,7 +14,7 @@
   color:var(--ink);
 }
 #roleDlg,#buffDlg {
-  --gutter:clamp(14px,3vw,24px);
+  --gutter:clamp(12px,2.5vw,20px);
   padding:max(12px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right))
           max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
   background:#091b31a1;
@@ -32,7 +32,7 @@
 }
 #roleDialogBody,#buffDlg .buff-dialog-card {
   max-height:min(100%,calc(100dvh - 36px));
-  scroll-padding-block:114px 18px;
+  scroll-padding-block:118px 16px;
 }
 #roleDlg .role-hero,#buffDlg .buff-dialog-head,#teamPop .tpop-head {
   position:sticky;top:0;z-index:4;
@@ -55,13 +55,13 @@
   outline-color:#acf4e8;box-shadow:none;
 }
 /* 角色和配置来源 */
-#roleDlg .role-hero {padding:12px var(--gutter);gap:16px}
+#roleDlg .role-hero {padding:10px var(--gutter);gap:14px}
 #roleDlg .role-portrait {
-  width:86px;height:86px;object-fit:contain;flex:none;
+  width:80px;height:80px;object-fit:contain;flex:none;
   background:linear-gradient(150deg,#f1fcff,#a6c5cf);
   border-radius:14px;border-color:#ffffff65;
 }
-#roleDlg .role-hero>div {padding-right:38px;min-width:0}
+#roleDlg .role-hero>div {padding-right:44px;min-width:0}
 #roleDlg .role-eyebrow,#buffDlg .buff-dialog-head>div>span {
   color:#89e5d7;font:700 10px/1.2 var(--font-body);letter-spacing:1.5px;
 }
@@ -75,22 +75,22 @@
   background:#7ae0d715;color:#bcfff2;border-color:#98e6dd45;font-size:11px;padding:1px 8px;
 }
 #roleClose {top:12px;right:14px}
-#roleDlg .role-toolbar {padding:12px var(--gutter);gap:8px}
+#roleDlg .role-toolbar {padding:8px var(--gutter);gap:6px}
 #roleDlg .role-tabs {padding:3px;background:#e5edf2;border:0}
 #roleDlg .role-tabs button {padding:6px 16px;font-size:14px;min-height:34px;color:var(--sub)}
 #roleDlg .role-tabs .on {color:var(--sea);background:#fff;box-shadow:0 1px 5px #213a551c}
 #roleDlg .btn {min-height:36px;font-size:13px;color:var(--sea);border-color:#b7d7d5;background:#fff}
 #roleDlg .btn:disabled {color:#607486;border-color:#dce6ec;background:#eff4f7;opacity:1;cursor:default}
 #roleDlg .role-local-note {font-size:12px;line-height:1.55;color:var(--sub);margin:0 var(--gutter) 6px}
-#roleDlg .role-content {padding:8px var(--gutter) 18px}
-#roleDlg .role-content>.role-local-note {display:inline-block;margin:12px 10px 0 0}
-#roleRestore {margin-top:10px}
-#roleDlg .role-config-grid {gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#roleDlg .role-content {padding:5px var(--gutter) 14px}
+#roleDlg .role-content>.role-local-note {display:inline-block;margin:8px 10px 0 0}
+#roleRestore {margin-top:8px}
+#roleDlg .role-config-grid {gap:12px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #roleDlg .role-config-grid :is(label,.role-level-heading,.role-weapon-heading) {font-size:14px;color:var(--ink)}
 #roleDlg .role-config-grid input:not([type=range]) {border-color:var(--line);background:white;color:var(--ink)}
 #roleDlg .role-config-grid input:disabled:not([type=range]) {background:#eef2f6}
 /* 两个等级控件的滑轨、触控区、刻度和键盘焦点 */
-#roleDlg .role-level-control {padding:12px 14px 10px;border-radius:14px;border-color:var(--line);background:#fff}
+#roleDlg .role-level-control {padding:8px 0 10px;border-radius:0;border:0;border-block:1px solid var(--line)}
 #roleDlg .role-level-heading output {color:var(--sea);font-style:normal;font-variant-numeric:tabular-nums}
 #roleDlg .role-level-control:is(.unset,.unavailable) output {color:var(--sub)}
 #roleDlg .role-level-control.unavailable {opacity:1;background:#f2f6f8}
@@ -110,7 +110,7 @@
 #roleDlg .role-level-ticks button {font-size:15px;color:var(--sub);border-radius:8px}
 #roleDlg .role-level-ticks button:disabled {color:#6b8091}
 #roleDlg .role-level-reset {
-  position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  position:absolute;top:8px;left:50%;transform:translateX(-50%);
   font-size:12px;color:var(--sea);margin:0;padding:0 8px;min-height:30px;
 }
 #roleDlg .role-level-reset:disabled {visibility:hidden}
@@ -120,18 +120,18 @@
 /* 武器选择器及角色数据 */
 #roleDlg .role-weapon-heading small,#roleDlg .role-weapon-preview small,
 #roleDlg .role-weapon-no-results {font-size:12px;color:var(--sub)}
-#roleDlg .role-weapon-trigger {padding:9px 12px;border-color:#c2d7df;background:#fff}
-#roleDlg .role-weapon-current-art {flex:0 0 52px;height:52px;background:linear-gradient(145deg,#e7f3f5,#dbe5ee)}
+#roleDlg .role-weapon-trigger {padding:6px 10px;gap:10px}
+#roleDlg .role-weapon-current-art {flex:0 0 48px;height:48px}
 #roleDlg :is(.role-weapon-current-art,.role-weapon-card-art) {grid-template:100% / 100%;min-width:0}
 #roleDlg .role-weapon-current-copy b {font-size:15px;color:var(--ink)}
 #roleDlg .role-weapon-current-copy small {font-size:12px;color:#7c572a}
 #roleDlg .role-weapon-chevron {color:var(--sea)}
 #roleDlg .role-weapon-preview {background:#eaf1f5}
 #roleDlg .role-weapon-preview b {font-size:13px;color:var(--ink)}
-#roleDlg .role-weapon-catalog {background:#eaf1f5;border-color:var(--line)}
+#roleDlg .role-weapon-catalog {padding:10px 0 0;margin-top:0;border:0}
 #roleDlg .role-weapon-ranks button {background:white;border-color:var(--line);color:var(--sub);font-size:13px;min-height:36px}
-#roleDlg .role-weapon-grid {max-height:min(360px,48dvh);scrollbar-width:thin}
-#roleDlg .role-weapon-card {background:white;border-color:var(--line)}
+#roleDlg .role-weapon-grid {max-height:min(360px,48dvh);scrollbar-width:thin;gap:7px}
+#roleDlg .role-weapon-card {padding:6px 5px;gap:5px}
 #roleDlg .role-weapon-card>b {font-size:12px;color:var(--ink)}
 #roleDlg .role-weapon-card>small {color:#835e29}
 #roleDlg .role-weapon-selected {background:var(--sea)}
@@ -149,11 +149,11 @@
 #roleDlg .echo-props span small {color:var(--sub);font-size:11px}
 /* 增幅回路，长描述与选中标记分列，首行保留足够的文字宽度 */
 #buffDlg .buff-dialog-card {padding:0;width:min(780px,100%)}
-#buffDlg .buff-dialog-head {padding:16px var(--gutter);margin:0}
-#buffDlg .buff-options {gap:10px;padding:var(--gutter);grid-template-columns:repeat(2,minmax(0,1fr))}
+#buffDlg .buff-dialog-head {padding:12px var(--gutter);margin:0;align-items:center}
+#buffDlg .buff-options {gap:4px 12px;padding:8px var(--gutter) 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #buffDlg .buff-option {
   display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;align-content:start;
-  gap:8px 10px;padding:14px;color:var(--ink);border-radius:13px;
+  gap:5px 10px;padding:10px;color:var(--ink);border-radius:0;
 }
 #buffDlg .buff-option:not(.selected) {background:white;border-color:var(--line)}
 #buffDlg .buff-option-icon {width:42px;background:linear-gradient(140deg,#36526b,#16283f);box-shadow:none}
@@ -161,7 +161,7 @@
 #buffDlg .buff-option-copy {display:contents}
 #buffDlg .buff-option-copy b {grid-column:2;grid-row:1;font-size:15px;padding:0}
 #buffDlg .buff-option-copy>span {grid-column:1/-1;grid-row:2;font-size:13px;color:var(--sub);line-height:1.7}
-#buffDlg .buff-check {grid-column:3;grid-row:1;height:20px;border-radius:50%;border:1px solid #afc1cf}
+#buffDlg .buff-check {grid-column:3;grid-row:1;height:20px;border-radius:2px;border:1px solid #afc1cf}
 #buffDlg .selected .buff-check {display:grid;place-items:center;background:var(--sea);color:white;border-color:var(--sea)}
 /* 队伍推演详情 */
 #teamPop {background:#f4f9fbee;z-index:110}
@@ -194,12 +194,12 @@
 }
 @media (max-width:660px) {
   #buffDlg .buff-options {grid-template-columns:minmax(0,1fr)}
-  #buffDlg .buff-option {padding:12px;gap:6px 9px}
+  #buffDlg .buff-option {padding:10px 8px;gap:4px 9px}
   #roleDlg .role-hero {gap:10px}
-  #roleDlg .role-portrait {width:72px;height:72px}
+  #roleDlg .role-portrait {width:66px;height:66px}
   #roleDialogTitle,#buffDialogTitle {font-size:19px}
   #roleDlg .role-hero p {font-size:12px}
-  #roleDlg .role-hero>div {padding-right:38px}
+  #roleDlg .role-hero>div {padding-right:43px}
   #roleClose {right:8px;top:8px}
   #roleDlg .role-tabs {flex:1}
   #roleDlg .role-tabs button {flex:1;padding:6px 8px;white-space:nowrap;font-size:13px}
@@ -209,8 +209,8 @@
   #roleDlg .role-weapon-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   #roleDlg .role-weapon-card {padding:6px 3px;gap:4px}
   #roleDlg .role-weapon-card-art {height:68px}
-  #roleDlg .role-level-control {padding:8px 10px}
-  #roleDlg .role-level-reset {top:8px}
+  #roleDlg .role-level-control {padding:7px 0 8px}
+  #roleDlg .role-level-control+.role-level-control {border-top:none;padding-top:0}
   #roleDlg .role-level-ticks {gap:2px}
   #roleDlg .role-level-ticks button {min-height:36px;max-width:none}
   #roleDlg .role-config-grid {grid-template-columns:1fr;gap:10px}
@@ -218,9 +218,12 @@
   #roleDlg .role-config-grid>label input {width:60%}
   #roleDlg .role-weapon-preview {padding:4px 10px}
   #roleDlg .role-weapon-preview img {width:42px;height:42px}
-  #roleDlg .role-stats {gap:6px}
-  #roleDlg .role-stats>div {flex-direction:column;align-items:flex-start;gap:5px}
+  #roleDlg .role-stats {gap:0 12px}
+  #roleDlg .role-stats>div {flex-direction:column;align-items:flex-start;gap:2px}
   #roleDlg .echo-heading {flex-wrap:wrap}
+  #roleDlg .role-weapon-current-copy b {overflow-wrap:anywhere}
+  #roleDlg .role-weapon-current-copy {gap:3px}
+  #roleDlg .role-weapon-grid {max-height:min(345px,38dvh)}
 }
 @media (pointer:coarse) {
   #roleClose,#buffDlg [data-buff-close],#teamPop .tpop-close {width:44px;height:44px}

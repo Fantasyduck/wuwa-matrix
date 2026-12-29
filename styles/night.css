@@ -8,6 +8,7 @@
   --night-num:"Bahnschrift","DIN Alternate","Arial",sans-serif;
   --night-rule:linear-gradient(90deg,var(--night-gold) 0 4%,var(--night-line) 10% 82%,var(--night-gold));
   --night-wash:radial-gradient(ellipse at 0 5%,#dfbd8a19,transparent 38%),radial-gradient(ellipse at 85% 58%,#a6c1ff17,transparent 64%),var(--night-bg);
+  --night-star:polygon(50% 0,64% 38%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 38%);
   --night-cut:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
   background:var(--night-bg);scrollbar-color:#48516a #171a28
 }
@@ -19,9 +20,16 @@ body.halo-mode header .brand small{font-family:var(--font-body)}
 body.halo-mode header .mode-only{color:var(--night-gold)}
 body.halo-mode header #btnPoster{background:#f5d7a4;color:#272135;border-color:#efcf95}
 body.halo-mode header #btnPoster:hover{background:#ffe7c3}
-body.halo-mode #workspaceNav,body.halo-mode #workspaceNavShow{background:#202537f5;border-color:#dae2ff29;box-shadow:none;color:var(--night-ink)}
-body.halo-mode #workspaceNav button{color:#bbc6df}
-body.halo-mode #workspaceNav button[aria-current=page]{background:#afc7ff;color:#11182c}
+body.halo-mode #workspaceNav,body.halo-mode #workspaceNavShow{background:#202537f5;border-color:#dae2ff29;box-shadow:none;color:var(--night-ink);border-radius:6px}
+body.halo-mode #workspaceNav button{color:#bbc6df;border-radius:3px}
+body.halo-mode header :is(#planMenu summary,#btnPoster){border-radius:4px}
+body.halo-mode #workspaceNav button:focus-visible,body.halo-mode header :focus-visible{outline-color:var(--night-gold)}
+@media(prefers-reduced-motion:no-preference){
+  body.halo-mode #workspaceNav button{transition:background-color .2s,color .2s,transform .18s}
+  body.halo-mode #workspaceNav button[aria-current=page] svg{animation:nav-arrive .27s ease-out}
+  @keyframes nav-arrive{from{opacity:.5;translate:0 2px}}
+}
+body.halo-mode #workspaceNav button[aria-current=page]{box-shadow:inset 0 1px #d7e6ff80;background:#afc7ff;color:#11182c}
 body.halo-mode #workspaceNav button:not([aria-current]):hover{color:#f3d9a9;background:#37415a}
 body.halo-mode :focus-visible{outline:2px solid var(--night-blue);outline-offset:3px}
 body.halo-mode :is(select,input){color-scheme:dark}
@@ -40,14 +48,13 @@ body.halo-mode ::selection{background:#5574aa;color:white}
   --sea:var(--night-blue);--foam:#a6c1ff15;--panel:var(--night-panel);--surface:var(--night-panel);
   color:var(--night-ink)
 }
-#bossAtlas .atlas-heading{gap:14px;flex-wrap:wrap;align-items:center;padding:4px 0 18px;background:var(--night-rule) bottom/100% 1px no-repeat}
+#bossAtlas .atlas-heading{gap:14px;flex-wrap:wrap;align-items:center;padding:0 0 12px;background:var(--night-rule) bottom/100% 1px no-repeat}
 #bossAtlas .atlas-heading>div:first-child{margin-right:auto}
-#bossAtlas .atlas-heading h1{font:700 clamp(23px,2.25vw,36px)/1.4 var(--night-serif);color:var(--night-ink);letter-spacing:.04em}
-#bossAtlas .atlas-heading>div>span,#bossAtlas .atlas-heading p{color:var(--night-gold)}
+#bossAtlas .atlas-heading h1{font:700 clamp(21px,2vw,28px)/1.4 var(--night-serif);color:var(--night-ink);letter-spacing:.04em}
 #bossAtlas .atlas-heading{margin-bottom:12px}
 #bossAtlas .atlas-heading #bossAtlasPeriod{margin:0;color:var(--night-gold);font:600 15px/1.55 var(--night-serif)}
-#bossAtlasBack{background:#a6c1ff0a;border:1px solid var(--night-line);color:var(--night-ink);box-shadow:none;border-radius:6px}
-#bossAtlasBack:hover{background:var(--night-blue);color:#14192b;border-color:transparent}
+#bossAtlas #bossAtlasBack{background:#a6c1ff0a;border:1px solid var(--night-line);color:var(--night-ink);box-shadow:none;border-radius:3px}
+#bossAtlas #bossAtlasBack:hover{background:var(--night-blue);color:#14192b;border-color:transparent}
 #bossAtlas #bossJump{
   position:sticky;top:var(--atlas-top,60px);z-index:12;display:flex;gap:0;flex-wrap:nowrap;
   background:#161a29ee;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -94,7 +101,7 @@ body.halo-mode ::selection{background:#5574aa;color:white}
 }
 #bossAtlas .atlas-art img{
   position:absolute;width:100%;height:100%;max-height:570px;max-width:660px;object-fit:contain;
-  scale:1.19;filter:drop-shadow(0 9px 16px #080c1fa8);
+  scale:1.045;filter:drop-shadow(0 9px 16px #080c1fa8);
   mask-image:linear-gradient(0deg,transparent 1%,black 23% 92%,transparent);
 }
 #bossAtlas .atlas-art:after{
@@ -105,11 +112,8 @@ body.halo-mode ::selection{background:#5574aa;color:white}
 #bossAtlas .atlas-copy{background:linear-gradient(120deg,#191e30da,#1d2236f7);border-left:1px solid var(--night-line);backdrop-filter:blur(22px)}
 #bossAtlas .atlas-boss-heading{border-color:var(--night-line);padding-bottom:12px;background:var(--night-rule) bottom/100% 1px no-repeat}
 #bossAtlas .atlas-copy h2{font:700 clamp(20px,1.9vw,28px)/1.45 var(--night-serif);color:var(--night-ink)}
-#bossAtlas .atlas-copy h3,#bossAtlas .atlas-copy h5{color:var(--night-ink)}
-#bossAtlas .atlas-copy h4,#bossAtlas .boss-feature-card h5{color:var(--night-gold)}
-#bossAtlas .atlas-copy h4:before{background:var(--night-gold)}
 #bossAtlas .atlas-copy p{color:var(--night-sub)}
-#bossAtlas .atlas-res,#bossDlg .boss-info dl>div:first-child dd{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#bossAtlas .atlas-res{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #bossAtlas .atlas-res{font-size:14px}
 .boss-resist{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:600;color:var(--night-sub)}
 .boss-resist[data-element=导电]{color:#ceb2ff}
@@ -129,11 +133,7 @@ body.halo-mode ::selection{background:#5574aa;color:white}
 #libraryGrid .boss .archive-art img{object-position:center}
 #colWaves .wrow-detail .res .resist-symbol{width:18px;height:18px;border-radius:0}
 .resist-symbol[hidden]{display:none!important}
-#bossAtlas .boss-feature-card{background:#a6c1ff08;border:0;border-left:2px solid #a6c1ff4d;box-shadow:none;border-radius:0}
-#bossAtlas .boss-feature-card p{color:#cbd4ea}
-#bossAtlas .boss-recommendation{background:#79e4cf0a;border-color:#79e4cf22;border-radius:6px}
-#bossAtlas .boss-recommendation :is(h4,p){color:var(--night-mint)}
-#bossAtlas .wave-reference{margin-bottom:8px;color:var(--night-ink);background:#171c2cc9;border-color:var(--night-line);border-radius:8px}
+#bossAtlas .wave-reference{margin-bottom:8px;color:var(--night-ink);background:linear-gradient(104deg,#a6c1ff0e,transparent);border-color:var(--night-line);border-radius:3px}
 #bossAtlas .wave-reference summary,#bossAtlas .wave-reference summary span{color:var(--night-blue)}
 #bossAtlas .wave-reference summary:hover,#bossAtlas .wave-reference tbody tr:hover{background:#9cbcff12}
 #bossAtlas .wave-reference p{color:var(--night-sub)}
@@ -144,30 +144,40 @@ body.halo-mode ::selection{background:#5574aa;color:white}
 @media(max-width:767px){
   #bossAtlas .atlas-heading{gap:8px;padding:0 0 10px}
   #bossAtlas .atlas-heading{display:grid;grid-template-columns:1fr auto;gap:3px 6px;margin-bottom:10px}
-  #bossAtlas .atlas-heading>div>span{display:none}
   #bossAtlasBack{grid-column:2;grid-row:1/3}
   #bossAtlas .atlas-heading #bossAtlasPeriod{font-size:13px}
   #bossAtlas .atlas-copy{border:0}
   #bossAtlas #bossJump button{flex-direction:column;gap:4px;padding:7px 1px}
   #bossAtlas #bossJump img{width:34px;height:34px}
   #bossAtlas #bossJump button span{font-size:clamp(11px,3.2vw,13px)}
-  #bossAtlas .wave-reference summary{padding:11px 10px;font-size:13px}
+  #bossAtlas .wave-reference summary{font-size:13px}
   #bossAtlas .wave-reference summary span{display:inline;float:right;padding:0;font-size:12px}
 
 }
 
-#bossAtlas .atlas-copy .boss-feature-group h4{color:var(--night-blue)}
-#bossAtlas .atlas-copy .boss-recommendation :is(h4,p){color:var(--night-mint)}
 #bossAtlas .atlas-backdrop:after{background:linear-gradient(116deg,#171d322e,#0e1129ad)}
 @media(max-width:899px){
-  #bossAtlas .atlas-art{height:clamp(213px,60vw,315px);min-height:0}
+  #bossAtlas .atlas-art{height:clamp(188px,51vw,274px);min-height:0}
   #bossAtlas .atlas-art:before{width:auto;height:84%}
-  #bossAtlas .atlas-art img{scale:.96}
+  #bossAtlas .atlas-art img{scale:1.04}
   #bossAtlas .atlas-index{left:14px;bottom:12px;font-size:24px}
   #bossAtlas .atlas-res{font-size:13px}
   #bossAtlas .boss-resist .resist-symbol{width:28px;height:28px}
 }
-#bossAtlas .atlas-copy{padding:clamp(18px,2.5vw,38px)}
+#bossAtlas .atlas-copy{padding:clamp(16px,2.1vw,30px)}
+#bossAtlas .atlas-rows{gap:14px}
+#bossAtlas .atlas-copy h2{margin:0}
+#bossAtlas .atlas-boss-heading{margin:0;border-bottom:0}
+#bossAtlas .wave-reference summary{padding:12px 14px}
+@media(min-width:900px){
+  #bossAtlas{padding-top:16px}
+  #bossAtlas .atlas-art:before{width:min(75%,305px)}
+}
+@media(max-width:899px){
+  #bossAtlas .wave-reference summary{padding:10px 9px}
+  #bossAtlas .atlas-heading h1{font-size:20px}
+  #bossAtlas .atlas-heading #bossAtlasBack{min-height:38px;min-width:0;font-size:12px;padding:0 10px}
+}
 /* 从总分、战局总览或队伍菜单打开同一层，保留下方的队伍顺位。 */
 #reportScrim[hidden],#colWaves[hidden],#colWaves [hidden],#colWaves:not([data-pane=battle]) #reportTeam{display:none!important}
 body:has(#colWaves:not([hidden])){overflow:hidden}
@@ -182,8 +192,8 @@ body[data-workspace=planner] #colWaves.battle-report{
 }
 #colWaves .report-head{position:sticky;z-index:9;top:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#191d2c;border-bottom:1px solid var(--night-line)}
 #colWaves .report-head h2{margin:0;letter-spacing:.075em;font:700 21px var(--night-serif);color:var(--night-ink)}
-#colWaves .report-head h2:before{content:'✦';font:18px var(--font-body);color:var(--night-gold);margin-right:10px}
-#reportClose{width:35px;height:35px;border-radius:50%;border:1px solid var(--night-line);background:#a6c1ff0e;color:var(--night-sub);cursor:pointer}
+#colWaves .report-head h2:before{vertical-align:baseline;margin-right:10px}
+#reportClose{width:35px;height:35px;border-radius:4px;border:1px solid var(--night-line);background:#a6c1ff0e;color:var(--night-sub);cursor:pointer}
 #reportClose:hover{background:var(--night-blue);color:var(--night-deep)}
 #colWaves .sum{border:0;border-radius:0;background:linear-gradient(118deg,#222638,#394769);padding:18px 22px}
 #colWaves .sum:before{background:linear-gradient(10deg,#111627ed,transparent 93%),linear-gradient(95deg,#191e32de,transparent)}
@@ -200,7 +210,10 @@ body[data-workspace=planner] #colWaves.battle-report{
   box-shadow:none;border:0;background:transparent;border-radius:0;color:var(--night-ink)
 }
 #colWaves .battle-switch{display:flex;align-items:center;gap:6px;padding:10px 8px}
-#colWaves .battle-switch b{color:var(--night-ink);font:700 17px var(--night-serif);margin-right:auto}
+#colWaves .battle-switch b{display:flex;align-items:center;gap:8px;color:var(--night-ink);font:700 17px var(--night-serif);margin-right:auto}
+#colWaves .battle-switch b:before,#colWaves .report-head h2:before{
+  content:"";display:inline-block;width:10px;height:16px;background:var(--night-gold);clip-path:var(--night-star)
+}
 #colWaves .battle-switch button,#colWaves #btnToggleRounds{color:var(--night-sub);font-size:13px;padding:7px 12px;border:0;border-radius:6px;background:#a6c1ff10}
 #colWaves .battle-switch button:is(:hover,[aria-pressed=true]),#colWaves #btnToggleRounds:hover{background:var(--night-blue);color:var(--night-deep)}
 #colWaves #contrib .row{background:linear-gradient(100deg,#a6c1ff10,transparent);border:0;border-bottom:1px solid var(--night-line);border-radius:0;padding:12px;transition:background .22s}
@@ -210,7 +223,7 @@ body[data-workspace=planner] #colWaves.battle-report{
 #colWaves #contrib .row .sc{font:italic 700 19px var(--night-num)}
 #colWaves #contrib .rank-place{color:var(--night-blue);font:italic 700 19px var(--night-num)}
 #colWaves #contrib .row:nth-child(-n+3) .rank-place{color:var(--night-gold)}
-#colWaves #contrib .row .tag.cross,#colWaves .tierlist span.ok{background:#72e1c617;color:var(--night-mint)}
+#colWaves #contrib .row .tag.cross{background:#72e1c617;color:var(--night-mint)}
 #colWaves #contrib .row .tag.bad{background:#f699a31c;color:#ffacac}
 #colWaves .rank-chest,#colWaves .wrow-detail .eSlot .sc{color:var(--night-gold);background:#efc88816}
 #colWaves .share{color:var(--night-sub);gap:9px}
@@ -224,7 +237,7 @@ body[data-workspace=planner] #colWaves.battle-report{
 #colWaves .hp{border-radius:2px;background:#333a52;box-shadow:none;border:0;transform:skewX(-15deg)}
 #colWaves .hp .rem{background:repeating-linear-gradient(-50deg,#ffffff0d 0 4px,transparent 4px 8px)}
 #colWaves .hp-legend,#colWaves .hp-legend i,#colWaves .rg-head .rg-meta,#colWaves .hint,#colWaves .wst{color:var(--night-sub)}
-#colWaves .hp-legend{margin-top:12px;gap:9px 12px;line-height:1.5}
+#colWaves .hp-legend{margin-top:4px;gap:9px 12px;line-height:1.5}
 #colWaves .col-head{position:static;padding-inline:9px;background:transparent}
 #colWaves .col-body{padding:8px;height:auto;min-height:0}
 #colWaves #waves .roundgroup{background:#a6c1ff07;border-color:var(--night-line);border-radius:9px;scroll-margin-top:116px}
@@ -244,11 +257,9 @@ body[data-workspace=planner] #colWaves.battle-report{
 #colWaves .intel .buffcard{background:#a6c1ff0a;border-radius:0;border-left:1px solid #a6c1ff44}
 #colWaves .intel .buffcard img{background:transparent;padding:2px}
 #colWaves .buffcard .bt{color:var(--night-ink)}
-#colWaves .buffcard .bd,#colWaves .intel .src,#colWaves .tierlist span,#colWaves .settings label{color:var(--night-sub)}
-#colWaves .intel .chips .chip,#colWaves .tierlist span:not(.ok){background:#a6c1ff0c;border-color:var(--night-line);color:var(--night-sub)}
-#colWaves .intel .chips .chip{color:var(--night-blue)}
+#colWaves .buffcard .bd,#colWaves .intel .src,#colWaves .settings label{color:var(--night-sub)}
 #colWaves #reportTeam,#colWaves #battleSettings{margin:16px 18px 0}
-#colWaves :is(#reportTeam,#battleSettings,.period-tasks)>summary{padding:10px 12px;font-weight:600;color:var(--night-blue);background:#a6c1ff0c;border:1px solid var(--night-line);border-radius:6px}
+#colWaves :is(#reportTeam,#battleSettings,.period-tasks)>summary{padding:10px 12px;font-weight:600;color:var(--night-blue);background:#a6c1ff0c;border:0;border-bottom:1px solid var(--night-line);border-radius:0}
 #colWaves :is(#reportTeam,#battleSettings,.period-tasks)>summary:after{color:var(--night-blue);background:transparent}
 #colWaves .settings :is(input,select){background:var(--night-deep);color:var(--night-ink);border-color:var(--night-line)}
 #colWaves .tasklist .t{color:var(--night-sub);background:none;border-color:var(--night-line)}
@@ -268,7 +279,7 @@ body[data-workspace=planner] #colWaves.battle-report{
 #colWaves #reportBreakdown .tpop-sec{color:var(--night-gold);border-color:var(--night-gold)}
 #colWaves #reportBreakdown .tprev-body{border:0;box-shadow:none}
 #colWaves #waveCnt{color:var(--night-sub)}
-#colWaves .sec>summary:before,#colWaves .wrow .wnm:before{color:var(--night-gold)}
+#colWaves :is(#reportTeam,#battleSettings,.period-tasks)>summary:before,#colWaves .sec>summary:before,#colWaves .wrow .wnm:before{color:var(--night-gold)}
 @media(max-width:600px){
   #colWaves .report-head{padding:0 14px}
   #colWaves .sum{padding:14px 15px}
@@ -276,4 +287,28 @@ body[data-workspace=planner] #colWaves.battle-report{
   #colWaves .battle-switch button{padding:8px 10px}
   #colWaves .col-body{padding:3px}
   #colWaves #hpOverview{padding-inline:4px!important}
+}
+/* 战局总览只列出已经接战的波次，轮次按钮与目标入口各自独立。 */
+#colWaves .report-foes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:1px 5px 14px}
+#colWaves .report-foe{
+  color:var(--night-ink);padding:0 1px 7px;display:flex;flex-direction:column;align-items:center;
+  box-shadow:none;min-width:0;cursor:pointer;position:relative;border:0;border-radius:0;
+  border-bottom:1px solid var(--night-line);background:linear-gradient(0deg,#a6c1ff0b,transparent);font:600 13px/1.55 var(--night-serif)
+}
+#colWaves .report-foe img{
+  width:min(100%,72px);aspect-ratio:1;object-fit:contain;
+  mask-image:linear-gradient(black 56%,#0006 92%,transparent)
+}
+#colWaves .report-foe span{overflow-wrap:anywhere}
+#colWaves .report-foe small{font:500 12px/1.7 var(--font-body);color:var(--night-gold)}
+#colWaves .report-foe.won small{color:var(--night-mint)}
+#colWaves .report-foe:is(:hover,:focus-visible){background-color:#a6c1ff10;border-color:var(--night-gold)}
+@media(max-width:390px){
+  #colWaves .report-foes{gap:2px;margin-inline:0}
+  #colWaves .report-foe{font-size:11px}
+  #colWaves .report-foe small{font-size:10.5px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #colWaves .report-foe img{transition:transform .22s ease}
+  #colWaves .report-foe:is(:hover,:focus-visible) img{transform:translateY(-2px)}
 }

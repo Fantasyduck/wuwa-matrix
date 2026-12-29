@@ -109,7 +109,37 @@
       document.querySelectorAll('.atlas-boss').forEach(row=>atlasObserver.observe(row));
     }
   };
+  // 战绩尚未同步时，提供本机编排的快捷入口。与库街区战绩分区展示。
+  const localPlan=document.getElementById('personalLocal');
+  const localOpen=document.getElementById('localPlanOpen');
+  localOpen.onclick=()=>window.matrixNavigate('planner');
+  const localRoute=document.getElementById('localBossRoute');
+  localRoute.onclick=e=>{
+    const boss=e.target.closest('[data-local-foe]');
+    if(boss)window.matrixNavigate('boss',{focusId:boss.dataset.localFoe});
+  };
+  function renderLocalPlan(){
+    const hasRecord=ACCOUNT_MATRIX.account===roleAccountKey()&&ACCOUNT_MATRIX.data?.mode?.hasRecord;
+    localPlan.hidden=!!hasRecord;
+    if(hasRecord)return;
+    const sim=simOf(),hasDraft=sim.active.some(t=>t.score||t.members.some(Boolean));
+    document.getElementById('localPlanTitle').textContent=hasDraft?'本机编排':'当期目标';
+    localOpen.textContent=hasDraft?'继续编排':'前往编排';
+    const summary=document.getElementById('localPlanSummary');
+    summary.hidden=!hasDraft;
+    summary.innerHTML=hasDraft?`<span>最终估计得分 <b>${fmt(sim.totalScore)}</b></span><span>推演击杀 <b>${countKilled(sim)}</b></span>`:'';
+    if(localRoute.dataset.stage===String(state.stageId))return;
+    localRoute.dataset.stage=String(state.stageId);
+    localRoute.innerHTML=currentBosses().map(boss=>{
+      const src=bossPortrait({...boss,wid:boss.id,icon:boss.iconUrl||'assets/matrix/'+boss.icon+'.webp'});
+      return `<button type="button" data-local-foe="${esc(boss.id)}" aria-label="查看${esc(boss.name)}情报">
+        <img src="${esc(src)}" alt="" onerror="if(!resourceImageError(this))this.hidden=true">
+        <span>${esc(boss.name)}</span></button>`;
+    }).join('');
+  }
   window.renderPersonalDashboard=()=>{
+    if(active!=='personal')return;
+    renderLocalPlan();
     const box=document.getElementById('personalAccountSummary');
     const count=(KURO.ownedIds||[]).length||(KURO.ownedNames||[]).length;
     const cached=ROLE_CACHE.account===roleAccountKey()?Object.keys(ROLE_CACHE.roles||{}).length:0;
@@ -139,8 +169,8 @@
     if(!routes[view] && view!=='character')return;
     const changed=active!==view;
     if(changed){scrolls[active]=window.scrollY;document.getElementById('libraryDialog').hidden=true;closeTeamPop();if(ROLE_DIALOG)closeRoleDialog();if(BOSS_DIALOG)closeBossDialog();setPoolOpen(false);}
-    if(changed&&view==='boss')bossOrigin=active==='library'?'library':'planner';
-    if(view==='boss')document.getElementById('bossAtlasBack').textContent=bossOrigin==='library'?'返回图鉴':'返回编排';
+    if(changed&&view==='boss')bossOrigin=['personal','library'].includes(active)?active:'planner';
+    if(view==='boss')document.getElementById('bossAtlasBack').textContent={library:'返回图鉴',personal:'返回个人中心',planner:'返回编排'}[bossOrigin];
     if(changed&&view==='character')scrolls.character=0;
     active=view;sync();window.haloStudio?.workspace?.();
     const route=view==='character'?'#character/'+window.ARCHIVE_CHARACTER_ID:routes[view];
@@ -214,15 +244,17 @@
     if(libraryKind!=='weapon')returnCard=String(item.id);
     if(libraryKind==='character'){window.ARCHIVE_CHARACTER_ID=String(item.id);window.matrixNavigate('character');return;}
     if(libraryKind==='boss'){window.matrixNavigate('boss',{focusId:item.id});return;}
-    dialogFocus=b;const label=libraryKind==='character'?characterLabel(item):item.name;
+    dialogFocus=b;
     window.renderWeaponArchive(item);
-    document.getElementById('libraryDialog').hidden=false;document.getElementById('libraryDialogClose').focus({preventScroll:true});
+    document.getElementById('libraryDialog').hidden=false;
+    document.getElementById('libraryDialogBody').scrollTop=0;
+    document.getElementById('libraryDialogClose').focus({preventScroll:true});
   });
   document.getElementById('libraryDialogClose').onclick=closeLibraryDialog;
   document.getElementById('libraryDialog').onclick=e=>{if(e.target.id==='libraryDialog')closeLibraryDialog();};
   document.getElementById('libraryDialog').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeLibraryDialog();}if(e.key==='Tab'){const focusable=[...document.getElementById('libraryDialog').querySelectorAll('button,input,select,[tabindex="0"]')].filter(el=>!el.disabled&&el.getClientRects().length),first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}});
   function openRoute(){if(location.hash.startsWith('#character/')){const id=location.hash.slice(11);if(CH_INDEX[id]){window.ARCHIVE_CHARACTER_ID=id;window.matrixNavigate('character',{history:false});return;}}window.matrixNavigate(Object.keys(routes).find(k=>routes[k]===location.hash)||'planner',{history:false});}
   window.addEventListener('hashchange',openRoute);
-  resetFilters();window.renderBossAtlas();window.renderPersonalDashboard();sync();
+  resetFilters();sync();
   if(location.hash.startsWith('#character/')){window.ARCHIVE_CHARACTER_ID=location.hash.slice(11);if(CH_INDEX[window.ARCHIVE_CHARACTER_ID])window.matrixNavigate('character',{history:false});}else{const initial=Object.keys(routes).find(k=>routes[k]===location.hash);if(initial&&initial!=='planner')window.matrixNavigate(initial,{history:false});}
 })();

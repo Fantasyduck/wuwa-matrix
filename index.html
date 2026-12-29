@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#161925">
-<meta name="matrix-release" content="19015113de5ba418">
+<meta name="matrix-release" content="1e14ee5069794919">
 <script>
 /* Kept inline so an older HTML entry can discover a new release independently of cached JS. */
 (()=>{
@@ -431,9 +431,6 @@ details.sec>summary:hover{color:var(--accent)}
 .buffcard .bt{font-size:11.5px;font-weight:700;margin-bottom:1px}
 .buffcard .bd{font-size:10.5px;color:var(--muted);line-height:1.5}
 .buffcard .bg{font-size:10px;font-weight:700;color:#b1650a;background:#fdf3e2;border-radius:5px;padding:1px 5px;margin-left:4px}
-.tierlist{display:flex;gap:5px;flex-wrap:wrap}
-.tierlist span{font-size:10px;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:1px 7px;color:var(--muted);background:#fff}
-.tierlist span.ok{border-color:#bfe8da;background:#e9f8f2;color:#0f8f6b}
 .tasklist{display:flex;flex-direction:column;gap:4px}
 .tasklist .t{font-size:10.5px;color:var(--muted);line-height:1.5;display:flex;gap:5px}
 .tasklist .t b{color:var(--accent);flex:0 0 auto}
@@ -487,7 +484,6 @@ details.sec>summary{font-size:13.5px}
 .src{font-size:11px}
 .buffcard .bt{font-size:12px}
 .buffcard .bd{font-size:11px}
-.tierlist span{font-size:10.5px}
 .tasklist .t{font-size:11px}
 .tpop-title{font-size:15px}
 .tpop-sec{font-size:11.5px}
@@ -559,10 +555,6 @@ details.sec>summary{font-size:13.5px}
 .kwrap input,.kwrap textarea{width:100%;padding:7px 9px;border:1px solid var(--border-2);border-radius:var(--rctl);
   background:var(--panel-2);color:var(--text);font:inherit}
 .kwrap textarea{resize:vertical;min-height:54px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;word-break:break-all}
-.kcard{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:var(--panel-2);
-  border:1px solid var(--border);border-radius:var(--rc);padding:11px 13px}
-.kcard .k{color:var(--muted);font-size:12px}
-.kcard .v{font-weight:600;font-size:13px}
 .krow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .kmut{font-size:11.5px;color:var(--faint);line-height:1.65}
 .kwarn{font-size:11.5px;color:var(--warn);line-height:1.6}
@@ -652,23 +644,24 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <link rel="stylesheet" href="styles/polish.css?v=efb515cc029d6ee2">
 <link rel="stylesheet" href="styles/role-material.css?v=2c5d4a3202143240">
 <link rel="stylesheet" href="styles/echo-score.css?v=9cafa0b758605bec">
-<link rel="stylesheet" href="styles/boss-view.css?v=11159bd749b5657b">
 <link rel="stylesheet" href="styles/buff-picker.css?v=54cabcacf5533d70">
 <link rel="stylesheet" href="styles/matrix-panel.css?v=e0610f280449c499">
 <link rel="stylesheet" href="styles/interface.css?v=503a49979a1febc5">
 <link rel="stylesheet" href="styles/workspace-nav.css?v=2a61b8eb1db82570">
 <link rel="stylesheet" href="styles/planner.css?v=5eef8872a376386e">
 <link rel="stylesheet" href="styles/archives.css?v=b9c8e2ba2f98b4a3">
-<link rel="stylesheet" href="styles/battle.css?v=ead6a461d550abea">
-<link rel="stylesheet" href="styles/dialog-finish.css?v=97bc82141a14c220">
-<link rel="stylesheet" href="styles/halo.css?v=2925641d0fa64b49">
-<link rel="stylesheet" href="styles/halo-rail.css?v=632b99e207c40fbf">
-<link rel="stylesheet" href="styles/halo-battle.css?v=1765d6a2a651621a">
-<link rel="stylesheet" href="styles/night.css?v=dc2cbed246ea6843">
-<link rel="stylesheet" href="styles/night-library.css?v=4e0b01601d60f64b">
-<link rel="stylesheet" href="styles/night-personal.css?v=94aecb5d14477b17">
-<link rel="stylesheet" href="styles/profile-finish.css?v=3351ff421f6964a2">
-<link rel="stylesheet" href="styles/night-dialogs.css?v=53d91abd2d792db3">
+<link rel="stylesheet" href="styles/battle.css?v=242a665978616ff2">
+<link rel="stylesheet" href="styles/dialog-finish.css?v=87844cbad9e1b271">
+<link rel="stylesheet" href="styles/halo.css?v=16848e277416693c">
+<link rel="stylesheet" href="styles/halo-rail.css?v=a59ac97cb9957b86">
+<link rel="stylesheet" href="styles/halo-battle.css?v=89de9749fd98ebe1">
+<link rel="stylesheet" href="styles/night.css?v=8a756959af09634e">
+<link rel="stylesheet" href="styles/night-library.css?v=03c9a108f1d8d512">
+<link rel="stylesheet" href="styles/night-personal.css?v=74dd370da209e60d">
+<link rel="stylesheet" href="styles/profile-finish.css?v=ba1b7c964d52b435">
+<link rel="stylesheet" href="styles/night-dialogs.css?v=8f9cf2ece74c7c87">
+<link rel="stylesheet" href="styles/boss-view.css?v=2f5e96269e622412">
+<link rel="stylesheet" href="styles/intel-detail.css?v=ac627486f1b5e270">
 </head>
 <body class="halo-mode" data-workspace="planner">
 
@@ -838,7 +831,7 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 
 <div id="ghost"></div>
 <section id="bossAtlas" class="boss-atlas" aria-labelledby="bossAtlasTitle" hidden>
-  <div class="atlas-heading"><div><span>MATRIX / INTELLIGENCE</span><h1 id="bossAtlasTitle">BOSS 情报</h1></div>
+  <div class="atlas-heading"><div><h1 id="bossAtlasTitle">BOSS 情报</h1></div>
     <p id="bossAtlasPeriod"></p><button type="button" class="btn ghost" id="bossAtlasBack">返回编排</button></div>
   <details id="waveReference" class="wave-reference" hidden>
     <summary>逐波血量与得分 <span id="waveReferenceTotal"></span></summary>
@@ -880,6 +873,11 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
     </details>
     <button type="button" class="matrix-sync" id="matrixRead" hidden></button>
   </div>
+  <section id="personalLocal" aria-labelledby="localPlanTitle" hidden>
+    <div class="local-heading"><h2 id="localPlanTitle">本机编排</h2><button id="localPlanOpen" type="button">继续编排</button></div>
+    <div id="localPlanSummary"></div>
+    <div id="localBossRoute"></div>
+  </section>
 </section>
 <nav id="workspaceNav" class="workspace-nav" aria-label="主导航">
   <button type="button" data-workspace="library"><svg class="ui-icon i-library" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>图鉴</button>
@@ -893,8 +891,8 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <div id="poolScrim" hidden></div>
 
 <!-- 库街区账号：token 登录 → 导入账号信息 + 已拥有角色（内容由 renderKuroDlg 渲染） -->
-<div id="kuroDlg" hidden><div class="dlg-card">
-  <div class="dlg-h"><b>库街区账号</b><span class="kmut" id="kuroHead"></span><div style="flex:1"></div><button class="btn ghost" id="kuroClose" title="关闭">✕</button></div>
+<div id="kuroDlg" hidden><div class="dlg-card" role="dialog" aria-labelledby="kuroTitle">
+  <div class="dlg-h"><b id="kuroTitle">库街区账号</b><span id="kuroHead"></span><button class="btn ghost" id="kuroClose" aria-label="关闭库街区账号" title="关闭">✕</button></div>
   <div class="dlg-b" id="kuroBody"></div>
 </div></div>
 
@@ -907,7 +905,7 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 
 <div id="roleDlg" hidden role="dialog" aria-modal="true" aria-labelledby="roleDialogTitle"><div class="role-dialog-card" id="roleDialogBody"></div></div>
 <div id="buffDlg" class="buff-dialog" hidden><section class="buff-dialog-card" role="dialog" aria-modal="true" aria-labelledby="buffDialogTitle"><div id="buffDialogBody"></div></section></div>
-<div id="bossDlg" class="boss-dialog" hidden><section class="boss-dialog-card" role="dialog" aria-modal="true" aria-labelledby="bossDialogTitle"><button id="bossDialogClose" class="boss-dialog-close" aria-label="关闭 BOSS 信息">✕</button><div id="bossDialogBody"></div></section></div>
+<div id="bossDlg" class="boss-dialog" hidden><section class="boss-dialog-card" role="dialog" aria-modal="true" aria-labelledby="bossDialogTitle"><button id="bossDialogClose" class="boss-dialog-close" aria-label="关闭 BOSS 信息">✕</button><div id="bossDialogBody" tabindex="0" role="region" aria-labelledby="bossDialogTitle"></div></section></div>
 <script src="data/characters.js?v=f148ae8ad018de38"></script>
 <script src="data/character_details.js?v=8a966c0328eaf5a8"></script>
 <script src="data/character_tags.js?v=88ca98d16f335298"></script>
@@ -1012,6 +1010,10 @@ function avatarHTML(iconPath, name){
   if(!iconPath) return ph;
   return `<img src="${iconPath}" alt="${esc(name)}" loading="lazy" draggable="false"
     onerror="if(!resourceImageError(this)){this.onerror=null;this.style.display='none';this.insertAdjacentHTML('afterend',this.dataset.ph)}" data-ph="${esc(ph).replace(/"/g,'&quot;')}">`;
+}
+function resonatorFace(c,name){
+  const color = EL_COLOR[c?.element] || EL_COLOR.零;
+  return `<span class="resonator-face" aria-hidden="true" style="--element:${color}">${avatarHTML(c ? charIcon(c) : "", name)}</span>`;
 }
 function elDot(el){ return `<span class="el" style="background:${EL_COLOR[el]||EL_COLOR.零}"></span>`; }
 
@@ -2249,14 +2251,44 @@ function bossHandbookHTML(enemy){
   const base=MX_STAGES[state.stageId]?.waves.find(b=>String(b.id)===String(enemy.wid));
   const entry=typeof MATRIX_BOSS_DETAILS!=="undefined" && MATRIX_BOSS_DETAILS[state.stageId]?.[enemy.wid];
   if(!base||!entry||String(entry.monsterId)!==String(base.monsterId)||enemy.monsterId!=null&&String(enemy.monsterId)!==String(base.monsterId))return '<section class="boss-handbook"><h3>BOSS 特性</h3><p class="boss-feature-empty">该关卡暂无对应特性资料。</p></section>';
-  const paragraph=text=>esc(String(text)).replace(/\n/g,'<br>');
+  const paragraph=text=>esc(String(text)).replace(/\n/g,'<br>')
+    .replace(/\d+(?:\.\d+)?(?:%|秒|层|倍|积分)/g,value=>`<strong>${value}</strong>`);
   const sections=(entry.sections||[]).map(group=>{
     const heading=group.kind===1?'基础特性':'额外特性';
-    const cards=group.entries.map(item=>`<article class="boss-feature-card">${item.title&&item.title!==heading?`<h5>${esc(item.title)}</h5>`:''}<p>${paragraph(item.desc)}</p></article>`);
-    return `<section class="boss-feature-group"><h4>${heading}</h4>${cards.join('')}</section>`;
+    const cards=group.entries.map(item=>`<article class="boss-feature-card">${item.title?`<h5>${esc(item.title)}</h5>`:''}<p>${paragraph(item.desc)}</p></article>`);
+    return `<section class="boss-feature-group">${entry.sections.length>1?`<h4>${heading}</h4>`:''}${cards.join('')}</section>`;
   }).join('');
   const recommendations=entry.recommendations?.length?`<section class="boss-feature-group boss-recommendation"><h4>阵容方向</h4>${entry.recommendations.map(text=>`<p>${paragraph(text)}</p>`).join('')}</section>`:'';
   return `<section class="boss-handbook"><h3>BOSS 特性</h3>${entry.desc?`<p>${paragraph(entry.desc)}</p>`:''}${sections||(!entry.desc?'<p class="boss-feature-empty">暂无特性资料。</p>':'')}${recommendations}</section>`;
+}
+function bossPercent(share){
+  if(share>0&&share<.05)return '&lt;0.1%';
+  if(share<100&&share>=99.95)return '&gt;99.9%';
+  return +share.toFixed(1)+'%';
+}
+// 从推演结果读取逐队伤害，保留单体与多目标波次的不同血量口径。
+function bossWaveSummary(wave,enemy,hpEntry){
+  if(!wave)return '';
+  const sim=simOf(),total=waveHp(wave),left=Math.max(0,sim.hp[wave.id]??total);
+  const bonus=killScoreOf(wave),multiple=wave.enemies.filter(e=>e?.name).length>1;
+  const hits=(sim.seg[wave.id]||[]).filter(hit=>hit.damage>0).map(hit=>{
+    const i=sim.active.findIndex(team=>team.id===hit.team);
+    return {color:teamColor(i),name:esc(sim.active[i]?.name||'队伍'),share:total?100*hit.damage/total:0};
+  });
+  const killed=total>0&&left<=1e-6;
+  const status=killed?'击杀':hits.length&&total?bossPercent(100*left/total):'未接战';
+  const contributions=hits.map(hit=>`<span class="boss-share" style="--share-color:${hit.color}">${hit.name} <b>${bossPercent(hit.share)}</b></span>`).join('');
+  return `<section class="boss-combat" aria-label="本波推演">
+    <div class="boss-figures">
+      <div><div class="boss-metric">推演剩余血量 <span class="boss-status ${killed?'won':''}">${status}</span></div>
+        <p aria-label="剩余血量 ${fmt(left)}，本波总血量 ${fmt(total)}"><b>${fmt(left)}</b>${left!==total?`<span> / ${fmt(total)}</span>`:''}</p></div>
+      <div><div class="boss-metric">本波可得积分</div><p><b>${fmt(wavePotential(wave))}</b> 分</p></div>
+    </div>
+    <div class="boss-damage-track" aria-hidden="true">${hits.map(h=>`<i style="width:${h.share}%;background:${h.color}"></i>`).join('')}</div>
+    <div class="boss-data-line">${contributions}${multiple?`<span>单体血量 ${fmt(enemyHpOf(wave,enemy))}</span>`:''}
+      ${bonus>0?`<span class="boss-extra">含击杀奖励 ${fmt(bonus)} 分</span>`:''}<small>${hpSourceLabel(hpEntry)}</small>
+    </div>
+  </section>`;
 }
 function openBossDialog(wid,ei,stageBossId){
   if(stageBossId && typeof window.matrixNavigate==='function'){
@@ -2272,16 +2304,30 @@ function openBossDialog(wid,ei,stageBossId){
   if(!enemy || !enemy.name) return;
   if(ROLE_DIALOG) closeRoleDialog();
   BOSS_DIALOG={focus:document.activeElement};
-  const sim=simOf(),left=wave?Math.max(0,sim.hp[wave.id]):null;
   const hpEntry=wave?matchedEnemyHp(wave,enemy):null;
-  const info=[['敌人类型',enemy.chest?'奇藏 BOSS':'矩阵 BOSS'],['关卡等级',hpEntry?.level??state.period.monsterLevel??'未提供']];
-  if(wave) info.push(['单体血量',fmt(enemyHpOf(wave,enemy))],['血量依据',hpSourceLabel(hpEntry)]);
-  if(wave) info.push(['当前轮次' ,'R'+wave.round],['本轮总血量',fmt(waveHp(wave))],['剩余血量',fmt(left)],['可提供积分',fmt(wavePotential(wave))+' 分'],['其中击杀奖励',fmt(killScoreOf(wave))+' 分']);
-  const handbook=typeof MATRIX_BOSS_DETAILS!=='undefined'?MATRIX_BOSS_DETAILS[String(state.stageId)]?.[String(enemy.wid)]:null;
-  const art=handbook?.monsterId===enemy.monsterId && handbook.art ? handbook.art : enemy.icon;
-  const image=art?`<img src="${esc(art)}" alt="${esc(enemy.name)}" onerror="if(!resourceImageError(this)){this.hidden=true;this.nextElementSibling.hidden=false}"><span hidden>暂无大图</span>`:'<span>暂无大图</span>';
-  document.getElementById('bossDialogBody').innerHTML=`<div class="boss-large-art">${image}</div><div class="boss-info"><span class="boss-eyebrow">MATRIX / BOSS</span><h2 id="bossDialogTitle">${esc(enemy.name)}</h2><p>${esc(state.period.label||'当期矩阵')}</p><dl><div><dt>属性抗性</dt><dd>${bossResistanceHTML(enemy.res,'')}</dd></div>${info.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(String(value))}</dd></div>`).join('')}</dl></div>${bossHandbookHTML(enemy)}`;
+  const level=hpEntry?.level??state.period.monsterLevel;
+  const handbook=typeof MATRIX_BOSS_DETAILS!=='undefined'?MATRIX_BOSS_DETAILS[state.stageId]?.[enemy.wid]:null;
+  const valid=handbook&&String(handbook.monsterId)===String(enemy.monsterId);
+  const art=valid&&handbook.art||enemy.icon;
+  const backdrop=valid&&handbook.background;
+  const image=art?`<img src="${esc(art)}" alt="" draggable="false" onerror="if(!resourceImageError(this))this.hidden=true">`:'';
+  const waveNumber=wave?state.waves.indexOf(wave)+1:0;
+  const type=enemy.chest?'奇藏 BOSS':'矩阵 BOSS';
+  const body=document.getElementById('bossDialogBody');
+  body.innerHTML=`<div class="boss-cover" style="--boss-tone:${EL_COLOR[enemy.res?.[0]]||'#efc888'}">
+      ${backdrop?`<img class="boss-scene" src="${esc(backdrop)}" alt="" onerror="this.hidden=true">`:''}
+      <div class="boss-large-art" aria-hidden="true">${image}</div>
+      <div class="boss-info">
+        <span class="boss-eyebrow">${waveNumber?`R${esc(wave.round)} <i></i> 第 ${String(waveNumber).padStart(2,'0')} 波`:type}</span>
+        <h2 id="bossDialogTitle">${esc(enemy.name)}</h2>
+        <p>${waveNumber?type:''}${level!=null?` <b>Lv. ${esc(level)}</b>`:''}</p>
+        <div class="boss-elements">${bossResistanceHTML(enemy.res)}</div>
+      </div>
+    </div>
+    ${bossWaveSummary(wave,enemy,hpEntry)}${bossHandbookHTML(enemy)}
+    <footer class="boss-edition">${esc(state.period.label||'当期矩阵')}</footer>`;
   document.getElementById('bossDlg').hidden=false;
+  body.scrollTop=0;
   document.getElementById('bossDialogClose').focus({preventScroll:true});
 }
 function closeBossDialog(){
@@ -2295,7 +2341,11 @@ function initBossDialog(){
   root.onclick=ev=>{if(ev.target===root) closeBossDialog();};
   root.onkeydown=ev=>{
     if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();closeBossDialog();}
-    if(ev.key==='Tab'){ev.preventDefault();document.getElementById('bossDialogClose').focus();}
+    if(ev.key==='Tab'){
+      ev.preventDefault();
+      const close=document.getElementById('bossDialogClose'),body=document.getElementById('bossDialogBody');
+      (document.activeElement===close&&body.scrollHeight>body.clientHeight?body:close).focus({preventScroll:true});
+    }
   };
 }
 
@@ -2387,6 +2437,21 @@ function TOP_TIER(v, rules){
   (rules||[]).forEach((r,i)=>{ if(r.value!=null && r.value>0 && v >= r.value) idx = i; });
   return idx;
 }
+// 总览复用已触及的波次与当前剩余血量，点头像查看对应轮次。
+function reportBossTargets(group,sim){
+  return group.waves.map(({w,idx})=>{
+    const pos=(w.enemies||[]).findIndex(e=>e?.name);
+    if(pos<0)return '';
+    const enemy=w.enemies[pos],hp=waveHp(w),left=Math.max(0,sim.hp[w.id]??hp);
+    const killed=hp>0&&left<=1e-6;
+    const status=killed?'击杀':left>=hp?'未接战':`余 ${bossPercent(left/hp*100)}`;
+    const src=bossPortrait(enemy);
+    return `<button type="button" class="report-foe ${killed?'won':''}" data-boss-wave="${esc(w.id)}" data-boss-index="${pos}" aria-haspopup="dialog"
+      aria-label="R${esc(w.round)} 第 ${idx+1} 波 ${esc(enemy.name)}，${status}，查看详情">
+      ${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">`:''}
+      <span>${esc(enemy.name)}</span><small>${status}</small></button>`;
+  }).join('');
+}
 function renderHpOverview(sim){
   const box = $("#hpOverview");
   const groups = visibleWaveGroups(sim);
@@ -2403,7 +2468,7 @@ function renderHpOverview(sim){
     gw.forEach(w=>(sim.seg[w.id]||[]).forEach(s=>{ if(s.damage>1e-6) segs.push(s); }));
     const tids = roundTeamIds(layout(), sim, gw);
     const st = !alive.length ? "空" : (allDead ? "击杀" : (leftTot>=hpTot-1e-6 ? "未触及" : "残 "+Math.round(leftTot/hpTot*100)+"%"));
-    return `<div role="button" tabindex="0" class="rrow ${allDead?"dead":""} ${(state.openRound||{})[g.round]?"on":""}" data-rjump="${g.round}" data-teams="${tids.join(" ")}" title="点击即在下方「波次次序」展开该轮次（高亮行=当前展开的轮次）">
+    return `<div role="button" tabindex="0" class="rrow ${allDead?"dead":""} ${(state.openRound||{})[g.round]?"on":""}" data-rjump="${g.round}" data-teams="${tids.join(" ")}" title="查看 R${g.round} 逐波明细">
       <span class="rno">R${g.round}</span>
       <span style="flex:0 0 38px;font-size:10.5px;color:var(--faint);font-weight:700">${alive.length} 波</span>
       <span style="flex:1 1 auto;min-width:56px">
@@ -2413,7 +2478,7 @@ function renderHpOverview(sim){
         </span>
       </span>
       <span style="flex:0 0 52px;text-align:right;font-size:10.5px;font-weight:700;color:${allDead?"var(--ok)":"var(--muted)"}">${st}</span>
-    </div>`;
+    </div><div class="report-foes">${reportBossTargets(g,sim)}</div>`;
   }).join("");
 
   const legend = sim.active.map((t,i)=>
@@ -2425,6 +2490,7 @@ function renderHpOverview(sim){
 
   </div>`;
 
+  bindBossViews(box);
   box.querySelectorAll("[data-rjump]").forEach(el=>{
     el.onclick = () => jumpToRound(Number(el.dataset.rjump));
     el.onkeydown = ev=>{if(ev.key===" "||ev.key==="Enter"){ev.preventDefault();el.click();}};
@@ -2452,19 +2518,22 @@ function renderIntel(){
       </div>
     </div>`).join("") || `<div class="note">本期暂无回路数据。</div>`;
 
-  const roleChips = state.roles.map(id=>{
-    const c = CH_INDEX[id];
-    const nm = c ? c.name : id;
-    return `<span class="chip" style="cursor:default;color:#b1650a;border-color:#f0dcb4;background:#fdf7ea" title="${esc((MX_STAGES[state.stageId]||{}).roles && ((MX_STAGES[state.stageId].roles||{})[id]||{}).desc || "")}">${esc(nm)}</span>`;
-  }).join("");
-  const spChip = state.special ? (()=>{
-    const c = CH_INDEX[state.special];
-    return `<span class="chip" style="cursor:default;color:#6d47d9;border-color:#ded5f7;background:#f3efff">危机特勤：${esc(c?c.name:state.special)}</span>`;
-  })() : "";
+  const intelRole = id=>{
+    const c = CH_INDEX[id], name = c?.name || String(id);
+    const bonus = MX_STAGES[state.stageId]?.roles?.[id];
+    return `<span class="intel-role" title="${esc(bonus ? fillDesc(bonus) : name)}">
+      ${resonatorFace(c,name)}
+      <span>${esc(name)}</span>
+    </span>`;
+  };
+  const special = state.specialId ? `<span class="intel-special">危机特勤 ${intelRole(state.specialId)}</span>` : "";
 
-  const tiers = (p.scoreLevelRule||[]).filter(r=>r.value>0).map(r=>{
-    const hit = (simOf().totalScore >= r.value);
-    return `<span data-threshold="${Number(r.value)}" class="${hit?"ok":""}">${fmt(r.value)}</span>`;
+  const score = simOf().totalScore;
+  const tiers = (p.scoreLevelRule||[]).filter(r=>r.value>0).sort((a,b)=>a.value-b.value).map(r=>{
+    return `<li data-threshold="${Number(r.value)}" class="${score>=r.value?"ok":""}">
+      <i aria-hidden="true"></i>${fmt(r.value)}
+      <span class="intel-met">已达成</span><span class="intel-pending">未达成</span>
+    </li>`;
   }).join("");
 
   const tasks = [].concat(
@@ -2475,9 +2544,10 @@ function renderIntel(){
   box.innerHTML = `
     <div class="intel-row period-caption"><span class="period-badge">奇点扩张</span><span class="src" title="${esc(p.source||"—")}">${esc(tag)}${ver?(" · "+esc(ver)):""}</span></div>
     <div><div class="intel-label">增幅回路</div>${buffs}</div>
-    ${state.roles.length?`<div><div class="intel-label">强化共鸣者</div><div class="chips" style="margin-top:0">${roleChips}${spChip}</div></div>`:""}
-    ${tiers?`<div><div class="intel-label">积分档位</div><div class="tierlist">${tiers}</div></div>`:""}
-    ${tasks?`<details class="sec period-tasks" style="border-top:1px dashed var(--border)"><summary>周期 / 挑战任务</summary><div class="tasklist">${tasks}</div></details>`:""}
+    ${state.roles.length||special?`<div><div class="intel-label">强化共鸣者${special}</div>
+      <div class="intel-roles">${state.roles.map(intelRole).join("")}</div></div>`:""}
+    ${tiers?`<div><div class="intel-label">积分档位</div><ol class="intel-scale" aria-label="积分档位">${tiers}</ol></div>`:""}
+    ${tasks?`<details class="sec period-tasks"><summary>周期 / 挑战任务</summary><div class="tasklist">${tasks}</div></details>`:""}
   `;
 
 
@@ -2591,7 +2661,6 @@ function markPicked(){
 function renderAll(){
   invalidateSim();
   syncTeamNames();renderPool(); renderWavesKeepScroll(); renderSummary(); renderIntel(); renderAccountMatrix(); renderBossChips(); renderBossPool();
-  if(typeof window.renderPersonalDashboard==="function")window.renderPersonalDashboard();
   markPicked();
   if(ROLE_DIALOG) renderRoleDialog();
   roleSyncTeams(false).catch(()=>{});
@@ -3037,53 +3106,100 @@ function kuroLogout(){
   kuroSaveAcc();
   roleResetAccount();renderTeams();if(ROLE_DIALOG) renderRoleDialog();
 }
-/* ---- 对话框 ---- */
+/* ---- 库街区账号面板 ---- */
+function kuroRoster(){
+  // 与选人区一致，优先按 ID 区分漂泊者，旧缓存只有名字时每个名字展示一次。
+  if(KURO.ownedIds?.length){
+    return [...new Set(KURO.ownedIds.map(String))].map(id=>CH_INDEX[id]).filter(c=>c?.name);
+  }
+  return [...kuroOwnedSet()].map(name=>CHARACTERS.find(c=>c.name===name)).filter(Boolean);
+}
+function kuroRosterHTML(roles){
+  const face = c=>{
+    const label=characterLabel(c);
+    const name=c.gender ? c.name.replace("漂泊者·","漂·") : c.name;
+    return `<li title="${esc(label)}" aria-label="${esc(label)}">
+      ${resonatorFace(c,c.name)}
+      <span>${esc(name)}${c.gender ? (c.gender==="男"?"♂":"♀") : ""}</span></li>`;
+  };
+  const limit=12;
+  return `<section class="k-collection">
+    <div class="k-collection-head">
+      <h3>已匹配共鸣者 <b>${roles.length}</b></h3>
+      <button type="button" role="switch" aria-checked="${!!KURO.hideUnowned}" id="kuroOnly">编排仅显示已拥有<span aria-hidden="true"></span></button>
+    </div>
+    ${roles.length ? `<ul class="k-faces">${roles.slice(0,limit).map(face).join("")}</ul>` : '<p class="kwarn">暂未匹配到本地共鸣者，请刷新数据或检查角色绑定。</p>'}
+    ${roles.length>limit ? `<details class="k-more">
+      <summary><span>查看其余 ${roles.length-limit} 位</span><span>收起名单</span></summary>
+      <ul class="k-faces">${roles.slice(limit).map(face).join("")}</ul>
+    </details>` : ""}
+  </section>`;
+}
+function kuroIdentityHTML(u){
+  const stats=[["活跃天数",u.activeDays],["角色数",u.roleNum],["成就数",u.achievement],["结晶波片",u.energy]]
+    .filter(([,value])=>value!=null);
+  return `<section class="k-identity">
+    <div class="personal-portrait" aria-hidden="true"></div>
+    <div class="k-name"><h2>${esc(u.nickname||u.roleName||"鸣潮账号")}</h2>
+      ${u.level!=null?`<b aria-label="联觉等级 ${esc(u.level)}" title="联觉等级">Lv. ${esc(u.level)}</b>`:""}</div>
+    <div class="k-meta"><span>UID　${esc(u.roleId||"—")}</span><span>${esc(u.server||"—")}</span>
+      ${u.worldLevel!=null?`<span>索拉等级 ${esc(u.worldLevel)}</span>`:""}</div>
+  </section>
+  ${stats.length?`<dl class="k-stats">${stats.map(([key,value])=>`<div><dt>${key}</dt><dd>${esc(value)}${key==="结晶波片" && u.maxEnergy!=null ? `<small> / ${esc(u.maxEnergy)}</small>`:""}</dd></div>`).join("")}</dl>`:""}`;
+}
 function renderKuroDlg(){
   const box = $("#kuroBody"); if(!box) return;
   const logged = !!KURO_CRED.token && !KURO_EDIT;
-  const own = KURO.ownedNames||[];
+  const expired = logged && typeof matrixLoginExpired==="function" && matrixLoginExpired();
   const P = [];
-  const hd = $("#kuroHead"); if(hd) hd.textContent = logged ? ("已登录" + ((KURO.user&&KURO.user.nickname)?(" · "+KURO.user.nickname):"")) : "";
-  if(!logged){
-    P.push(`<div class="kmut">填入从<b>库街区</b>取到的 <b>token</b>（必填）与 <b>did</b>（选填）。凭据保存在本机浏览器，仅用于请求库街区官方接口，不发送给第三方，也不会写进导出配置。</div>`);
-    P.push(`<div class="kwrap"><label>token（库街区凭据）</label><textarea id="kuroTok" placeholder="粘贴 token…">${esc(KURO_CRED.token)}</textarea></div>`);
-    P.push(`<div class="kwrap"><label>did（设备号，选填）</label><input id="kuroDid" value="${esc(KURO_CRED.did)}" placeholder="可选"></div>`);
-    P.push(`<div class="kwrap"><label>凭据来源</label><select class="field" id="kuroSource">${[["","自动识别"],["android","Android App"],["ios","iOS App"],["h5","网页 / H5"]].map(([v,n])=>`<option value="${v}" ${KURO_CRED.source===v?"selected":""}>${n}</option>`).join("")}</select></div>`);
-    P.push(`<details class="sec" style="border:1px solid var(--border);border-radius:var(--rc)">
-      <summary style="padding:9px 12px">怎么获取 token / did？（重要：取对页面）</summary>
-      <div class="kmut" style="padding:0 12px 11px">
-        1. 用浏览器登录 <a href="https://www.kurobbs.com/" target="_blank" rel="noopener">库街区</a>；<br>
-        2. 进入鸣潮资料或养成计算器页面，确认自己的绑定角色能正常显示；<br>
-        3. 按 <b>F12</b> → <b>网络 / Network</b> → 刷新该页面；<br>
-        4. 从 <code>api.kurobbs.com</code> 的同一条成功请求中复制 token，以及存在时的 did；<br>
-        5. 凭据来源保留自动识别，或按该请求的 source 选择 Android、iOS、H5。仅在对应平台确认登录失效后重新获取凭据。仅读取你自己的账号数据。
-      </div></details>`);
-    P.push(`<div class="krow"><button class="btn primary" id="kuroGo">登录并导入</button><span class="kwarn">⚠ token 等同账号凭据，请勿分享给他人。</span></div>`);
-  }else{
-    const u = KURO.user||{};
-    const rows = [["昵称", u.nickname||u.roleName||"—"], ["UID（特征码）", u.roleId||"—"], ["区服", u.server||"—"]];
-    if(u.level!=null) rows.push(["联觉等级", u.level]);
-    if(u.worldLevel!=null) rows.push(["索拉等级", u.worldLevel]);
-    if(u.activeDays!=null) rows.push(["活跃天数", u.activeDays]);
-    if(u.roleNum!=null) rows.push(["角色数", u.roleNum]);
-    if(u.achievement!=null) rows.push(["成就数", u.achievement]);
-    if(u.energy!=null) rows.push(["结晶波片", u.energy + (u.maxEnergy!=null?(" / "+u.maxEnergy):"")]);
-    P.push(`<div class="kcard">${rows.map(r=>`<span class="k">${esc(r[0])}</span><span class="v">${esc(String(r[1]===undefined?"—":r[1]))}</span>`).join("")}</div>`);
-    P.push(`<div class="krow"><span class="kok">已匹配到 ${own.length} 位本地共鸣者</span><span class="kmut">（按角色 ID / 名称匹配）</span><div style="flex:1"></div><button class="btn ghost" id="kuroReload">重新拉取</button><button class="btn ghost" id="kuroEdit">更换凭据</button><button class="btn ghost" id="kuroOut">退出并清除 token</button></div>`);
-    P.push(`<div class="krow"><button class="chip own ${KURO.hideUnowned?"on":""}" id="kuroOnly">仅显示已拥有</button><span class="kmut">不勾选时，未拥有的共鸣者会变暗但仍在列表里。</span></div>`);
-    if(own.length) P.push(`<div class="kmut">已拥有：${esc(own.join("、"))}</div>`);
-    else P.push(`<div class="kwarn">尚未匹配到本地共鸣者。请查看下面的接口诊断；如果角色名单已返回，但存在未收录的角色，请更新本地角色数据。10900 表示该接口未能查询角色，不能单凭此错误认定 token 失效。</div>`);
-    if(KURO.errs && KURO.errs.length) P.push(`<div class="kwarn">${KURO.errs.map(esc).join("<br>")}</div>`);
-    if(KURO.paths && (KURO.paths.role || KURO.paths.base)) P.push(`<div class="kmut">命中路径：基础数据 ${esc(KURO.paths.base||"—")} ／ 角色列表 ${esc(KURO.paths.role||"—")}</div>`);
-    if(KURO.probes && KURO.probes.length){
-      const txt = KURO.probes.map(pr=>pr.path + "  →  " + pr.status + "\n  " + (pr.snip ? pr.snip : "（空返回）")).join("\n\n");
-      P.push(`<details class="sec" style="border:1px solid var(--border);border-radius:var(--rc)"><summary style="padding:9px 12px">接口探测明细（含返回原文片段，可整段复制）</summary><pre class="kraw">${esc(txt.slice(0,4000))}</pre></details>`);
-    }
-    if(KURO.raw) P.push(`<details class="sec" style="border:1px solid var(--border);border-radius:var(--rc)"><summary style="padding:9px 12px">原始返回（供排查）</summary><pre class="kraw" id="kuroRaw">${esc(KURO.raw.slice(0,20000))}</pre></details>`);
+  const hd = $("#kuroHead");
+  if(hd){
+    hd.textContent = !logged ? "" : expired ? "登录过期" : KURO.user ? "已连接" : "待同步";
+    hd.className = expired ? "expired" : "";
   }
-  if(KURO_MSG.text) P.push(`<div class="${KURO_MSG.kind==="ok"?"kok":"kwarn"}">${esc(KURO_MSG.text)}</div>`);
+  if(KURO_MSG.text) P.push(`<div role="status" class="${KURO_MSG.kind==="ok"?"kok":"kwarn"}">${esc(KURO_MSG.text)}</div>`);
+  if(!logged){
+    P.push(`<p class="kmut">连接后可导入已拥有的共鸣者和实战记录。凭据仅保存在本机，不随方案导出。</p>`);
+    P.push(`<div class="kwrap"><label for="kuroTok">库街区 Token</label><input type="password" id="kuroTok" autocomplete="off" placeholder="粘贴登录凭据"></div>`);
+    P.push(`<div class="k-fields"><div class="kwrap"><label for="kuroDid">设备号 DID（选填）</label><input type="password" autocomplete="off" id="kuroDid" placeholder="粘贴设备号"></div>`);
+    P.push(`<div class="kwrap"><label for="kuroSource">凭据来源</label><select class="field" id="kuroSource">${[["","自动识别"],["android","Android App"],["ios","iOS App"],["h5","网页 / H5"]].map(([v,n])=>`<option value="${v}" ${KURO_CRED.source===v?"selected":""}>${n}</option>`).join("")}</select></div></div>`);
+    P.push(`<details class="k-help">
+      <summary>如何获取 Token 和 DID？</summary>
+      <div class="kmut">
+        1. 用浏览器登录 <a href="https://www.kurobbs.com/" target="_blank" rel="noopener">库街区</a>，打开鸣潮资料或养成计算器，确认能看到自己的角色。<br>
+        2. 按 <b>F12</b>，选择「网络 / Network」并刷新网页。<br>
+        3. 找到 <code>api.kurobbs.com</code> 的一条成功请求，复制其中的 Token。若有 DID，请从同一条请求复制。<br>
+        4. 来源默认自动识别，也可按请求的 source 选择对应平台。仅使用本人账号。
+      </div></details>`);
+    P.push(`<div class="k-actions"><span class="kwarn">请勿向他人分享凭据</span>
+      ${KURO_CRED.token?'<button class="btn ghost" id="kuroCancel">取消</button>':""}
+      <button class="btn primary" id="kuroGo">登录并导入</button></div>`);
+  }else{
+    P.push(kuroIdentityHTML(KURO.user||{}));
+    P.push(kuroRosterHTML(kuroRoster()));
+    if(KURO.errs?.length) P.push(`<div class="kwarn">${KURO.errs.map(esc).join("<br>")}</div>`);
+    const diagnostic = [];
+    if(KURO.paths?.role || KURO.paths?.base) diagnostic.push(`<div class="kmut">基础数据　${esc(KURO.paths.base||"—")}<br>角色列表　${esc(KURO.paths.role||"—")}</div>`);
+    if(KURO.probes?.length){
+      const txt = KURO.probes.map(pr=>pr.path + "  →  " + pr.status + "\n  " + (pr.snip || "（空返回）")).join("\n\n");
+      diagnostic.push(`<details><summary>接口探测明细</summary><pre class="kraw">${esc(txt.slice(0,4000))}</pre></details>`);
+    }
+    if(KURO.raw) diagnostic.push(`<details><summary>原始返回</summary><pre class="kraw" id="kuroRaw">${esc(KURO.raw.slice(0,20000))}</pre></details>`);
+    if(diagnostic.length) P.push(`<details class="k-help"><summary>同步诊断</summary>${diagnostic.join("")}</details>`);
+    P.push(`<div class="k-actions">
+      <button class="btn ghost" id="kuroOut" title="退出并清除本机凭据和账号数据">退出并清除凭据</button>
+      <button class="btn ghost" id="kuroEdit">更换凭据</button>
+      <button class="btn primary" id="kuroReload"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/></svg>刷新数据</button>
+    </div>`);
+  }
   box.innerHTML = P.join("");
 
+  if(!logged){
+    $("#kuroTok").value=KURO_CRED.token||"";
+    $("#kuroDid").value=KURO_CRED.did||"";
+  }
+  const cancel = $("#kuroCancel");
+  if(cancel) cancel.onclick=()=>{ KURO_EDIT=false; KURO_MSG={kind:"",text:""}; renderKuroDlg(); $("#kuroEdit")?.focus(); };
   const go = $("#kuroGo");
   if(go) go.onclick = async ()=>{
     KURO_CRED.token = (($("#kuroTok")||{}).value||"").trim();
@@ -3103,7 +3219,7 @@ function renderKuroDlg(){
   const out = $("#kuroOut");
   if(out) out.onclick = ()=>{ kuroLogout(); KURO_MSG={kind:"", text:"已清除本机保存的 token 与账号数据"}; renderElChips(); renderPool(); renderKuroDlg(); };
   const edit=$("#kuroEdit");
-  if(edit) edit.onclick=()=>{ KURO_EDIT=true; KURO_MSG={kind:"",text:""}; renderKuroDlg(); };
+  if(edit) edit.onclick=()=>{ KURO_EDIT=true; KURO_MSG={kind:"",text:""}; renderKuroDlg(); $("#kuroTok")?.focus(); };
   const rl2 = $("#kuroReload");
   if(rl2) rl2.onclick = async ()=>{
     rl2.classList.add("busy"); rl2.textContent = "拉取中…";
@@ -3112,12 +3228,22 @@ function renderKuroDlg(){
     renderElChips(); renderAll(); renderKuroDlg();if(KURO.user && KURO_CRED.token)readAccountMatrix().catch(()=>{});
   };
   const only = $("#kuroOnly");
-  if(only) only.onclick = ()=>{ KURO.hideUnowned = !KURO.hideUnowned; kuroSaveAcc(); renderElChips(); renderPool(); renderKuroDlg(); };
+  if(only) only.onclick = ()=>{
+    KURO.hideUnowned = !KURO.hideUnowned;
+    only.setAttribute("aria-checked", String(KURO.hideUnowned));
+    kuroSaveAcc(); renderElChips(); renderPool();
+  };
 }
 function setKuroOpen(v){
   const d = $("#kuroDlg"); if(!d) return;
   d.hidden = !v;
-  if(v){ KURO_MSG={kind:"", text:""}; renderKuroDlg(); const t=$("#kuroTok"); if(t&&t.focus) t.focus(); }
+  if(v){
+    KURO_MSG={kind:"", text:""};
+    renderKuroDlg();
+    const card=d.querySelector(".dlg-card");
+    if(card)card.scrollTop=0;
+    ($("#kuroTok")||$("#kuroClose"))?.focus({preventScroll:true});
+  }
 }
 
 /* =========================================================================
@@ -3561,11 +3687,11 @@ function initMatrixTransitions(){
 })();
 </script>
 <script src="data/planner.js?v=7ec5820e92114f55"></script>
-<script src="data/character_archive.js?v=9ce2e8a674e1d661"></script>
-<script src="data/workspace_nav.js?v=2b0434b6a4c31edd"></script>
+<script src="data/character_archive.js?v=a84c624a90fa2079"></script>
+<script src="data/workspace_nav.js?v=7d2bda3395f7aa0a"></script>
 <script src="data/weapon_archive.js?v=de13d27d8d1e7522"></script>
 <script src="data/halo_rail.js?v=26c30d6bff93e096"></script>
-<script src="data/halo_battle.js?v=ed5a15c52e87d7e4"></script>
+<script src="data/halo_battle.js?v=134dde8665e8f9c5"></script>
 <script src="data/halo_studio.js?v=2e5dd9915a6acca7"></script>
 </body>
 </html>

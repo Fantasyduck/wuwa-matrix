@@ -2,22 +2,31 @@
 :is(#libraryPage,#characterPage,#libraryDialog){
   --archive-glow:rgba(166,193,255,.09);
   --archive-glass:rgba(166,193,255,.055);
-  --archive-rule:linear-gradient(90deg,var(--night-gold) 0 3%,var(--night-line) 14% 86%,#efc88894);
-  --archive-cut:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+  --archive-rule:var(--night-rule);
+  --archive-cut:var(--night-cut);
   color:var(--night-ink);
 }
 :is(#libraryPage,#characterPage,#libraryDialog) :focus-visible{outline:2px solid var(--night-blue);outline-offset:3px}
-:is(#libraryPage,#characterPage,#libraryDialog) .page-eyebrow,
-#libraryPage .archive-banner .page-eyebrow,#characterPage .resonator-heading .page-eyebrow{
-  color:var(--night-gold);font-family:var(--night-num)
+:is(#libraryPage,#libraryDialog) .page-eyebrow{display:none}
+#libraryTitle:before,#characterPageTitle:before,#libraryDialogTitle:before,
+#characterPage .resonator-section-heading h2:before,#libraryDialog .weapon-stat-heading h3:before{
+  content:"";display:inline-block;width:10px;height:17px;margin-right:.52em;
+  vertical-align:.06em;background:var(--night-gold);clip-path:var(--night-star)
+}
+#libraryTitle:before,#characterPageTitle:before,#libraryDialogTitle:before{
+  width:.38em;height:.7em;margin-right:.38em;vertical-align:.02em
 }
 #libraryPage .archive-banner,#characterPage .resonator-hero{
-  border-radius:0;box-shadow:none;clip-path:var(--archive-cut)
+  border-radius:0;box-shadow:inset 0 -1px #efc88840;clip-path:var(--archive-cut)
 }
 #libraryPage .archive-banner{
+  min-height:154px;padding:20px clamp(22px,2.4vw,36px);
   background:radial-gradient(ellipse at 75% 105%,#55557080,transparent 58%),
     linear-gradient(111deg,#272d43,var(--night-deep) 49%,#2f374f);
 }
+#libraryPage .archive-banner h1{font-size:clamp(29px,2.4vw,38px);margin:0 0 18px}
+#libraryPage .banner-art img{top:0;transform:translateY(-19%)}
+#libraryPage .banner-art img:first-child{transform:translateY(-16%) scaleX(-1)}
 #libraryPage .archive-banner:after{
   background:linear-gradient(180deg,#12162535,transparent 36%,transparent 68%,#1216258a),
     radial-gradient(circle at 76% 110%,transparent 24%,#efc88842 calc(24% + 1px),transparent calc(24% + 2px));
@@ -29,32 +38,37 @@
 #libraryPage .library-toolbar,#libraryPage .library-filter-row{
   background:none;border-radius:0;box-shadow:none;padding-inline:0;
 }
-#libraryPage .library-toolbar{margin-top:7px;border-color:var(--night-line)}
-#libraryPage .library-filter-row{border-bottom:1px solid transparent;border-image:var(--archive-rule) 1}
+#libraryPage .library-toolbar{margin-top:3px;border-color:var(--night-line)}
+#libraryPage .library-filter-row{border-bottom:1px solid transparent;border-image:var(--archive-rule) 1;margin-bottom:14px}
 #libraryPage .library-tabs button,#characterPage .resonator-tabs button{
-  background:transparent;color:var(--night-sub);border-color:transparent;border-radius:6px;position:relative
+  background:transparent;color:var(--night-sub);border-color:transparent;border-radius:3px;position:relative;
+  font:700 16px/1.3 var(--night-serif);letter-spacing:.04em
 }
 #libraryPage .library-tabs button[aria-pressed=true],#characterPage .resonator-tabs button[aria-pressed=true]{
   background:transparent;color:var(--night-blue);border-color:transparent;box-shadow:none
 }
 #libraryPage .library-tabs button[aria-pressed=true]:after,#characterPage .resonator-tabs button[aria-pressed=true]:after{
-  content:"";position:absolute;inset:auto 12px -13px;height:2px;background:var(--night-blue);
+  content:"";position:absolute;inset:auto 10px -13px;height:2px;background:var(--night-blue);
 }
 #libraryPage #librarySearch{
+  border-radius:4px;
   color:var(--night-ink);background-color:var(--archive-glass);border-color:var(--night-line);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4bed2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E");
 }
 #libraryPage #librarySearch:focus{border-color:var(--night-blue);background-color:var(--night-deep);box-shadow:0 0 0 3px var(--archive-glow)}
 #libraryPage #librarySearch::placeholder{color:var(--night-sub)}
 #libraryPage .archive-filter-chips button{
-  background:var(--archive-glass);color:var(--night-sub);border:1px solid transparent;border-radius:7px
+  background:var(--archive-glass);color:var(--night-sub);border:1px solid transparent;border-radius:3px
 }
 #libraryPage .archive-filter-chips button i{outline:none;box-shadow:0 0 5px color-mix(in srgb,var(--filter-color) 32%,transparent)}
 #libraryPage:has([data-library-kind=weapon][aria-pressed=true]) [data-archive-filter] i{background-color:#adbbd329;box-shadow:none}
 #libraryPage #libraryFilter button[aria-pressed=true],#libraryPage #libraryFilter button:first-child[aria-pressed=true],
 #libraryPage #libraryRarity button[aria-pressed=true]{
-  background:var(--night-blue);border-color:var(--night-blue);color:var(--night-deep)
+  background:#a6c1ff1c;border-color:#a6c1ff66;color:var(--night-blue);box-shadow:inset 0 -2px var(--night-blue)
 }
+#libraryPage #libraryFilter [aria-pressed=true] .resist-symbol{filter:none}
+#libraryPage #libraryRarity button{background:none}
+#libraryPage #libraryRarity button[aria-pressed=true]{background:#a6c1ff12}
 #libraryPage #libraryResultsCount,#libraryPage .library-source{color:var(--night-sub)}
 #libraryPage #libraryReset,#libraryGrid .archive-empty button{color:var(--night-blue)}
 #libraryPage #libraryReset:disabled{color:#929eb7}
@@ -65,6 +79,17 @@
 #libraryGrid .archive-card{
   color:var(--night-ink);background:var(--night-panel);border:1px solid var(--night-line);
   border-radius:10px;box-shadow:none;isolation:isolate
+}
+#libraryGrid .archive-card:not(.boss){
+  border:none;border-radius:0;position:relative;
+  clip-path:polygon(0 10px,10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)
+}
+#libraryGrid .archive-card:not(.boss):after{
+  content:"";position:absolute;inset:auto 0 0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--archive-color) 0 17%,var(--night-line) 17%);opacity:.7
+}
+#libraryGrid .archive-card:focus-visible{
+  outline:2px solid var(--night-blue);outline-offset:-3px
 }
 #libraryGrid .archive-art,#libraryGrid .boss .archive-art{
   background:radial-gradient(ellipse at 54% 62%,color-mix(in srgb,var(--archive-color) 30%,#6b7796),transparent 69%),
@@ -80,15 +105,17 @@
 #libraryGrid .archive-rarity{color:#ffda95;text-shadow:0 1px 4px #101327;bottom:3px;letter-spacing:.025em}
 #libraryGrid .projection{color:var(--night-blue)}
 #libraryGrid .archive-caption{padding-top:4px}
+#libraryGrid .archive-card:not(.boss) .archive-caption{background:linear-gradient(170deg,transparent 10%,#0e13217d)}
 #libraryGrid .archive-caption b{font-family:var(--night-serif);color:var(--night-ink);letter-spacing:.03em}
 #libraryGrid .archive-caption :is(small,span){color:var(--night-sub)}
-#libraryGrid .character .archive-caption small:before{box-shadow:0 0 5px color-mix(in srgb,var(--archive-color) 40%,transparent)}
+#libraryGrid .character .archive-caption small:before{box-shadow:0 0 6px color-mix(in srgb,var(--archive-color) 52%,transparent)}
 #libraryGrid .boss .archive-caption span{color:var(--night-blue)}
 
 /* 共鸣者档案 */
-#characterPage .character-breadcrumb{color:var(--night-sub)}
+#characterPage .character-breadcrumb{color:var(--night-sub);font-size:13px;gap:12px;margin-bottom:12px}
+#characterPage .character-breadcrumb:after{content:"";height:1px;flex:1;background:var(--archive-rule)}
 #characterPage #characterBack,#libraryDialog #libraryDialogClose{
-  color:var(--night-blue);border-color:var(--night-line);background:var(--night-panel)
+  color:var(--night-blue);border-color:var(--night-line);background:var(--night-panel);border-radius:4px
 }
 #characterPage .resonator-hero{
   --aura:color-mix(in srgb,var(--resonator-color) 35%,#2b3352);
@@ -97,10 +124,17 @@
 #characterPage .resonator-hero:after{background:linear-gradient(105deg,transparent 19%,#141728ad 49%,#1f253bf2)}
 #characterPage .resonator-art:before{background:radial-gradient(circle at 50% 58%,transparent 53%,#efc8886b 53.3%,transparent 53.7%)}
 #characterPage .resonator-art:after{background:linear-gradient(transparent,#15182788)}
-#characterPage .resonator-heading small,#characterPage .resonator-heading small:not(:empty){color:var(--night-blue)}
+#characterPage .resonator-heading small:not(:empty){color:var(--night-blue);margin:0 0 6px;display:block}
+#characterPage .resonator-heading h1{margin:0 0 6px;line-height:1.32}
 #characterPage .resonator-heading .resonator-stars,#libraryDialog .archive-detail-stars{color:#ffda95}
+#characterPage .resonator-meta{gap:0}
 #characterPage .resonator-heading .resonator-meta span{
-  color:var(--night-ink);background:var(--archive-glow);border-color:var(--night-line)
+  color:var(--night-ink);background:none;border:0;border-radius:0;padding:0 13px;
+  border-inline-start:1px solid #a6c1ff44;line-height:1.25
+}
+#characterPage .resonator-heading .resonator-meta .element-label{border:0;padding-left:0}
+#characterPage .resonator-meta .element-label:before{
+  box-shadow:0 0 8px color-mix(in srgb,var(--resonator-color) 60%,transparent)
 }
 body #characterPage .resonator-tabs{
   max-width:none;width:100%;gap:6px;padding:0 0 8px;background:none;
@@ -109,23 +143,27 @@ body #characterPage .resonator-tabs{
 #characterPage .resonator-tabs button{flex:0 1 142px;white-space:nowrap}
 #characterPage .resonator-tabs button[aria-pressed=true]:after{bottom:-9px}
 #characterPage .resonator-content{
-  background:linear-gradient(130deg,#202538ac,#22283c70);border-color:var(--night-line);border-radius:10px
+  padding:12px 0;background:none;border:0;border-radius:0
 }
 #characterPage :is(.resonator-overview,.resonator-skill-detail,.resonator-chain-section){background:none;min-width:0}
+#characterPage .resonator-section-heading{margin-bottom:14px}
 #characterPage .resonator-heading p:not(.resonator-stars),#characterPage .resonator-prose,
 #characterPage .chain-card p,#libraryDialog .weapon-lore,#libraryDialog .weapon-refinement p{color:#d5ddef}
 #characterPage .resonator-section-heading h2,#characterPage .chain-card h3,
 #libraryDialog #libraryDialogTitle,#libraryDialog .weapon-stat-heading h3{
   font-family:var(--night-serif);letter-spacing:.035em;color:var(--night-ink)
 }
-#characterPage .resonator-section-heading h2:before,#libraryDialog .weapon-stat-heading h3:before{
-  content:'✦';font-size:.72em;vertical-align:.12em;margin-right:.65em;color:var(--night-gold)
-}
 #characterPage :is(.resonator-source-note,.resonator-facts dt,.resonator-stat-grid small,.skill-multipliers dt,.skill-level-control,.resonator-empty),
 #libraryDialog :is(.resonator-source-note,.weapon-stat-list dt){color:var(--night-sub)}
-#characterPage .resonator-stat-grid>div,#libraryDialog .weapon-stat-list>div{
-  background:linear-gradient(115deg,#a6c1ff17,#a6c1ff05);border-radius:6px;border-left:2px solid #a6c1ff60
+#characterPage .resonator-stat-grid,#libraryDialog .weapon-stat-list{
+  gap:0;clip-path:var(--archive-cut);background:linear-gradient(112deg,#a6c1ff18,#a6c1ff0a);
+  border-block:1px solid var(--night-line)
 }
+#characterPage .resonator-stat-grid>div,#libraryDialog .weapon-stat-list>div{
+  background:none;border-radius:0;margin:0;text-align:center
+}
+#characterPage .resonator-stat-grid>div+div{border-left:1px solid var(--night-line)}
+#libraryDialog .weapon-stat-list>div+div{border-top:1px solid var(--night-line)}
 #characterPage .resonator-stat-grid b,#libraryDialog .weapon-stat-list dd{
   color:var(--night-blue);font-family:var(--night-num);font-style:italic;letter-spacing:-.02em
 }
@@ -135,13 +173,14 @@ body #characterPage .resonator-tabs{
 #characterPage .skill-multipliers summary{color:var(--night-blue)}
 #characterPage :is(.skill-level-control output,.resonator-section-heading>div>span),
 #libraryDialog .weapon-stat-heading span{color:var(--night-gold)}
+#characterPage .resonator-section-heading .skill-level-control{color:var(--night-sub)}
 #characterPage .skill-level-control input{accent-color:var(--night-blue)}
 #characterPage .chain-steps,#libraryDialog .refinement-steps{
-  background:var(--night-deep);border:1px solid var(--night-line);border-radius:9px
+  background:var(--archive-glass);border:0;border-block:1px solid var(--night-line);border-radius:0;padding:3px;gap:3px
 }
 #characterPage :is(.chain-steps,.resonator-section-heading,.resonator-skill-nav) button,
 #libraryDialog :is(.refinement-steps,.weapon-stat-heading) button{
-  border-color:var(--night-line);background:var(--archive-glass);border-radius:6px;color:var(--night-sub)
+  border-color:var(--night-line);background:var(--archive-glass);border-radius:3px;color:var(--night-sub)
 }
 #characterPage .chain-steps button,#libraryDialog .refinement-steps button{
   font:700 16px var(--night-num);background:none;border-color:transparent
@@ -149,23 +188,37 @@ body #characterPage .resonator-tabs{
 #characterPage button[aria-pressed=true],#libraryDialog button[aria-pressed=true]{
   background:var(--night-blue);color:var(--night-deep);border-color:var(--night-blue);box-shadow:none
 }
-#characterPage .resonator-skill-nav button b{color:var(--night-ink);font-family:var(--night-serif)}
+#characterPage .resonator-skill-nav{gap:0}
+#characterPage .resonator-skill-nav button{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 11px;
+  padding:11px 12px;border:0;border-bottom:1px solid var(--night-line);border-radius:0;background:none
+}
+#characterPage .resonator-skill-nav button span{
+  grid-row:1/3;color:var(--night-sub);font:italic 650 18px/1 var(--night-num)
+}
+#characterPage .resonator-skill-nav button[aria-pressed=true]{color:var(--night-blue)}
+#characterPage .resonator-skill-nav button[aria-pressed=true] span{color:var(--night-blue)}
+#characterPage .resonator-skill-nav button small{margin:0}
+#characterPage .resonator-skill-nav button b{color:var(--night-ink);font-family:var(--night-serif);overflow-wrap:anywhere}
 #characterPage .resonator-skill-nav button[aria-pressed=true]{
   background:linear-gradient(105deg,#a6c1ff29,#a6c1ff09);box-shadow:inset 2px 0 var(--night-gold);border-color:#a6c1ff33
 }
 #characterPage .resonator-skill-nav button[aria-pressed=true] small{color:var(--night-gold)}
-#characterPage .chain-card{border:1px solid var(--night-line);background:var(--archive-glass);border-radius:8px}
-#characterPage .chain-card small{color:var(--night-sub)}
-#characterPage .chain-number{font:italic 700 24px var(--night-num);color:var(--night-sub);background:none}
-#characterPage .chain-card.unlocked{background:linear-gradient(112deg,#ebc47f12,#a6c1ff05);border-color:#efc88875}
-#characterPage .chain-card.unlocked :is(.chain-number,small){background:none;color:var(--night-gold)}
+#characterPage .chain-grid{gap:0 24px;margin-top:18px}
+#characterPage .chain-card{border:0;border-top:1px solid var(--night-line);background:none;border-radius:0;overflow-wrap:anywhere}
+#characterPage .chain-number{font:italic 700 24px var(--night-num);color:var(--night-sub);background:none;flex:none}
+#characterPage .chain-card.unlocked{background:linear-gradient(112deg,#ebc47f10,transparent);border-color:#efc88885}
+#characterPage .chain-card.unlocked :is(.chain-number,h3){background:none;color:var(--night-gold)}
 
 /* 武器档案 */
 #libraryDialog{background:#0a0c18ad;backdrop-filter:blur(10px)}
 #libraryDialog>section{
-  background:var(--night-panel);border:1px solid var(--night-line);box-shadow:0 20px 56px #0709168c;
-  border-radius:14px;scrollbar-color:#47506d transparent
+  background:var(--archive-rule) top/100% 1px no-repeat,linear-gradient(133deg,#262d43,var(--night-bg));
+  border:1px solid var(--night-line);border-top:none;box-shadow:0 20px 56px #0709168c;
+  border-radius:5px;scrollbar-color:#47506d transparent;overflow:hidden;display:grid
 }
+#libraryDialog #libraryDialogBody{overflow:auto;min-height:0;max-height:calc(100dvh - 42px);overscroll-behavior:contain}
+#libraryDialog #libraryDialogClose{width:38px;height:38px;right:12px;top:12px;background:#151a2ae6}
 #libraryDialog .archive-detail-art{
   position:relative;isolation:isolate;overflow:hidden;
   background:radial-gradient(ellipse at 50% 43%,#5c5c74,#242c43 53%,var(--night-deep))
@@ -174,12 +227,29 @@ body #characterPage .resonator-tabs{
   content:'';position:absolute;z-index:-1;width:86%;aspect-ratio:1;border-radius:50%;
   border:1px solid #efc88848;box-shadow:0 0 0 8px #efc8880a
 }
-#libraryDialog .archive-detail-art span{color:var(--night-ink);background:#14192acc;border-color:var(--night-line)}
-#libraryDialog .archive-detail-copy{background:none}
-#libraryDialog .weapon-refinement h4{font-family:var(--night-serif);color:var(--night-gold)}
+#libraryDialog .archive-detail-art span{color:var(--night-ink);background:#14192acc;border-color:var(--night-line);border-radius:3px}
+#libraryDialog .archive-detail-copy{background:none;padding:30px 24px 24px;overflow-wrap:anywhere}
+#libraryDialog .archive-detail-copy h2{margin:0 32px 0 0;line-height:1.35}
+#libraryDialog .archive-detail-stars{margin:6px 0}
+#libraryDialog .weapon-lore{color:var(--night-sub);font-size:14px;line-height:1.7;margin:8px 0 16px}
+#libraryDialog .weapon-stat-heading{margin:16px 0 9px}
+#libraryDialog .weapon-refinement h4{font:700 17px/1.5 var(--night-serif);color:var(--night-gold);margin:14px 0 5px}
+#libraryDialog .weapon-refinement p{margin:0 0 14px;line-height:1.75}
 #libraryDialog .weapon-stat-heading h3{white-space:nowrap}
 #libraryDialog .weapon-stat-heading>div{display:flex;flex-wrap:wrap;gap:4px}
 #libraryDialog .weapon-stat-heading button+button{margin-left:0}
+
+@media(prefers-reduced-motion:no-preference){
+  #libraryPage .library-tabs button[aria-pressed=true]:after,
+  #characterPage .resonator-tabs button[aria-pressed=true]:after{
+    animation:archive-underline .2s ease-out
+  }
+  @keyframes archive-underline{from{transform:scaleX(.35);opacity:.5}}
+  #characterPage .resonator-skill-nav button,
+  #characterPage [data-chain-level],#libraryDialog [data-weapon-level]{
+    transition:background-color .18s,color .18s,box-shadow .18s
+  }
+}
 
 @media(hover:hover){
   #libraryPage :is(.archive-filter-chips,.library-tabs) button[aria-pressed=false]:hover,
@@ -187,29 +257,57 @@ body #characterPage .resonator-tabs{
   #characterPage #characterBack:hover,#libraryDialog #libraryDialogClose:hover,#libraryPage #libraryReset:enabled:hover{
     background:var(--archive-glow);color:var(--night-ink)
   }
-  #libraryGrid .archive-card:hover{
-    transform:translateY(-3px);box-shadow:0 9px 20px #080c1e52;
-    border-color:color-mix(in srgb,var(--archive-color) 62%,var(--night-ink))
-  }
+  #libraryGrid .archive-card:hover{transform:translateY(-3px);box-shadow:none}
+  #libraryGrid .archive-card:hover:after{background:var(--night-gold)}
   #libraryGrid .archive-card:hover b{color:var(--night-gold)}
 }
+@media(min-width:768px){
+  #libraryPage #libraryRarity{border-left:1px solid var(--night-line);padding-left:12px}
+}
 @media(max-width:899px){
-  #libraryDialog .archive-detail-art:before{width:206px}
+  #libraryDialog #libraryDialogBody{grid-auto-rows:max-content}
+  #libraryDialog .archive-detail-art{padding:8px 12px}
+  #libraryDialog .archive-detail-art img{max-height:clamp(110px,17dvh,148px)}
+  #libraryDialog .archive-detail-art:before{width:clamp(148px,21dvh,176px)}
+  #libraryDialog .archive-detail-copy{padding:16px}
+  #libraryDialog .archive-detail-copy h2{font-size:22px;margin:0}
+  #libraryDialog .weapon-lore{margin-bottom:10px}
+  #libraryDialog .weapon-stat-heading{margin-top:10px}
 }
 @media(max-width:767px){
-  #libraryPage .library-toolbar{margin-top:2px}
+  #libraryPage .archive-banner{padding:14px 16px;min-height:122px}
+  #libraryPage .archive-banner h1{margin-bottom:12px;font-size:25px}
+  #libraryPage .banner-art{width:min(54%,285px)}
+  #libraryPage .banner-art img:last-child{top:0;transform:translateY(-13%)}
+  #libraryPage .library-toolbar{margin-top:2px;gap:6px;padding-block:5px 8px}
   #libraryPage .library-filter-row{padding-bottom:4px}
+  #libraryPage .library-tabs button,#characterPage .resonator-tabs button{font-size:15px}
   #libraryPage .library-tabs button[aria-pressed=true]:after{bottom:0;inset-inline:22%}
-  #libraryPage .archive-filter-chips button{border-radius:6px}
-  #libraryGrid .archive-card{border-radius:7px}
+  #libraryPage #libraryFilter button:first-child[aria-pressed=true]:before{display:none}
+  #libraryGrid .archive-card.boss{border-radius:7px}
+  #libraryPage #libraryFilter button,#libraryPage #libraryRarity button{min-height:40px;padding-block:4px}
+  #libraryPage #libraryResultsCount,#libraryPage #libraryReset{font-size:12px}
+  #libraryPage #libraryRarity button{flex:1 0 auto;white-space:nowrap}
   #libraryGrid .archive-caption b{letter-spacing:0}
   #libraryPage .archive-banner:after{background:linear-gradient(90deg,#121625a1,transparent 72%)}
   #characterPage .resonator-tabs button{flex:1;padding-inline:1px}
 }
 @media(max-width:660px){
+  #characterPage .character-breadcrumb{margin-bottom:8px}
   #characterPage .resonator-hero{background:radial-gradient(ellipse at 50% 22%,var(--aura),transparent 64%),var(--night-deep)}
   #characterPage .resonator-hero:after{background:linear-gradient(transparent 125px,#1c2134f5 65%)}
-  #characterPage .resonator-content{padding:12px}
+  #characterPage .resonator-art:after{inset:70% 0 0;background:linear-gradient(transparent,#1c2134)}
+  #characterPage .resonator-heading .resonator-stars{margin:0 0 0 8px;white-space:nowrap}
+  #characterPage .resonator-heading h1{font-size:clamp(22px,6.6vw,28px)}
+  #characterPage .resonator-heading{padding:0 15px 16px}
+  #characterPage .resonator-heading p:last-child{margin-top:10px}
+  #characterPage .resonator-tabs{margin:6px 0 10px}
+  #characterPage .resonator-content{padding:0}
+  #characterPage .resonator-skill-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+  #characterPage .resonator-skill-nav{display:flex;flex-flow:row nowrap;min-width:0;overflow-x:auto;gap:4px;scrollbar-width:thin;overscroll-behavior-x:contain}
+  #characterPage .resonator-skill-nav button{flex:none;max-width:90%;padding:9px 12px;display:block;white-space:normal}
+  #characterPage .resonator-skill-nav button span{display:none}
+  #characterPage .resonator-skill-nav button:focus-visible{outline-offset:-2px}
   #characterPage .resonator-section-heading{gap:8px}
   #characterPage .resonator-stat-grid>div{padding-inline:8px}
   #characterPage .chain-number{flex-basis:21px;font-size:21px}
