@@ -1,0 +1,192 @@
+/* 两侧等宽，给独立定位的全局导航保留中间区域。 */
+body.halo-mode .season-header {
+  --edge:2.7%;--nav-space:370px;
+  display:grid;grid-template-columns:minmax(0,1fr) var(--nav-space) minmax(0,1fr);
+  height:72px;padding:0 var(--edge);gap:0;isolation:isolate;border:0;white-space:nowrap;
+  background:radial-gradient(ellipse 355px 88px at 78% 78%,#38486d45,transparent),
+    linear-gradient(110deg,#1e273a,#161a2c 35%,#1a2136 74%,#171c2e)
+}
+.season-header::before,.season-header::after {
+  position:absolute;content:"";pointer-events:none;inset:0;
+  background:radial-gradient(#bdcffa20 0 1px,transparent 1.2px) center/38px 26px;z-index:-1
+}
+.season-header::after {
+  inset:auto var(--edge) 0;height:1px;z-index:0;
+  background:linear-gradient(90deg,#efcf938c,#eac89132 25%,#c8d1fa27 67%,#eed19a6b)
+}
+.season-start,.season-end {display:flex;align-items:center;min-width:0;height:100%}
+.season-end {grid-column:3;justify-content:flex-end;gap:26px}
+.season-header .brand {gap:12px;flex:none;width:auto;justify-self:start}
+.season-header .brand .mark.matrix-mark {width:39px;height:39px}
+.season-header .brand-title {display:grid;grid-template-columns:auto auto;align-items:center;gap:5px 11px}
+.brand-title strong {grid-column:1/-1;font:700 23px/1.06 var(--night-serif);letter-spacing:.18em;color:var(--night-ink)}
+.brand-title span {font:500 12px/1.2 var(--font-body);letter-spacing:.12em;color:#c4cde0}
+.season-header #verHint {
+  margin:0;padding-left:10px;border-left:1px solid #aebdd45e;
+  color:var(--night-sub);font:500 11px/1.1 var(--font-body);letter-spacing:.03em
+}
+
+/* 图鉴、个人中心等页面保留原有的全局方案菜单，不显示编排专属入口。 */
+body[data-workspace=planner] #haloPeriod:not([hidden]) {
+  position:relative;isolation:isolate;flex:1;min-width:0;height:100%;display:flex;align-items:center;
+  gap:12px;margin-left:22px;padding:0 8px 0 36px;overflow:hidden;text-shadow:0 1px 9px #131423;
+  clip-path:polygon(24px 0,100% 0,100% 100%,0 100%);
+  mask-image:linear-gradient(90deg,#000 84%,transparent);
+  background:linear-gradient(110deg,#99745187,#97764a1a 26%,#1b34502e 48%,transparent 92%)
+}
+body:not([data-workspace=planner]) :is(#haloPeriod,.season-end .quick-links) {display:none}
+#haloPeriod::before {
+  content:"";position:absolute;left:11px;top:-6px;bottom:-6px;width:2px;transform:skewX(-18.4deg);
+  background:linear-gradient(#ad8855,#fff0bb,#e6c790);box-shadow:6px 0 0 #f5dc9a4d
+}
+#haloPeriod::after {
+  position:absolute;content:"";inset:0;z-index:-1;
+  background:radial-gradient(circle at 42% 25%,#ffdc9a 1px,transparent 1.7px),
+    radial-gradient(circle at 78% 72%,#ffdc9a 1px,transparent 2px),
+    linear-gradient(109deg,transparent 71%,#b0d3ff29 71% 71.15%,transparent 71.15% 73%,#b0d3ff14 73% 79%,transparent 79%);
+  mask-image:linear-gradient(90deg,#000 70%,transparent)
+}
+#haloPeriod .season-art {
+  position:absolute;z-index:-2;top:50%;left:calc(50% + 62px);transform:translate(-50%,-28.5%);
+  width:clamp(570px,240%,1420px);max-width:none;height:auto;opacity:.86;filter:saturate(.83);pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent 31%,black 45% 53%,transparent 64%)
+}
+.season-tag {font:italic 700 34px/1 var(--night-num);color:#ffdda4;letter-spacing:-.05em}
+.season-caption {min-width:0;display:grid;gap:3px;text-shadow:0 1px 3px #101320,0 0 8px #101320}
+.season-caption small {font:500 11px/1.3 var(--font-body);letter-spacing:.35em;color:#e9c992}
+.season-caption strong {color:#ffefcf;font:700 20px/1.15 var(--night-serif);letter-spacing:.14em}
+.season-caption :is(small,strong) {overflow:hidden;text-overflow:ellipsis}
+#haloPeriod :empty:not(img) {display:none}
+
+.season-end .quick-links {display:flex;align-items:center;gap:30px}
+.season-end .quick-links::after {
+  content:"";height:24px;width:1px;transform:skewX(-16deg);
+  margin-right:4px;background:#e1cc9985;box-shadow:4px 0 0 #e1cc9933
+}
+.season-end .quick-links button {
+  display:flex;align-items:center;gap:9px;padding:0;min-height:44px;border:0;background:none;
+  color:#e4e8f4;font:500 15px/1.4 var(--font-body)
+}
+.season-end .quick-links button:is(:hover,:focus-visible) {color:var(--night-gold)}
+.season-end .quick-links svg {
+  width:20px;height:20px;stroke:var(--night-gold);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round
+}
+.season-header .hbtns {flex:none;gap:10px}
+.season-header #planMenu summary {font-weight:600;font-size:13.5px;color:#e7ecf7}
+body.halo-mode .season-header #btnPoster {
+  position:relative;gap:8px;min-height:38px;padding:0 19px;border-radius:0;
+  color:#30283a;font:700 14px/1.5 var(--font-body);
+  background:linear-gradient(114deg,#d4a868,#f5dba7 23%,#fff0ca 56%,#eac287);
+  clip-path:polygon(0 9px,9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)
+}
+.season-header #btnPoster::before {
+  content:"";position:absolute;inset:3px;border:1px solid #8e632951;pointer-events:none;
+  clip-path:polygon(0 8px,8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)
+}
+body.halo-mode .season-header #btnPoster:hover {background:#ffe7bd}
+body.halo-mode .season-header #btnPoster:focus-visible {outline:2px solid #43304a;outline-offset:-5px}
+
+/* 左侧模式标题不再参与路线居中计算，窄屏只收短轨道装饰。 */
+#haloStudio .mode-title {
+  display:flex;align-items:center;gap:13px;min-width:0;margin:0;overflow:hidden;white-space:nowrap;
+  color:#f4d69e;font:700 clamp(18px,1.8cqw,25px)/1.2 var(--night-serif);letter-spacing:.17em;
+  text-shadow:0 1px 10px #ffcc7315;mask-image:linear-gradient(90deg,black 85%,transparent)
+}
+#haloStudio .mode-title svg {width:264px;height:60px;flex:none;opacity:.9}
+@container orbit (min-width:706px) {
+  #haloStudio .apphead {display:grid;grid-template-columns:minmax(0,1fr) min(42cqw,590px) minmax(0,1fr)}
+  #haloStudio #haloRoute {width:100%;justify-self:center}
+  #haloStudio .apphead .total {justify-self:end}
+}
+@container orbit (max-width:945px) {
+  #haloStudio .mode-title {gap:6px;letter-spacing:.11em}
+  #haloStudio .mode-title svg {width:192px;height:44px}
+}
+@media (min-width:768px) {
+  #workspaceNav {top:13px}
+  #workspaceNavShow {top:16px}
+  #workspaceNav.collapsed {translate:0 -145%}
+  #haloStudio {min-height:calc(100dvh - 72px)}
+}
+@media (max-width:1479px) {
+  body.halo-mode .season-header {--nav-space:350px}
+  .season-end {gap:15px}
+  .season-end .quick-links {gap:17px}
+  .season-end .quick-links button {font-size:14px;gap:6px}
+  .season-end .quick-links svg {width:18px;height:18px}
+  body.halo-mode .season-header #btnPoster {padding-inline:13px}
+}
+@media (min-width:1340px) and (max-width:1479px) {
+  #haloPeriod .season-art {left:calc(50% + 78px)}
+  body[data-workspace=planner] #haloPeriod:not([hidden]) {gap:9px;padding-left:30px}
+  .season-tag {font-size:30px}
+  .season-caption strong {font-size:18px;letter-spacing:.1em}
+}
+@media (max-width:1339px) {
+  .season-header .brand {gap:9px}
+  .season-header .brand .mark.matrix-mark {width:34px;height:34px}
+  .brand-title strong {font-size:21px}
+  .season-header #verHint {display:none}
+  .brand-title span {letter-spacing:.42em}
+  body[data-workspace=planner] #haloPeriod:not([hidden]) {gap:8px;margin-left:12px;padding-left:28px}
+  .season-tag {font-size:28px}
+  .season-caption strong {font-size:17px;letter-spacing:.07em}
+  .season-caption small {letter-spacing:.18em}
+  .season-end {gap:10px}
+  .season-end .quick-links {gap:12px}
+  .season-end .quick-links button {font-size:13px;gap:5px}
+  .season-header .hbtns {gap:7px}
+  .season-header #planMenu summary {padding:0 9px;gap:5px;font-size:13px}
+  body.halo-mode .season-header #btnPoster {padding-inline:11px;gap:5px;font-size:13px}
+}
+@media (min-width:1060px) and (max-width:1199px) {
+  body.halo-mode .season-header {--nav-space:302px}
+  .season-end .quick-links svg {display:none}
+  #haloPeriod .season-art {left:calc(50% + 65px)}
+}
+@media (min-width:768px) and (max-width:1059px) {
+  body.halo-mode .season-header {--nav-space:300px;height:56px}
+  body.halo-mode[data-workspace=planner] .season-header {grid-template-columns:1fr auto;grid-template-rows:56px 52px;height:108px}
+  body[data-workspace=planner] :is(.season-start,.season-end) {display:contents}
+  .season-header .hbtns {grid-row:1;grid-column:2;justify-self:end}
+  body[data-workspace=planner] #haloPeriod:not([hidden]) {grid-row:2;margin:0;max-width:475px}
+  .season-end .quick-links {grid-column:2;justify-self:end;gap:22px}
+  .season-end .quick-links::after {display:none}
+  #workspaceNav {top:5px}
+  #workspaceNavShow {top:7px}
+  #haloStudio {min-height:calc(100dvh - 108px)}
+}
+@media (max-width:767px) {
+  body.halo-mode .season-header {--edge:3.5%;height:56px;grid-template-columns:1fr auto}
+  body.halo-mode[data-workspace=planner] .season-header {height:auto;grid-template-columns:1fr;grid-template-rows:56px 48px}
+  .season-end {grid-column:auto;justify-content:space-between}
+  .season-end .quick-links::after {display:none}
+  #haloPeriod .season-art {left:72%;width:clamp(490px,228%,920px)}
+  .season-caption strong {font-size:16px}
+  .season-header .brand .mark.matrix-mark {width:29px;height:29px}
+  .brand-title strong {font-size:18px}
+  .brand-title span {font-size:11px;letter-spacing:.32em}
+  .season-header .brand {gap:6px}
+  .season-end .quick-links {gap:clamp(11px,4vw,25px)}
+  .season-header #planMenu>div {right:-44px}
+  #haloStudio {min-height:calc(100dvh - 104px)}
+}
+@media (max-width:414px) {
+  .season-end .quick-links {gap:10px}
+  .season-end .quick-links button {gap:3px;font-size:12px}
+  .season-end .quick-links svg {width:15px;height:15px}
+  .season-header #planMenu summary {padding:0 7px;gap:3px}
+  body.halo-mode .season-header #btnPoster {padding-inline:9px;gap:4px}
+  .season-tag {font-size:24px}
+  body[data-workspace=planner] #haloPeriod:not([hidden]) {padding-left:21px;margin-left:5px}
+  #haloPeriod .season-art {left:78%;width:440px}
+}
+@media (max-width:365px) {
+  .season-end .quick-links svg {display:none}
+  .season-header #planMenu summary {padding-inline:9px}
+  .season-caption strong {font-size:14px}
+  #haloPeriod .season-art {left:82%;width:390px}
+}
+@media (pointer:coarse) {
+  body.halo-mode .season-header #btnPoster {min-height:44px}
+}

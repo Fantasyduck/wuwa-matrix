@@ -145,21 +145,63 @@
   #haloStudio .hb-share i{width:6px;height:6px}
   #haloStudio .hb-parts{column-gap:4px}
 }
-#haloStudio #haloRoute{position:relative;flex:1;max-width:370px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0 6px;min-width:0;isolation:isolate}
-#haloStudio #haloRoute:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;z-index:-1;background:linear-gradient(90deg,transparent,var(--gold) 13%,var(--gold) 87%,transparent);opacity:.76}
-#haloStudio .hb-node{position:relative;flex:1;max-width:58px;min-width:0;min-height:51px;isolation:isolate}
-#haloStudio .hb-disc{position:relative;display:grid;place-items:center;width:clamp(33px,4.1cqw,43px);aspect-ratio:1;border-radius:50%;isolation:isolate;transition:transform .25s var(--ease);background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 29%,var(--page)),var(--page) 84%);box-shadow:0 0 0 2px var(--page),0 0 0 3px var(--line)}
+/* 一条连续的轮次路线。每个头像、刻度和标注共享同一点击区。 */
+#haloStudio #haloRoute{
+  --disc:clamp(32px,3.2cqw,38px);
+  display:flex;align-items:center;flex:1;max-width:clamp(420px,39cqw,590px);min-width:0
+}
+#haloStudio #haloRoute .hb-node{
+  position:relative;flex:1;flex-direction:column;gap:0;min-width:0;
+  padding:3px 0 0;isolation:isolate;color:var(--sub);--accent:#7584a4
+}
+#haloStudio .hb-disc{
+  position:relative;display:grid;place-items:center;width:var(--disc);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 35%,var(--page)),var(--page) 86%);
+  box-shadow:0 0 0 1px var(--page),0 0 0 2px var(--accent)
+}
 #haloStudio .hb-disc .hb-monster{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:50%;overflow:hidden}
 #haloStudio .hb-disc svg.hb-monster{width:90%;height:90%;top:5%;left:5%}
-#haloStudio .hb-disc .hb-sweep{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);color:var(--gold);z-index:-1}
-#haloStudio .hb-node .hb-done{width:14px;height:14px;position:absolute;right:-2px;bottom:-2px;display:grid;place-items:center;color:var(--mint);background:var(--page);border-radius:50%;box-shadow:0 0 0 1px var(--page)}
-#haloStudio .hb-node .hb-done svg{width:13px;height:13px}
-#haloStudio .hb-node.hb-live .hb-disc{box-shadow:0 0 12px color-mix(in srgb,var(--gold) 35%,transparent),0 0 0 2px var(--page),0 0 0 3px var(--gold)}
-#haloStudio .hb-node.hb-live .hb-disc:after{content:"";position:absolute;bottom:-7px;width:7px;height:7px;rotate:45deg;background:var(--trim);border:1.5px solid var(--page)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  #haloStudio .hb-node:hover .hb-disc{transform:translateY(-3px) scale(1.07)}
+#haloStudio .hb-node:not(.hb-live,.hb-cleared) .hb-monster{opacity:.64;filter:saturate(.6)}
+#haloStudio #haloRoute .hb-cleared{--accent:#c9ac7d;color:#dce3f5}
+#haloStudio .hb-node .hb-done{
+  width:14px;height:14px;position:absolute;right:-4px;bottom:-1px;display:grid;place-items:center;
+  color:var(--mint);background:#13202d;border-radius:50%;box-shadow:0 0 0 1px #385058
 }
-#haloStudio .hb-node-divider{pointer-events:none;width:6px;flex:none;aspect-ratio:1;rotate:45deg;background:var(--gold);box-shadow:0 0 0 2px var(--page)}
+#haloStudio .hb-node .hb-done svg{width:12px;height:12px;stroke-width:2.8}
+#haloStudio #haloRoute .hb-live{--accent:#ffda93;color:#ffe0a9}
+#haloStudio .hb-live .hb-disc{
+  box-shadow:0 0 0 1px #201d27,0 0 0 2px var(--accent),0 0 14px #ffce7360
+}
+#haloStudio .hb-live .hb-disc:before{
+  content:"";position:absolute;inset:-5px;border:1px solid #ffe1a3b3;border-radius:50%;
+  mask-image:conic-gradient(transparent 0 15%,black 15% 35%,transparent 35% 65%,black 65% 85%,transparent 85%)
+}
+#haloStudio .hb-step{
+  position:relative;display:block;width:calc(100% - 4px);height:4px;margin:8px 0 4px;
+  transform:skewX(-24deg);background:linear-gradient(90deg,#8894b350,#a8b4d552)
+}
+#haloStudio .hb-step i{
+  position:relative;display:block;height:100%;background:linear-gradient(90deg,#d1ab71,#ffda96);
+  box-shadow:0 0 8px #ffc46a35
+}
+#haloStudio .hb-live .hb-step i{background:linear-gradient(90deg,#ecc27e,#fff0c9)}
+#haloStudio .hb-live .hb-step i:after{
+  content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;box-sizing:border-box;
+  transform:translateY(-50%) skewX(24deg) rotate(45deg);background:#fff0c9;
+  border:1px solid #be8c44;box-shadow:0 0 0 1px #322e32,0 0 8px #ffce7b91
+}
+#haloStudio .hb-caption{
+  font:500 12px/16px var(--font-body);font-variant-numeric:tabular-nums;white-space:nowrap;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis
+}
+#haloStudio .hb-live .hb-caption{font-weight:700}
+#haloStudio .hb-node:is(:hover,:focus-visible) .hb-caption{color:#fff2d7}
+#haloStudio .hb-node:is(:hover,:focus-visible) .hb-disc .hb-monster{filter:none;opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  #haloStudio .hb-disc{transition:transform .25s var(--ease)}
+  #haloStudio .hb-disc .hb-monster{transition:opacity .24s,filter .24s}
+  #haloStudio .hb-node:is(:hover,:focus-visible) .hb-disc{transform:translateY(-2px) scale(1.04)}
+}
 #haloStudio #haloProgress{margin:14px 2px 0 15px;position:relative}
 #haloStudio .hb-round-summary{margin-top:7px;height:4px}
 #haloStudio .hb-round-summary i{transition:width var(--dur) var(--ease)}
@@ -184,8 +226,8 @@
 #haloStudio .hb-last-foe .hb-readout{white-space:nowrap;color:var(--sub)}
 #haloStudio #haloMobileProgress{display:none}
 @container orbit (max-width:840px){
-  #haloStudio #haloRoute{max-width:312px}
-  #haloStudio .hb-node-divider{width:4px}
+  #haloStudio #haloRoute{max-width:360px}
+  #haloStudio .hb-caption{font-size:11px}
   #haloStudio #haloProgress{margin:13px 0 0 7px}
   #haloStudio .hb-last-foe{grid-template-columns:48px 1fr auto;gap:6px;margin-top:9px}
   #haloStudio .hb-last-foe .hb-icon{width:12px}
@@ -193,10 +235,8 @@
   #haloStudio .hb-last-foe .hb-label small{white-space:nowrap;font-size:10px}
 }
 @container orbit (max-width:705px){
-  #haloStudio #haloRoute{grid-column:1/-1;grid-row:2;width:100%;gap:2px;max-width:420px;margin:auto;padding:0 2px}
-  #haloStudio .hb-node{min-height:43px}
-  #haloStudio .hb-node .hb-disc{width:32px}
-  #haloStudio .hb-node-divider{width:4px}
+  #haloStudio #haloRoute{grid-column:1/-1;grid-row:2;width:100%;max-width:465px;margin:auto}
+  #haloStudio .hb-step{margin:7px 0 3px}
   #haloStudio .hb-node .hb-done{width:12px;height:12px}
   #haloStudio .hb-node .hb-done svg{width:11px;height:11px}
   #haloStudio #haloMobileProgress{display:flex;align-items:center;min-height:34px;justify-content:center;gap:6px;color:var(--sub);font-size:11px;white-space:nowrap}
@@ -204,6 +244,7 @@
 }
 @container orbit (max-width:390px){
   #haloStudio #haloMobileProgress{gap:3px}
+  #haloStudio .hb-caption{letter-spacing:-.03em}
 }
 
 #haloStudio .hb-line h3{margin:0}

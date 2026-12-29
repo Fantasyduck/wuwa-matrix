@@ -7,30 +7,47 @@
   --night-serif:"Songti SC","STSong","SimSun",serif;
   --night-num:"Bahnschrift","DIN Alternate","Arial",sans-serif;
   --night-rule:linear-gradient(90deg,var(--night-gold) 0 4%,var(--night-line) 10% 82%,var(--night-gold));
-  --night-wash:radial-gradient(ellipse at 0 5%,#dfbd8a19,transparent 38%),radial-gradient(ellipse at 85% 58%,#a6c1ff17,transparent 64%),var(--night-bg);
+  --night-wash:var(--night-bg) url("../assets/ui/shore-lines.svg") center / 100% 100% no-repeat;
   --night-star:polygon(50% 0,64% 38%,100% 50%,64% 62%,50% 100%,36% 62%,0 50%,36% 38%);
   --night-cut:polygon(0 14px,14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
   background:var(--night-bg);scrollbar-color:#48516a #171a28
 }
-body.halo-mode{background:var(--night-wash) fixed;color:var(--night-ink);min-height:100dvh}
-body.halo-mode:before,body.halo-mode:after{display:none}
-body.halo-mode header{background:#151825fa;border-bottom:1px solid #dec48c32;box-shadow:none}
+body.halo-mode{background:var(--night-bg);isolation:isolate;color:var(--night-ink);min-height:100dvh}
+body.halo-mode:before{content:"";position:fixed;z-index:-1;inset:0;display:block;pointer-events:none;background:var(--night-wash)}
+body.halo-mode:after{display:none}
+body.halo-mode header{background:linear-gradient(105deg,#151b2bee,#111623eb 49%,#181d2bee);border-bottom:1px solid #dec48c32;box-shadow:none}
 body.halo-mode header .brand{font-family:var(--night-serif)}
 body.halo-mode header .brand small{font-family:var(--font-body)}
 body.halo-mode header .mode-only{color:var(--night-gold)}
-body.halo-mode header #btnPoster{background:#f5d7a4;color:#272135;border-color:#efcf95}
+body.halo-mode header #btnPoster{background:linear-gradient(118deg,#efd0a0,#f9e5c1 47%,#ecc98e);color:#272135;border-color:#efcf95}
 body.halo-mode header #btnPoster:hover{background:#ffe7c3}
-body.halo-mode #workspaceNav,body.halo-mode #workspaceNavShow{background:#202537f5;border-color:#dae2ff29;box-shadow:none;color:var(--night-ink);border-radius:6px}
+body.halo-mode #workspaceNav,body.halo-mode #workspaceNavShow{
+  background:linear-gradient(125deg,#202a3aee,#191f31f5);border-color:#aac5f432;
+  box-shadow:0 5px 18px #08132724;color:var(--night-ink);border-radius:4px
+}
+@media(min-width:768px){
+  body.halo-mode #workspaceNav{background:none;backdrop-filter:none;box-shadow:none;border-color:transparent}
+}
+body.halo-mode #workspaceNav [data-workspace]{position:relative}
+body.halo-mode #workspaceNav [data-workspace]:after{
+  content:"";position:absolute;bottom:0;left:8%;right:8%;height:2px;transform:scaleX(0);
+  background:linear-gradient(90deg,transparent,#ffda97 27% 73%,transparent)
+}
+body.halo-mode #workspaceNav [aria-current=page]:after{transform:scaleX(1)}
+body.halo-mode #workspaceNav [aria-current=page] .ui-icon{color:var(--night-gold)}
 body.halo-mode #workspaceNav button{color:#bbc6df;border-radius:3px}
 body.halo-mode header :is(#planMenu summary,#btnPoster){border-radius:4px}
 body.halo-mode #workspaceNav button:focus-visible,body.halo-mode header :focus-visible{outline-color:var(--night-gold)}
 @media(prefers-reduced-motion:no-preference){
+  body.halo-mode #workspaceNav [data-workspace]:after{transition:transform .25s ease-out}
   body.halo-mode #workspaceNav button{transition:background-color .2s,color .2s,transform .18s}
   body.halo-mode #workspaceNav button[aria-current=page] svg{animation:nav-arrive .27s ease-out}
   @keyframes nav-arrive{from{opacity:.5;translate:0 2px}}
 }
-body.halo-mode #workspaceNav button[aria-current=page]{box-shadow:inset 0 1px #d7e6ff80;background:#afc7ff;color:#11182c}
-body.halo-mode #workspaceNav button:not([aria-current]):hover{color:#f3d9a9;background:#37415a}
+body.halo-mode #workspaceNav button[aria-current=page]{
+  box-shadow:none;background:linear-gradient(0deg,#efc88818,transparent);color:#fff1cf
+}
+body.halo-mode #workspaceNav button:not([aria-current]):hover{color:#f3d9a9;background:#adc4ff0c}
 body.halo-mode :focus-visible{outline:2px solid var(--night-blue);outline-offset:3px}
 body.halo-mode :is(select,input){color-scheme:dark}
 body.halo-mode #planMenu>div{background:#22283c;border-color:#393f55;box-shadow:0 12px 38px #050a1d80}
@@ -88,7 +105,11 @@ body.halo-mode ::selection{background:#5574aa;color:white}
 /* 立绘保留原图比例，背景低对比，避免缩略图的硬边。 */
 #bossAtlas .atlas-boss:before{background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #bossAtlas .atlas-backdrop{background:#171c2c}
-#bossAtlas .atlas-backdrop img{opacity:.22;filter:blur(12px) saturate(.82)}
+#bossAtlas .atlas-backdrop img{opacity:.34;filter:blur(9px) saturate(.88)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #bossAtlas .atlas-art img{transition:translate .42s ease-out}
+  #bossAtlas .atlas-boss:hover .atlas-art img{translate:0 -5px}
+}
 #bossAtlas .atlas-art{
   isolation:isolate;padding:0;min-height:340px;
   background:radial-gradient(ellipse at 48% 43%,#adbce638,transparent 68%),
@@ -109,12 +130,25 @@ body.halo-mode ::selection{background:#5574aa;color:white}
   background:linear-gradient(0deg,#121628c7,transparent 21%);
 }
 #bossAtlas .atlas-index{z-index:1;background:transparent;border:0;color:var(--night-gold);font:italic 700 30px/1 var(--night-num);text-shadow:0 2px 7px #0c132a;backdrop-filter:none}
-#bossAtlas .atlas-copy{background:linear-gradient(120deg,#191e30da,#1d2236f7);border-left:1px solid var(--night-line);backdrop-filter:blur(22px)}
+#bossAtlas .atlas-copy{background:linear-gradient(115deg,#151b29b5,#151e32e0 72%,#1a2236cb);border-left:1px solid var(--night-line);backdrop-filter:blur(14px)}
 #bossAtlas .atlas-boss-heading{border-color:var(--night-line);padding-bottom:12px;background:var(--night-rule) bottom/100% 1px no-repeat}
 #bossAtlas .atlas-copy h2{font:700 clamp(20px,1.9vw,28px)/1.45 var(--night-serif);color:var(--night-ink)}
 #bossAtlas .atlas-copy p{color:var(--night-sub)}
 #bossAtlas .atlas-res{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 #bossAtlas .atlas-res{font-size:14px}
+/* 用游戏的透明白色原图着色，直接通过 file:// 打开时也能显示。 */
+.element-icon{
+  display:inline-block;width:1.45em;height:1.45em;flex:none;object-fit:contain;
+  vertical-align:-.36em;pointer-events:none;user-select:none;
+  filter:brightness(var(--lum)) sepia(1) saturate(var(--sat)) hue-rotate(var(--hue-shift))
+}
+.element-icon[data-element="冷凝"]{--lum:.62;--sat:2;--hue-shift:167deg}
+.element-icon[data-element="热熔"]{--lum:.50;--sat:3;--hue-shift:-34deg}
+.element-icon[data-element="导电"]{--lum:.59;--sat:5.2;--hue-shift:-151deg}
+.element-icon[data-element="气动"]{--lum:.66;--sat:2;--hue-shift:113deg}
+.element-icon[data-element="衍射"]{--lum:.73;--sat:2.6;--hue-shift:-7deg}
+.element-icon[data-element="湮灭"]{--lum:.57;--sat:3.2;--hue-shift:-70deg}
+.element-icon[hidden]{display:none!important}
 .boss-resist{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;font-weight:600;color:var(--night-sub)}
 .boss-resist[data-element=导电]{color:#ceb2ff}
 .boss-resist[data-element=湮灭]{color:#ffaad9}

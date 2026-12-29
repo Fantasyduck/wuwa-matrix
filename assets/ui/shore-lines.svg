@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0" x2=".8" y1="0" y2="1">
+      <stop stop-color="#161b2b"/><stop offset=".52" stop-color="#121728"/><stop offset="1" stop-color="#161c30"/>
+    </linearGradient>
+    <linearGradient id="horizon">
+      <stop stop-color="#c7b397" stop-opacity=".1"/><stop offset=".3" stop-color="#a0bbec" stop-opacity=".04"/>
+      <stop offset=".6" stop-color="#7089b8" stop-opacity=".03"/><stop offset="1" stop-color="#90c2ea" stop-opacity=".17"/>
+    </linearGradient>
+    <radialGradient id="ice">
+      <stop stop-color="#557eb6" stop-opacity=".28"/><stop offset="1" stop-color="#3f65a1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warm">
+      <stop stop-color="#bb8856" stop-opacity=".15"/><stop offset="1" stop-color="#bc916f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 1H2" stroke="#b9c9ef" stroke-opacity=".09"/>
+    </pattern>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+  <ellipse cx="1420" cy="650" rx="670" ry="540" fill="url(#ice)"/>
+  <ellipse cx="270" cy="-30" rx="650" ry="370" fill="url(#ice)" opacity=".58"/>
+  <ellipse cx="-62" cy="320" rx="500" ry="424" fill="url(#warm)"/>
+  <path fill="url(#grid)" d="M0 0h1440v900H0z"/>
+  <g stroke="url(#horizon)" stroke-width=".9">
+    <path d="M-50 650 C210 900 286 695 605 833 S1120 860 1510 463"/>
+    <path d="M-50 662 C210 893 286 712 605 839 S1120 851 1510 484"/>
+    <path d="M-50 674 C210 886 286 729 605 845 S1120 842 1510 505"/>
+    <path d="M-50 686 C210 879 286 746 605 851 S1120 833 1510 526"/>
+    <path d="M-50 698 C210 872 286 763 605 857 S1120 824 1510 547"/>
+    <path d="M-50 710 C210 865 286 780 605 863 S1120 815 1510 568"/>
+    <path d="M-50 722 C210 858 286 797 605 869 S1120 806 1510 589"/>
+    <path d="M-50 734 C210 851 286 814 605 875 S1120 797 1510 610"/>
+    <path d="M-50 746 C210 844 286 831 605 881 S1120 788 1510 631"/>
+    <path d="M-50 758 C210 837 286 848 605 887 S1120 779 1510 652"/>
+    <path d="M-50 770 C210 830 286 865 605 893 S1120 770 1510 673"/>
+    <path d="M-50 782 C210 823 286 882 605 899 S1120 761 1510 694"/>
+    <path d="M-50 794 C210 816 286 899 605 905 S1120 752 1510 715"/>
+    <path d="M-50 806 C210 809 286 916 605 911 S1120 743 1510 736"/>
+    <path d="M-50 818 C210 802 286 933 605 917 S1120 734 1510 757"/>
+    <path d="M-50 830 C210 795 286 950 605 923 S1120 725 1510 778"/>
+    <path d="M-50 842 C210 788 286 967 605 929 S1120 716 1510 799"/>
+    <path d="M-50 854 C210 781 286 984 605 935 S1120 707 1510 820"/>
+    <path d="M-50 866 C210 774 286 1001 605 941 S1120 698 1510 841"/>
+    <path d="M-10 56Q695 447 1420 -80M-10 62Q695 453 1420 -74" opacity=".55"/>
+  </g>
+  <g stroke="#8cb6e9" opacity=".08" stroke-width=".9">
+    <circle cx="1196" cy="928" r="634"/><circle cx="1196" cy="928" r="642" stroke-dasharray="2 9"/>
+    <circle cx="43" cy="18" r="690"/>
+  </g>
+</svg>

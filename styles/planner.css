@@ -246,7 +246,6 @@ img.weapon-placeholder{filter:grayscale(.85) sepia(.12) hue-rotate(145deg);opaci
 #colPool #search:focus{border-color:#178f83;outline:0;box-shadow:0 0 0 3px #07877720}
 #elChips .chip,#rankChips .chip{border:1px solid transparent;background:transparent;font-size:12px;padding:5px 3px}
 #elChips .chip{display:flex;align-items:center;justify-content:center;gap:4px}
-#elChips .chip:not(:first-child):before{content:'';background:var(--tone);border-radius:50%;width:7px;height:7px;flex-shrink:0}
 .pool-tools #elChips,.pool-tools #rankChips{border-radius:10px;background:#eaf0f5;padding:3px;gap:1px;flex-wrap:nowrap}
 #rankChips .chip{padding-inline:9px}
 .pool-tools :is(#elChips,#rankChips) .chip.on{background:white;border-color:#dde6eb;color:#076961;box-shadow:0 1px 4px #153b4b17}
@@ -255,12 +254,11 @@ img.weapon-placeholder{filter:grayscale(.85) sepia(.12) hue-rotate(145deg);opaci
 .pool-tools .chip[data-kuro] .ui-icon{width:15px}
 .pool-tools .chip[data-own]{align-self:center}
 #colPool #pool .unit:not(.exhausted):hover{box-shadow:0 4px 14px #17395624,0 0 0 2px #278a80}
-#colPool #pool .unit img{transition:transform .26s var(--motion)}
-#colPool #pool .unit:not(.exhausted):hover img{transform:scale(1.045)}
+#colPool #pool .unit>img{transition:transform .26s var(--motion)}
+#colPool #pool .unit:not(.exhausted):hover>img{transform:scale(1.045)}
 #colPool .unit .nm{font-size:12px;background:linear-gradient(transparent,#122239ab 47%,#122239ec 96%)}
 #colPool .unit .used{font:700 11px var(--font-number);line-height:15px;padding:0 4px}
 #colPool .unit .used.buff{font:700 11px/16px var(--font-body);background:#ffe2a5;color:#734b0c}
-#pool .unit .el{left:5px;top:5px;width:8px;height:8px}
 #pickStatus button{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #colPool .unit .own{top:17px;right:3px;bottom:auto;left:auto}
 #colPool .unit:not(:has(.used)) .own{top:3px}
@@ -268,7 +266,6 @@ img.weapon-placeholder{filter:grayscale(.85) sepia(.12) hue-rotate(145deg);opaci
  #colPool #elChips .chip{gap:2px;padding-inline:1px}
  #rankChips .chip{padding-inline:7px}
 }
-@media(max-width:350px){#elChips .chip:not(:first-child):before{display:none}}
 @media(max-width:1199px){
  body:has(#colPool.open){overflow:hidden}
  #colPool.open{height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}

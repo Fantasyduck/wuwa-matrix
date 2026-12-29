@@ -1,3 +1,152 @@
-.buff-picker{display:inline-flex;align-items:center;gap:7px;border:1px solid #d4dcef;border-radius:10px;background:#ffffffc9;padding:5px 9px;color:#34486c;font:inherit;font-size:12px;cursor:pointer;max-width:180px;min-height:32px}.buff-picker img{width:22px;height:22px;object-fit:contain}.buff-picker>span:not(.buff-symbol){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.buff-picker small{margin-left:auto;color:#8491ad}.buff-symbol{color:#7486b3}.buff-dialog[hidden]{display:none}.buff-dialog{position:fixed;inset:0;z-index:560;display:flex;align-items:center;justify-content:center;padding:24px;background:#14213f66;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}.buff-dialog-card{width:min(700px,100%);max-height:calc(100dvh - 48px);overflow:auto;border:1px solid #ffffff99;border-radius:24px;background:linear-gradient(135deg,#fafcfff7,#eaf0fff2);box-shadow:0 24px 80px #14213f44;padding:26px}.buff-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}.buff-dialog-head>div>span{font-size:10px;font-weight:700;letter-spacing:2px;color:#778cb3}.buff-dialog-head h2{font-size:24px;margin:9px 0;color:#293c5c}.buff-dialog-head p{margin:0;font-size:12px;color:#8492ab}.buff-dialog-head>button{width:32px;height:32px;border:1px solid #d3ddef;border-radius:10px;background:#ffffffaa;color:#647896;cursor:pointer}.buff-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.buff-option{position:relative;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:16px;border:1px solid #d9e2f2;border-radius:16px;background:#ffffffaa;font:inherit;color:#34486c;cursor:pointer;transition:background .16s,border-color .16s,box-shadow .16s}.buff-option:hover{border-color:#96a9ea;background:#fff}.buff-option.selected{border-color:#768bec;background:#eaf0ff;box-shadow:inset 0 0 0 1px #768bec}.buff-option-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:#edf1fa;color:#8095bc;font-size:24px}.buff-option-icon img{width:34px;height:34px;object-fit:contain}.buff-option-copy{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}.buff-option-copy b{font-size:13px;padding-right:10px}.buff-option-copy>span{font-size:11px;line-height:1.65;color:#74849f;overflow-wrap:anywhere}.buff-check{flex:0 0 16px;color:#5e78e4;font-weight:800}.buff-option:focus-visible,.buff-picker:focus-visible{outline:2px solid #627ae2;outline-offset:3px}@media(max-width:600px){.buff-dialog{padding:14px}.buff-dialog-card{padding:20px;max-height:calc(100dvh - 28px);border-radius:20px}.buff-options{grid-template-columns:1fr}.buff-option{padding:13px}.buff-dialog-head{margin-bottom:16px}.buff-dialog-head h2{font-size:22px}}@media(prefers-reduced-motion:reduce){.buff-option{transition:none}}
-
-.buff-option-icon{background:linear-gradient(145deg,#4e638e,#273957);box-shadow:inset 0 1px 0 #ffffff30,0 4px 9px #27395720;color:#d9e4fc}.buff-picker img{width:18px;height:18px;padding:3px;box-sizing:content-box;background:#34466a;border-radius:6px}
+/* 增幅回路。标题与清除操作固定，空间不足时仅滚动回路列表。 */
+.buff-dialog[hidden]{display:none}
+.buff-dialog{
+  position:fixed;inset:0;z-index:560;display:flex;align-items:center;justify-content:center;
+  overscroll-behavior:contain;
+}
+#buffDlg .buff-dialog-card{
+  width:min(920px,100%);padding:0;overflow:hidden;
+  max-height:100%;display:flex;flex-direction:column;
+  background:radial-gradient(ellipse at 86% -8%,#39496938,transparent 64%),#161b2b;
+}
+#buffDialogBody,#buffDlg .buff-options{
+  display:flex;flex-direction:column;min-height:0;
+}
+#buffDlg .buff-dialog-head{
+  display:flex;align-items:center;gap:16px;flex:none;padding:15px 14px 15px 24px;
+  background:
+    var(--night-rule) bottom / 100% 1px no-repeat,
+    linear-gradient(95deg,#1d2336 11%,#1e243799 30%,#1a203722 49%,#171d31 73%),
+    url("../assets/ui/dusk-range.svg") 29% 23% / 58% auto no-repeat,#1b2134;
+}
+#buffDialogTitle{margin:4px 0 0;letter-spacing:.07em}
+#buffDlg [data-buff-close]{display:grid;place-items:center}
+#buffDlg .buff-team{
+  margin-left:auto;display:flex;align-items:center;gap:12px;min-width:0;max-width:48%;
+}
+#buffDlg .buff-team b{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font:700 16px/1.5 var(--night-serif);letter-spacing:.06em;
+}
+#buffDlg .buff-members{display:flex;padding:2px;gap:5px}
+#buffDlg .buff-members .resonator-face{width:32px}
+#buffDlg .buff-list{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  padding:18px 20px 16px;gap:12px;overflow:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:#a6c1ff55 transparent;scroll-padding:12px;
+}
+#buffDlg .buff-list:empty{display:none}
+#buffDlg .buff-option{
+  --tint:#a6c1ff;
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;align-content:start;
+  gap:11px 13px;min-width:0;text-align:left;padding:15px 16px 16px;position:relative;
+  color:var(--night-ink);border:1px solid #c2d5ff2b;border-radius:3px;
+  background:radial-gradient(ellipse 270px 125px at 0 0,color-mix(in srgb,var(--tint) 10%,transparent),transparent),
+    linear-gradient(120deg,#222a3d77,#a1b4f006);
+}
+#buffDlg .buff-option:has(img[src*="redhot"]){--tint:#ffb39b}
+#buffDlg .buff-option:has(img[src*="redphysics"]){--tint:#81ded2}
+#buffDlg .buff-option:has(img[src*="redcrit"]){--tint:#d0b1ff}
+#buffDlg .buff-option:last-child:nth-child(odd){grid-column:1/-1}
+#buffDlg .buff-option b{
+  font:700 17px/1.45 var(--night-serif);letter-spacing:.05em;overflow-wrap:anywhere;
+}
+#buffDlg .buff-option-icon{
+  display:grid;place-items:center;width:42px;height:42px;position:relative;
+  background:radial-gradient(color-mix(in srgb,var(--tint) 26%,transparent),transparent 70%);
+}
+#buffDlg .buff-option-icon::before,#buffDlg .buff-option-icon::after{
+  content:"";position:absolute;inset:4px;rotate:45deg;border:1px solid var(--tint);opacity:.55;
+}
+#buffDlg .buff-option-icon::before{background:#18203557}
+#buffDlg .buff-option-icon::after{
+  inset:1px;clip-path:polygon(0 0,13% 0,100% 87%,100% 100%,87% 100%,0 13%);opacity:.9;
+}
+#buffDlg .buff-option-icon img{
+  position:relative;width:30px;height:30px;object-fit:contain;
+  filter:drop-shadow(0 0 5px color-mix(in srgb,var(--tint) 50%,transparent));
+}
+#buffDlg .buff-option-icon img[src$="augment.svg"]{filter:brightness(2.25) saturate(.55)}
+#buffDlg .buff-check{
+  display:flex;align-items:center;gap:10px;padding-right:3px;color:var(--night-gold);
+  font:600 12px/1.5 var(--font-body);letter-spacing:.05em;
+}
+#buffDlg .buff-check::after{
+  content:"";display:block;width:11px;height:11px;border:1px solid #8594b3;
+  rotate:45deg;box-sizing:border-box;background:#171d30;
+}
+#buffDlg [aria-checked=true] .buff-check::after{
+  background:var(--night-gold);border-color:var(--night-gold);
+  box-shadow:inset 0 0 0 2px #242639,0 0 9px #ffcf825c;
+}
+#buffDlg .buff-option[aria-checked=true]{
+  border-color:#efc888ae;box-shadow:inset 0 0 26px #efc8880b;
+  background:linear-gradient(115deg,#efc88816,transparent 85%),#212434;
+}
+#buffDlg .buff-option[aria-checked=true] b{color:var(--night-gold)}
+#buffDlg .buff-effects{
+  grid-column:1/-1;display:grid;gap:5px;padding-top:10px;border-top:1px solid var(--night-line);
+}
+#buffDlg .buff-effect{
+  position:relative;padding-left:13px;color:#c6d0e4;font:400 13px/1.65 var(--font-body);
+  overflow-wrap:anywhere;text-wrap:pretty;
+}
+#buffDlg .buff-effect::before{
+  content:"";position:absolute;top:.68em;left:1px;width:4px;height:4px;
+  rotate:45deg;background:var(--tint);opacity:.86;
+}
+#buffDlg .buff-effect strong{
+  font:600 14px/1 var(--night-num);padding-inline:1px;white-space:nowrap;
+  color:var(--night-gold);font-variant-numeric:tabular-nums;
+}
+#buffDlg .buff-effect>span{display:inline-block;max-width:100%;vertical-align:top}
+#buffDlg .buff-effect .buff-duration{padding-right:0;color:#b1ccff;font:500 13px/1 var(--font-body)}
+#buffDlg .buff-empty{
+  flex:none;display:flex;align-items:center;gap:9px;padding:0 26px;height:52px;
+  color:var(--sub);border:0;border-top:1px solid var(--night-line);background:#10162666;
+}
+#buffDlg .buff-empty[aria-checked=true]{color:var(--night-ink)}
+#buffDlg .buff-empty .buff-check{margin-left:auto}
+#buffDlg .buff-empty:focus-visible{outline-offset:-4px}
+@media(hover:hover) and (pointer:fine){
+  #buffDlg .buff-option[aria-checked=false]:hover{
+    border-color:color-mix(in srgb,var(--tint) 72%,transparent);
+    box-shadow:inset 0 0 32px color-mix(in srgb,var(--tint) 8%,transparent);
+  }
+  #buffDlg .buff-option[aria-checked=false]:hover .buff-check::after{border-color:var(--tint)}
+  #buffDlg .buff-empty:hover{background:#a6c1ff0c;color:var(--night-ink)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #buffDlg [data-buff-choice]{transition:border-color .18s,box-shadow .18s,background-color .18s}
+  #buffDlg .buff-option-icon::before,#buffDlg .buff-option-icon img{transition:transform .24s var(--motion)}
+  #buffDlg .buff-option:is(:hover,:focus-visible) .buff-option-icon::before{transform:scale(1.12)}
+  #buffDlg .buff-option:is(:hover,:focus-visible) .buff-option-icon img{transform:scale(1.08)}
+}
+@media(max-width:740px){
+  #buffDlg .buff-dialog-head{padding:10px 6px 10px 15px;gap:8px;
+    background-position:bottom,center,8% 23%;background-size:100% 1px,cover,78% auto}
+  #buffDlg .buff-list{grid-template-columns:minmax(0,1fr);gap:9px;padding:12px}
+  #buffDlg .buff-option{padding:10px 12px 12px;grid-template-columns:34px minmax(0,1fr) auto;gap:8px 11px}
+  #buffDlg .buff-option-icon{width:34px;height:34px}
+  #buffDlg .buff-option-icon img{width:24px;height:24px}
+  #buffDlg .buff-option b{font-size:16px}
+  #buffDlg .buff-effect{padding-left:12px}
+  #buffDlg .buff-effects{gap:3px;padding-top:7px}
+  #buffDlg .buff-empty{padding-inline:17px;height:46px}
+  #buffDlg .buff-members .resonator-face{width:25px}
+  #buffDlg .buff-team{gap:7px}
+  #buffDlg .buff-team b{font-size:14px}
+}
+@media(max-width:500px){
+  #buffDlg .buff-team{max-width:36%;flex-direction:column;align-items:flex-end;gap:3px}
+  #buffDlg .buff-team b{max-width:100%;font-size:12px;line-height:1.3}
+  #buffDlg .buff-members .resonator-face{width:23px}
+  #buffDlg .buff-dialog-head{background-position:bottom,center,-12px 26%;background-size:100% 1px,cover,90% auto}
+}
+@media(max-width:360px),(max-height:460px){
+  #buffDlg .buff-members,#buffDlg .buff-dialog-head>div>span{display:none}
+  #buffDlg .buff-dialog-head{padding-block:4px}
+  #buffDialogTitle{margin:0;font-size:17px}
+  #buffDlg .buff-list{padding:8px;gap:7px}
+  #buffDlg .buff-option{padding:8px 10px}
+}

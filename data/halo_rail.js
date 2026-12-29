@@ -90,6 +90,7 @@
     img.onerror=()=>{if(!resourceImageError(img))slot.textContent=Array.from(member.name||'?')[0];};
     img.src=charIcon(member);
     slot.append(img);
+    slot.insertAdjacentHTML('beforeend',elementIcon(member.element));
     return slot;
   }
   function update(row,t,index,active){

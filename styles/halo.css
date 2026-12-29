@@ -20,7 +20,7 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   --line:var(--night-line);--soft:color-mix(in srgb,var(--focus) 9%,transparent);
   --num:var(--night-num);--serif:var(--night-serif);--dur:340ms;--ease:cubic-bezier(.14,.78,.22,1);
   --edge:#252b3d;--gold-dark:#ffda95;--shade:var(--night-panel);
-  background:var(--night-wash);font:13px/1.5 var(--font-body);color:var(--ink);
+  background:none;font:13px/1.5 var(--font-body);color:var(--ink);
   color-scheme:dark;min-height:calc(100dvh - 60px)
 }
 #haloStudio *{box-sizing:border-box}
@@ -37,9 +37,13 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #haloStudio .spread{justify-content:space-between}
 #haloStudio .tiny{color:var(--sub);font-size:12px}
 #haloStudio .num{font:700 15px/1.2 var(--num);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
-#haloStudio .apphead{padding:0 2.7%;height:76px;position:relative;isolation:isolate;gap:14px}
+#haloStudio .apphead{padding:0 2.7%;height:88px;position:relative;isolation:isolate;gap:14px}
 #haloStudio .total{position:relative;gap:12px;color:var(--sub);font-size:12px}
-#haloStudio .total:before{content:"";pointer-events:none;position:absolute;z-index:-1;right:13px;top:50%;translate:0 -50%;width:91px;aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 5%,transparent)}
+#haloStudio .total:before{
+  content:"";pointer-events:none;position:absolute;z-index:-1;right:5px;top:50%;translate:0 -50%;
+  width:78px;aspect-ratio:1;border-radius:50%;border:1px solid #eaca9245;outline:1px dashed #eaca9229;outline-offset:4px;
+  mask-image:linear-gradient(180deg,transparent,#000 16% 84%,transparent)
+}
 #haloStudio .total strong{font:italic 700 29px var(--num);color:var(--ink);letter-spacing:-.035em}
 #haloStudio .apphead:after{content:"";position:absolute;bottom:0;inset-inline:2.7%;height:1px;background:linear-gradient(90deg,var(--gold) 0 4%,var(--line) 10% 82%,var(--gold))}
 #haloStudio .desk{position:relative;display:grid;grid-template-columns:26% minmax(0,1fr);padding:20px 2.7% 19px;column-gap:2.7%;align-items:start}
@@ -57,15 +61,55 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 }
 #haloStudio .rail-title .tiny{font-size:12px}
 #haloStudio .focus-stage{min-width:0}
-#haloStudio .theater{position:relative;isolation:isolate;height:clamp(244px,min(27.6cqw,37vh),540px);overflow:hidden;--lit:#fffcf3;--gilt:#ffe4ab;color:var(--lit);background:#d1b788;clip-path:polygon(0 13px,13px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
-#haloStudio .portraits{position:absolute;inset:0 -3.4%;transform:skewX(-9deg);display:flex;gap:1.5px;z-index:-3}
-#haloStudio .person{position:relative;height:100%;flex:1;overflow:hidden;background:radial-gradient(ellipse at 54% 55%,color-mix(in srgb,var(--hue) 24%,#b4bad2),transparent 68%),linear-gradient(162deg,color-mix(in srgb,var(--hue) 23%,#343b56),#202640 90%)}
-#haloStudio .person.filled:before{content:"";position:absolute;width:116%;aspect-ratio:1;left:-8%;top:8%;border-radius:50%;border:1px solid #ffeed432;box-shadow:0 0 0 9px #fff1ce10}
-#haloStudio .portrait{position:absolute;left:-4%;top:53%;translate:0 -50%;transform:skewX(9deg);width:108%;height:102%;max-width:none;mask-image:linear-gradient(to bottom,transparent,black 11%,black 73%,transparent);transition:transform var(--dur) var(--ease)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  #haloStudio .person:hover .portrait{transform:skewX(9deg) scale(1.04) translateY(-2px)}
+#haloStudio .theater{position:relative;isolation:isolate;height:clamp(244px,min(27.6cqw,37vh),540px);overflow:hidden;--lit:#fffcf3;--gilt:#ffe4ab;color:var(--lit);background:#192542 url("../assets/ui/dusk-range.svg") 76% 29% / cover no-repeat;clip-path:var(--night-cut)}
+#haloStudio .portraits{position:absolute;inset:0 -3.4%;transform:skewX(-9deg);display:flex;gap:0;z-index:-3}
+#haloStudio .person{
+  position:relative;height:100%;flex:1;overflow:hidden;isolation:isolate;
+  border-radius:0;background:none
 }
-#haloStudio .theater:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#101327ea,transparent 36%,transparent 55%,#111931fc),radial-gradient(ellipse 23% 37% at 94% 0,#15182c8c,transparent),linear-gradient(128deg,#17183155,transparent 39%)}
+#haloStudio .person+.person{border-left:1px solid #efdaa45e}
+#haloStudio .person.filled{
+  background:
+    radial-gradient(ellipse at 54% 49%,color-mix(in srgb,var(--hue) 28%,#cedbfa80),transparent 72%),
+    linear-gradient(142deg,#131a33b8,color-mix(in srgb,var(--hue) 22%,#1d253fbe) 46%,#141b30ba)
+}
+#haloStudio .person.filled:before{
+  content:"";position:absolute;width:105%;aspect-ratio:1;top:6%;border-radius:50%;
+  transform:skewX(9deg);border:1px solid #ffeed442;box-shadow:0 0 0 7px #fff1ce0b
+}
+#haloStudio .portrait{
+  position:absolute;left:50%;top:49%;max-width:none;
+  width:100%;height:100%;--pivot-x:50%;--pivot-y:50%;--zoom:1;
+  transform-origin:var(--pivot-x) var(--pivot-y);
+  transform:translate(calc(-1 * var(--pivot-x)),calc(-1 * var(--pivot-y))) skewX(9deg) scale(var(--zoom));
+  transition:transform var(--dur) var(--ease)
+}
+#haloStudio .stage-art{
+  /* 立绘按槽位高度等比取景，超宽屏限制在原图分辨率。 */
+  width:auto;height:min(190%,960px);
+  mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent)
+}
+#haloStudio .person:first-child .stage-art{left:53%}
+#haloStudio .person:last-child .stage-art{left:47%}
+#haloStudio .person:after{
+  position:absolute;inset:0;content:"";pointer-events:none;opacity:0;
+  background:linear-gradient(100deg,transparent 25%,#ffe4bd1f 49%,transparent 74%) center / 220% 100%
+}
+#haloStudio .theater:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(180deg,#101529ca,transparent 34% 59%,#0b132af5),
+    radial-gradient(ellipse 28% 42% at 96% 0,#101628a8,transparent),radial-gradient(ellipse 26% 39% at 3% 0,#11162796,transparent)
+}
+#haloStudio .theater:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:var(--night-rule) top/100% 1px no-repeat,var(--night-rule) bottom/100% 1px no-repeat;
+  opacity:.67
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #haloStudio .person:hover .portrait{--zoom:1.04}
+  #haloStudio .person:hover:after{animation:halo-sheen .66s ease-out}
+  @keyframes halo-sheen{0%{opacity:0;background-position:100%}30%{opacity:1}100%{opacity:0;background-position:0}}
+}
 #haloStudio .bill{pointer-events:none;align-items:flex-start;padding:14px 19px}
 #haloStudio .bill small{color:var(--gilt);font:600 11px var(--num);letter-spacing:.12em}
 #haloStudio .bill h3{font:700 24px/1.4 var(--serif);letter-spacing:.08em}
@@ -103,6 +147,12 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #haloStudio .desk{padding-top:17px}
 #haloStudio .rail-title .heading{white-space:nowrap;gap:6px}
 #haloStudio .credits span{letter-spacing:.015em}
+#haloStudio .credits .element-icon{display:inline-block;width:1.28em;height:1.28em;vertical-align:-.23em;margin-right:4px}
+#haloStudio .credits .free-slot b:before,#haloStudio .credits .free-slot b:after{
+  content:"";display:inline-block;width:clamp(7px,1.5cqw,25px);height:1px;
+  vertical-align:.32em;margin-inline:6px;background:linear-gradient(90deg,transparent,#ffe2b49c)
+}
+#haloStudio .credits .free-slot b:after{transform:scaleX(-1)}
 #haloStudio :is(.desk,.apphead){width:100%;margin:auto}
 #haloStudio .identity{min-width:0;display:grid;justify-items:start;gap:2px}
 #haloStudio .quick-links{gap:20px}
@@ -130,36 +180,43 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   width:100%;min-height:clamp(182px,30cqw,320px);margin-bottom:12px;
   border-block:1px solid #e9c69247;clip-path:var(--night-cut);
   color:var(--gold-dark);font:700 18px/1.5 var(--serif);letter-spacing:.07em;
-  background:radial-gradient(ellipse at center,#acc9ff0c,transparent 70%),var(--soft)
+  background:linear-gradient(#11172a66,#10182cad),url("../assets/ui/dusk-range.svg") center/cover;text-shadow:0 1px 8px #0e152a
 }
 #haloStudio #haloStart:focus-visible{outline-offset:-5px}
 #haloStudio #haloStart:is(:hover,:focus-visible){background-color:#a6c1ff20}
-#haloStudio .person{border-radius:0;isolation:isolate}
 #haloStudio .person.vacant{
-  background:
-    radial-gradient(ellipse 75% 65% at center,#97b5f522,transparent),
-    linear-gradient(143deg,#1c2439,#2e3955 54%,#192336)
-}
-#haloStudio .theater:has(.vacant):not(:has(.filled)){background:#697088}
-#haloStudio .person.vacant:nth-child(2){
-  background:radial-gradient(ellipse at center,#acbdfa1a,transparent 68%),linear-gradient(143deg,#1d2335,#28324b 54%,#1a2339)
+  background:radial-gradient(ellipse at center,#101b3252,#0c192834 46%,#111a3017)
 }
 #haloStudio .invite{
-  width:clamp(40px,4.7cqw,68px);aspect-ratio:1;display:grid;place-items:center;
+  position:relative;width:clamp(38px,4.3cqw,65px);aspect-ratio:1;display:grid;place-items:center;
   color:var(--gilt);transform:skewX(9deg);border-radius:50%;
-  border:1px solid #ffe0a666;background:#0a142126;box-shadow:0 0 0 5px #ffe2a907;
-  transition:background-color .2s,border-color .2s,box-shadow .25s
+  border:1px solid #ffe3adc4;background:#141e35b3;box-shadow:0 0 0 5px #1b22383b,0 0 24px #0d173644;
+  transition:background-color .2s,border-color .2s,box-shadow .25s,color .2s
 }
-#haloStudio .invite .icon{width:50%;height:50%;stroke-width:1.3}
+#haloStudio .invite:before{
+  content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #ffdfa985;
+  mask-image:conic-gradient(transparent 0deg 12deg,#000 13deg 67deg,transparent 68deg 192deg,#000 193deg 247deg,transparent 248deg)
+}
+#haloStudio .invite .icon{width:52%;height:52%;stroke-width:1.45}
 #haloStudio .person.vacant:is(:active,:focus-visible) .invite{background:var(--gilt);color:var(--page)}
 @media(hover:hover){
-  #haloStudio .person.vacant:hover:not(:active,:focus-visible) .invite{border-color:var(--gilt);background-color:#ffe2a921;box-shadow:0 0 0 8px #ffe2a909}
+  #haloStudio .person.vacant:hover:not(:active,:focus-visible) .invite{
+    border-color:var(--gilt);background-color:#273048d9;box-shadow:0 0 0 6px #ffe2a917,0 0 25px #ffd69345
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  #haloStudio .invite:before{transition:rotate .58s var(--ease)}
+  #haloStudio .person:is(:hover,:focus-visible) .invite:before{rotate:94deg}
+  #haloStudio .invite .icon{transition:scale .25s var(--ease)}
+  #haloStudio .person:is(:hover,:focus-visible) .invite .icon{scale:1.14}
+  #haloStudio #haloOptions:not([hidden]){animation:halo-menu .2s var(--ease)}
+  @keyframes halo-menu{from{opacity:.1;translate:0 -4px}}
 }
 #haloStudio .person:focus-visible{outline:3px solid #ffdfaa;outline-offset:-4px}
 #haloStudio .credits>div{min-width:0;position:relative;text-shadow:0 2px 6px #111a31}
 #haloStudio .credits b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#haloStudio .credits .free-slot b{font:500 14px/2.6 var(--font-body);letter-spacing:.09em;color:#d4dff5}
-#haloStudio .bill h3{max-width:34cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 8px #0009}
+#haloStudio .credits .free-slot b{font:500 14px/2.6 var(--font-body);letter-spacing:.09em;color:#f0f3ff;text-shadow:0 1px 6px #0c142c}
+#haloStudio .bill h3{max-width:34cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #080e20,0 2px 16px #080e2077}
 #haloStudio .bill .dps{white-space:nowrap}
 #haloStudio .swap label{position:relative;display:flex;align-items:center;min-height:30px;gap:3px}
 #haloStudio .swap label:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;rotate:45deg;margin:-3px 4px 0 2px}
@@ -235,6 +292,12 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
  #haloStudio .heading{font-size:15px}
  #haloStudio .theater{height:clamp(182px,49cqw,263px)}
  #haloStudio .bill{padding:8px 11px}
+ #haloStudio .bill .dps{text-shadow:0 1px 5px #080e20}
+ #haloStudio .theater:before{
+   background:linear-gradient(180deg,#0a1227da,transparent 37% 58%,#0b132afc),
+     radial-gradient(ellipse 36% 38% at 95% 0,#101528bc,transparent),
+     radial-gradient(ellipse 36% 38% at 5% 0,#101528bc,transparent)
+ }
  #haloStudio .bill h3{font-size:18px}
  #haloStudio .bill small{font-size:10px}
  #haloStudio .dps .num{font-size:20px}
@@ -256,6 +319,8 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   #haloStudio .quick-links button{font-size:11px;gap:3px}
   #haloStudio .identity{gap:0}
   #haloStudio .credits .free-slot b{font-size:12px}
+  #haloStudio .credits .element-icon{width:17px;height:17px;margin-right:2px}
+  #haloStudio .credits b{letter-spacing:0;font-size:clamp(12px,3.6cqw,14px)}
   #haloStudio #haloScore{width:63px;font-size:16px}
   #haloStudio .actions{gap:4px}
   #haloStudio .actions :is(.adjust,.swap){gap:1px}
@@ -271,7 +336,8 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 @container orbit (max-width:359px){
   #haloStudio .rail-title h2 .icon{display:none}
   #haloStudio #haloPeriod{font-size:12px}
-  #haloStudio .credits b{font-size:12px}
+  #haloStudio .credits b{font-size:12px;letter-spacing:-.015em}
+  #haloStudio .credits .free-slot b:before,#haloStudio .credits .free-slot b:after{display:none}
 }
 @media(max-width:767px){body.halo-mode[data-workspace=planner] #haloStudio{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){body.halo-mode[data-workspace=planner] #colPool{transition:none}}
@@ -295,9 +361,9 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #roleDlg .halo-role-actions svg{width:17px;height:17px}
 @container orbit (max-width:705px){
   #haloStudio #haloAmount{font-size:17px}
-  #haloStudio .portrait{width:120%;left:-10%;height:105%}
-  #haloStudio .person:first-child .portrait{left:-4%}
-  #haloStudio .person:last-child .portrait{left:-16%}
+  #haloStudio .stage-art{height:174%}
+  #haloStudio .person:first-child .stage-art{left:56%}
+  #haloStudio .person:last-child .stage-art{left:44%}
 }
 @container orbit (max-width:405px){
   #haloStudio .apphead .total{display:grid;gap:0;justify-items:end}

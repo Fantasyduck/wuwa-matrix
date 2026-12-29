@@ -10,29 +10,68 @@
     panel.hidden=!open;
     $('#haloMore').setAttribute('aria-expanded',String(open));
   };
-  let displayed,faceKey,configKey,previousScore;
+  let displayed,faceIds=[],configKey,previousScore;
+  // 数值立即落定。连续输入时中止上一次高亮，避免动画在输入框后排队。
+  function updateReadout(id, value){
+    const el=$(id);
+    if(el.textContent===value)return;
+    const previous=el.textContent;
+    el.textContent=value;
+    if(!previous || !matrixMotionAllowed() || !el.animate)return;
+    el.getAnimations?.().forEach(a=>a.cancel());
+    el.animate([{offset:0,color:'#fff2c5',textShadow:'0 0 12px #ffdc9980'}],
+      {duration:370,easing:'ease-out'});
+  }
 
-  function members(t){
-    const faces=JSON.stringify([t.id,t.members.map(m=>m?.id)]);
-    const change=faces!==faceKey;
+  // 按原图宽高百分比记录眼睛中心。未标注的立绘使用通用取景。
+  const portraitFocus={
+    1103:[47,33],1104:[62,33],1105:[46,33],1106:[53,41],1107:[52,33],1108:[56,31],1109:[47,34],
+    1203:[48,41],1205:[46,32],1206:[47,28],1208:[54,31],1209:[49,32],1210:[47,31],
+    1211:[49,31],1212:[52,35],1301:[34,30],1302:[48,32],1303:[55,29],1305:[47,29],
+    1307:[47,34],1308:[56,30],1309:[50,31],1310:[44,32],1311:[54,29],1312:[51,33],
+    1403:[56,31],1404:[34,30],1406:[50,31],1407:[52,34],1408:[44,32],1409:[51,34],
+    1411:[48,32],1413:[55,34],1501:[50,31],1502:[44,32],1503:[51,39],1504:[47,33],1505:[54,34],1508:[56,34],
+    1509:[43,32],1510:[55,30],1511:[55,32],1513:[49,34],1602:[44,33],1604:[44,32],1605:[50,31],
+    1606:[50,40],1610:[53,33]
+  };
+  function stagePortrait(member){
+    const art=typeof CHARACTER_DETAILS!=='undefined' && CHARACTER_DETAILS[member.id]?.art;
+    const fallback=esc(charIcon(member));
+    if(!art)return `<img class="portrait" src="${fallback}" alt="" draggable="false">`;
+    const [x,y]=portraitFocus[member.id]||[50,33];
+    return `<img class="portrait stage-art" src="${esc(art)}" alt="" draggable="false"
+      data-fallback="${fallback}" style="--pivot-x:${x}%;--pivot-y:${y}%">`;
+  }
+
+  function members(t,changedTeam){
+    const ids=t.members.map(m=>m?.id);
+    const changedSlots=ids.map((id,i)=>changedTeam||id!==faceIds[i]);
+    const change=changedSlots.some(Boolean);
     if(change){
-      faceKey=faces;
+      faceIds=ids;
       $('#haloFaces').innerHTML=t.members.map((m,i)=>{
         const label=m?'查看'+m.name+'配置':'选择第 '+(i+1)+' 位共鸣者';
         const tint=m?EL_COLOR[m.element]:'#63708e';
         return `<button type="button" class="person ${m?'filled':'vacant'}" style="--hue:${tint||'#63708e'}"
           data-hslot="${i}" aria-label="${esc(label)}" title="${esc(label)}" draggable="${!!m}">
-          ${m?`<img class="portrait" src="${esc(charIcon(m))}" alt="" draggable="false">`:`<span class="invite">${icon('M4 12h16M12 4v16')}</span>`}
+          ${m?stagePortrait(m):`<span class="invite">${icon('M4 12h16M12 4v16')}</span>`}
           </button>`;
       }).join('');
-      if(matrixMotionAllowed())$('#haloFaces').animate([{opacity:.65,translate:'8px'},{opacity:1,translate:'0'}],{duration:240,easing:'ease-out'});
+      if(matrixMotionAllowed()){
+        $('#haloFaces').querySelectorAll('.portrait,.invite').forEach((el,i)=>{
+          // 换队时角色依次出现，单独换人时只动对应槽位。
+          if(!changedSlots[i]||!el.animate)return;
+          el.animate([{opacity:.25,translate:'0 8px'}, {opacity:1,translate:'0 0'}],
+            {duration:320,delay:changedTeam?42*i:0,fill:'backwards',easing:'cubic-bezier(.18,.74,.24,1)'});
+        });
+      }
     }
     const credits=t.members.map(m=>{
       if(!m)return '<div class="free-slot"><b>选择共鸣者</b></div>';
       const cfg=roleConfigOf(t,m.id);
       const chain=cfg.chain==null?'—':cfg.chain;
       const refinement=cfg.weapon?.id?cfg.refinement??'—':'—';
-      return `<div><b>${esc(m.name)}</b><span title="${esc(cfg.weapon?.name||'未选择武器')}">${chain} 链 ${sparkle} ${refinement} 阶</span></div>`;
+      return `<div><b>${elementIcon(m.element)}${esc(m.name)}</b><span title="${esc(cfg.weapon?.name||'未选择武器')}">${chain} 链 ${sparkle} ${refinement} 阶</span></div>`;
     }).join('');
     if(change||configKey!==credits){
       configKey=credits;
@@ -77,7 +116,7 @@
     const t=current(),sim=simOf(),changed=displayed!==t?.id;
     if(changed)menu(false);
     displayed=t?.id;
-    $('#haloPoints').textContent=fmt(sim.totalScore);
+    updateReadout('#haloPoints',fmt(sim.totalScore));
     $('#haloCount').textContent=state.teams.length;
     $('#haloRosterOpen').disabled=!t;
     $('#haloHero').hidden=$('#haloControls').hidden=!t;
@@ -86,8 +125,8 @@
       const index=state.teams.indexOf(t);
       $('#haloName').textContent=t.name;
       $('#haloRank').textContent='TEAM　/　'+pad(index+1)+(t.on?'':'　·　待命');
-      $('#haloDps').textContent=roleDps(sim.rec[t.id]?.damage||0);
-      members(t);
+      updateReadout('#haloDps',roleDps(sim.rec[t.id]?.damage||0));
+      members(t,changed);
       renderControls(t,changed);
     }else $('#haloFlags').textContent='';
     window.haloRail.sync(t,sim);
@@ -144,6 +183,16 @@
     else pick(si);
   });
   const strip=$('#haloFaces');
+  strip.addEventListener('error',({target:img})=>{
+    if(!img.matches('img.portrait'))return;
+    if(img.dataset.fallback){
+      img.classList.remove('stage-art');
+      img.style.removeProperty('--pivot-x');
+      img.style.removeProperty('--pivot-y');
+      img.src=img.dataset.fallback;
+      delete img.dataset.fallback;
+    }else if(!resourceImageError(img))img.hidden=true;
+  },true);
   strip.ondragstart=e=>{
     const from=e.target.closest('.person.filled');
     if(!from)return;

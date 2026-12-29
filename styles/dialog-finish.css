@@ -135,8 +135,7 @@
 #roleDlg .role-weapon-card>b {font-size:12px;color:var(--ink)}
 #roleDlg .role-weapon-card>small {color:#835e29}
 #roleDlg .role-weapon-selected {background:var(--sea)}
-#roleDlg :is(.role-weapon-card[aria-pressed=true],.role-weapon-trigger[aria-expanded=true]),
-#buffDlg .buff-option.selected {
+#roleDlg :is(.role-weapon-card[aria-pressed=true],.role-weapon-trigger[aria-expanded=true]) {
   border-color:var(--sea);background:var(--foam);box-shadow:inset 0 0 0 1px var(--sea);
 }
 #roleDlg .role-stats>div,#roleDlg .role-echoes article {background:white;border-color:var(--line)}
@@ -147,22 +146,6 @@
 #roleDlg :is(.echo-total,.echo-single)>b {font-family:var(--font-number);color:var(--sea)}
 #roleDlg .echo-props span {font-size:12px}
 #roleDlg .echo-props span small {color:var(--sub);font-size:11px}
-/* 增幅回路，长描述与选中标记分列，首行保留足够的文字宽度 */
-#buffDlg .buff-dialog-card {padding:0;width:min(780px,100%)}
-#buffDlg .buff-dialog-head {padding:12px var(--gutter);margin:0;align-items:center}
-#buffDlg .buff-options {gap:4px 12px;padding:8px var(--gutter) 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
-#buffDlg .buff-option {
-  display:grid;grid-template-columns:42px minmax(0,1fr) 20px;align-items:center;align-content:start;
-  gap:5px 10px;padding:10px;color:var(--ink);border-radius:0;
-}
-#buffDlg .buff-option:not(.selected) {background:white;border-color:var(--line)}
-#buffDlg .buff-option-icon {width:42px;background:linear-gradient(140deg,#36526b,#16283f);box-shadow:none}
-#buffDlg .buff-option-icon:has(img[src$="/augment.svg"]) {background:#dcecf0}
-#buffDlg .buff-option-copy {display:contents}
-#buffDlg .buff-option-copy b {grid-column:2;grid-row:1;font-size:15px;padding:0}
-#buffDlg .buff-option-copy>span {grid-column:1/-1;grid-row:2;font-size:13px;color:var(--sub);line-height:1.7}
-#buffDlg .buff-check {grid-column:3;grid-row:1;height:20px;border-radius:2px;border:1px solid #afc1cf}
-#buffDlg .selected .buff-check {display:grid;place-items:center;background:var(--sea);color:white;border-color:var(--sea)}
 /* 队伍推演详情 */
 #teamPop {background:#f4f9fbee;z-index:110}
 #teamPop .tpop-head {padding:11px 16px}
@@ -188,13 +171,11 @@
 @media (hover:hover) {
   #roleDlg :is(.role-level-ticks,.role-weapon-ranks) button:not(:disabled,[aria-pressed=true]):hover,
   #roleDlg .btn:enabled:hover,#roleDlg .role-tabs button:not(.on):hover {background:#d6eeeb;color:#085f5b}
-  #buffDlg .buff-option:not(.selected):hover,#roleDlg :is(.role-weapon-trigger,.role-weapon-card):hover {
+  #roleDlg :is(.role-weapon-trigger,.role-weapon-card):hover {
     background:#f6fffe;border-color:#62ada7;box-shadow:0 4px 10px #1037430e;
   }
 }
 @media (max-width:660px) {
-  #buffDlg .buff-options {grid-template-columns:minmax(0,1fr)}
-  #buffDlg .buff-option {padding:10px 8px;gap:4px 9px}
   #roleDlg .role-hero {gap:10px}
   #roleDlg .role-portrait {width:66px;height:66px}
   #roleDialogTitle,#buffDialogTitle {font-size:19px}

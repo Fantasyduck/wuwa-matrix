@@ -2,7 +2,7 @@
 
 规则来源：[Loping151/XutheringWavesUID](https://github.com/Loping151/XutheringWavesUID)，作者及贡献者。GPL-3.0 许可证见 LICENSE。
 
-公开仓库提交：`b02c7a58870234bbebc29563eb1e45a646395792`。公开资源服务器：https://ww1.loping151.top/XutheringWavesUID/resource/map/character/。
+公开仓库提交：`86bd326bd6613cf2eb0e5ee9aad2979d04e08200`。公开资源服务器：https://ww1.loping151.top/XutheringWavesUID/resource/map/character/。
 资源独立于 Git 提交更新，逐文件 SHA-256 与 Last-Modified 见 resource-manifest.json。
 
 data/echo_score_rules.js 完整打包公开角色 ID 权重、COST 分母、档位与套装条件。
@@ -14,6 +14,9 @@ modal.py 是上游未修改的模态选择说明；浏览器只使用其默认�
 限制：当前上游 calculate.py 仅转调 waves_build 原生编译模块，没有公开核心源码；没有下载或执行该二进制。
 因此本实现是公开权重规则的离线适配，尚未与当前原生核心逐例校验，不宣称完全一致。
 150 分综合面板评分和伤害计算属于另一套系统，本模块仅展示单件 50 / 五件 250 的声骸词条评分。
+
+个人中心的练度统计、分档、排序和汇总取自同版本的 [draw_char_list.py](https://github.com/Loping151/XutheringWavesUID/blob/main/XutheringWavesUID/wutheringwaves_charlist/draw_char_list.py)、[constant.py](https://github.com/Loping151/XutheringWavesUID/blob/main/XutheringWavesUID/utils/resource/constant.py) 和 [expression_ctx.py](https://github.com/Loping151/XutheringWavesUID/blob/main/XutheringWavesUID/utils/expression_ctx.py)。
+用公开权重按 COST 计算，单件和总评保留两位，按单件未舍入加权和计算，再截取到百分位后累计。截取两位为对照用户提供的五件秧秧·玄翎样例得到的兼容处理，未验证全部原生场景。高练需至少 175 分且评级不低于 S，高链取六链，UP 排除五位常驻与漂泊者。读取不完整时以当前已知数量展示并注明读取进度。账号配置不发送到评分或排行服务。
 
 
 矩阵读取流程参考以下公开 Python 源码（2026-10-06 查阅，未执行原生模块）：

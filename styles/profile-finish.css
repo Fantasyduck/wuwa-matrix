@@ -1,4 +1,4 @@
-/* 个人中心。统一基线和分隔线，只有账号横幅使用独立底色。 */
+/* 个人中心，账号、战绩与本机编排沿用同一条金色细线。 */
 #personalPage {
   --gutter:clamp(14px,2.2vw,28px);
   --line:var(--night-line);
@@ -37,9 +37,20 @@
   gap:clamp(22px,4vw,68px);align-items:center;min-height:136px;margin:0;padding:14px var(--gutter);
   isolation:isolate;overflow:hidden;clip-path:var(--night-cut);
   background:
-    radial-gradient(ellipse 25% 170% at var(--axis) 52%,#8c96b85e,transparent 100%),
-    linear-gradient(110deg,#23293d,#262f47 48%,#35415e 76%,#20293e);
+    radial-gradient(ellipse 26% 160% at var(--axis) 56%,#b8caef4d,transparent),
+    linear-gradient(110deg,#8aa0dd10,transparent 42%,#7796cd26 76%,transparent);
   box-shadow:inset 0 1px #dfbd8a35,inset 0 -1px #cbd6ff21
+}
+#personalPage .personal-game:before{
+  content:"";pointer-events:none;position:absolute;inset:0 0 0 28%;z-index:-2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='140' viewBox='0 0 800 140' preserveAspectRatio='none' fill='none' stroke='%23b3caff' stroke-width='.8'%3E%3Cpath opacity='.31' d='M0 81C154 81 190 128 310 66S429 1 532 66 680 115 800 61'/%3E%3Cpath opacity='.15' d='M0 82C154 82 175 130 299 66S435 13 530 66 690 112 800 54'/%3E%3Cpath stroke='%23eac892' opacity='.33' d='M0 85C175 50 235 45 346 87S453 118 571 66 708 27 800 70'/%3E%3Cpath opacity='.4' stroke-dasharray='1 5' d='M0 68Q154 75 245 49T443 78 658 64 800 79'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent,black 24% 86%,transparent)
+}
+#personalPage .personal-portrait{
+  --ring:clamp(78px,12vw,108px);
+  background:
+    radial-gradient(circle at var(--axis) 59%,transparent calc(var(--ring) - 1px),#efd09085 var(--ring),transparent calc(var(--ring) + 1px) calc(var(--ring) + 5px),#efc88835 calc(var(--ring) + 6px),transparent calc(var(--ring) + 7px)),
+    repeating-linear-gradient(113deg,transparent 0 68px,#d4deff09 68px 69px)
 }
 .personal-portrait,.personal-portrait:before,.personal-portrait:after{
   pointer-events:none;position:absolute;inset:0;content:""
@@ -75,7 +86,7 @@
 #personalPage #personalKuro{border-color:#e2e9ff52;color:#e7eeff;background:#c9d6ff0a}
 #personalPage #personalKuro:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;rotate:45deg;margin-left:2px}
 #personalPage :is(#personalKuro.is-connect,.matrix-import-button){
-  background:#f4d39b;color:#201e28;border-color:transparent
+  background:linear-gradient(112deg,#ffe6bc,#edc480);color:#201e28;border-color:transparent
 }
 
 /* 折叠标题与同步操作各自可聚焦，刷新记录不会替换按钮。 */
@@ -99,7 +110,7 @@
 }
 #personalPage #matrixRead{
   position:absolute;top:calc(var(--bar) / 2);transform:translateY(-50%);right:0;z-index:1;
-  color:#111b2d;background:var(--night-blue);border-color:transparent
+  color:#111b2d;background:linear-gradient(112deg,#cfdeff,var(--night-blue));border-color:transparent
 }
 #personalPage #matrixRead:before{
   content:"";flex:none;width:15px;height:15px;background:currentColor;
@@ -110,6 +121,11 @@
 #personalPage .matrix-empty,#personalPage .matrix-read-error{
   display:flex;align-items:center;gap:10px;margin:0;padding:14px 0;line-height:1.7;
   color:var(--night-sub);font-size:13px;overflow-wrap:anywhere
+}
+#personalPage .matrix-empty:after{
+  content:"";flex:1;min-width:0;height:18px;
+  background:repeating-linear-gradient(113deg,#c1d2ff4d 0 1px,transparent 1px 6px);
+  mask-image:linear-gradient(90deg,transparent 36%,#000);
 }
 .matrix-empty:before{
   content:"";flex:none;width:22px;height:22px;
@@ -125,6 +141,16 @@
   margin-left:10px
 }
 #personalPage .matrix-import-actions:empty,#personalPage .matrix-real-meta:empty{display:none}
+#personalPage .matrix-score-card .matrix-score-line{filter:drop-shadow(0 2px 4px #82adff4d)}
+#personalPage .matrix-score-card #matrixScoreFill stop:first-child{stop-opacity:.17}
+#personalPage :is(.matrix-score-heading,.matrix-teams-heading) h3{display:flex;align-items:center;gap:8px}
+#personalPage :is(.matrix-score-heading,.matrix-teams-heading) h3:before{
+  content:"";height:13px;width:3px;transform:skew(-14deg);background:var(--night-gold);margin-inline:2px
+}
+#personalPage .matrix-real-team.chart-selected{
+  background:linear-gradient(95deg,#a6c1ff1c,transparent 62%);box-shadow:inset 2px 0 var(--night-gold)
+}
+#personalPage .matrix-real-team.chart-selected>summary>b{color:var(--night-gold)}
 #personalPage .matrix-import-restore{padding:0 3px;border:0;color:var(--night-sub);font-size:12px}
 #accountMatrixBody .matrix-real-stats{
   grid-row:1;display:grid;grid-template-columns:1.25fr repeat(2,minmax(0,1fr));align-items:center;
@@ -157,9 +183,10 @@
 .matrix-score-dot.selected{stroke:var(--night-gold);fill:#ffe4b7;filter:drop-shadow(0 0 5px #ffc87966)}
 .matrix-team-axis.selected{fill:var(--night-gold);font-weight:700}
 #personalPage .matrix-point-hit:focus-visible{stroke:var(--night-gold);outline:0}
-.matrix-chart-selection{
+#personalPage .matrix-chart-selection{
   margin-top:9px;padding:9px 10px 9px 14px;border-left:2px solid var(--night-gold);
-  background:linear-gradient(95deg,#a6c1ff13,transparent);min-width:0
+  background:linear-gradient(98deg,#afc9ff14,transparent 70%),linear-gradient(90deg,#b2ceff33,transparent) left bottom/100% 1px no-repeat;
+  min-width:0
 }
 .matrix-chart-selection>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .matrix-chart-selection>div>span,.matrix-chart-selection small{font:12px/1.6 var(--font-body);color:var(--night-sub)}
@@ -169,7 +196,6 @@
 #personalPage #matrixChartTeam{padding:0 6px;border:0}
 .matrix-real-teams{margin-top:10px}
 .matrix-real-team{border-top:1px solid var(--line);min-width:0}
-.matrix-real-team.chart-selected{background:linear-gradient(95deg,#a6c1ff15,transparent);box-shadow:inset 2px 0 var(--night-gold)}
 .matrix-real-team>summary{min-height:54px;padding:6px 10px;gap:12px}
 .matrix-team-order{font:italic 700 22px/1 var(--num);color:#9caecd}
 .matrix-team-name{min-width:0;flex:1}
@@ -187,7 +213,7 @@
 }
 .matrix-team-meta,.matrix-real-buffs{font-size:12px;color:var(--night-sub);margin-top:6px}
 .matrix-real-buffs,.matrix-real-buffs span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.matrix-real-buffs span{background:#a6c1ff0c;color:var(--night-ink);padding:3px 7px}
+#personalPage .matrix-real-buffs span{color:var(--night-ink);padding:2px}
 .matrix-real-buffs img{width:22px;height:22px;object-fit:contain}
 .matrix-real-buffs:empty{display:none}
 @container record (min-width:840px){
@@ -221,7 +247,7 @@
   .matrix-results>section{padding:12px 0}
   .matrix-score-heading h3,.matrix-teams-heading h3{font-size:17px}
   .matrix-score-chart{height:192px}
-  .matrix-chart-selection{padding:7px 0 7px 10px;gap:5px 12px}
+  #personalPage .matrix-chart-selection{padding:7px 0 7px 10px;gap:5px 12px}
   .matrix-chart-selection>strong{font-size:21px}
   .matrix-chart-selection>strong small{display:none}
   #personalPage #matrixChartTeam{font-size:12px}
@@ -231,7 +257,7 @@
   #accountMatrixBody .matrix-real-meta span{font-size:inherit}
   #personalPage .matrix-import-actions{flex-direction:column;align-items:flex-end}
   #personalPage .matrix-import-restore{font-size:11px}
-  .matrix-chart-selection{display:grid;grid-template-columns:1fr auto;gap:0 5px}
+  #personalPage .matrix-chart-selection{display:grid;grid-template-columns:1fr auto;gap:0 5px}
   .matrix-chart-selection>div{grid-row:1/3}
   .matrix-chart-selection>strong{justify-self:end;padding-right:6px}
   #personalPage #matrixChartTeam{min-height:34px}
@@ -251,6 +277,8 @@
     --portrait-size:clamp(233px,45vw,282px);--axis:81%;min-height:145px;
     flex-direction:column;gap:9px;align-items:flex-start;padding:14px 17px
   }
+  #personalPage .personal-game:before{inset-inline-start:36%;opacity:.75}
+  #personalPage .matrix-empty:after{display:none}
   #personalAccountSummary{max-width:73%}
   #personalName{font-size:22px;margin:4px 0}
   #personalName small{font-size:13px}
@@ -299,7 +327,8 @@
 @media(hover:hover){
   #personalPage button:not(:disabled):hover{filter:brightness(1.1);border-color:var(--night-gold)}
   #personalPage .matrix-point-hit:hover+.matrix-score-dot{stroke:var(--night-gold);fill:var(--night-gold)}
-  .matrix-real-team>summary:hover{background:#a6c1ff0a}
+  #personalPage .matrix-real-team>summary:hover{background:linear-gradient(102deg,#a6c1ff12,transparent)}
+  #personalPage .matrix-real-team>summary:hover .matrix-team-chevron{border-color:var(--night-gold)}
   #accountMatrixSection>summary:hover h2{color:var(--night-gold)}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -307,6 +336,19 @@
   #personalPage .matrix-sync[aria-busy=true]:before{animation:account-spin 1s linear infinite}
   #personalPage .matrix-real-team[open] .matrix-team-content,#accountMatrixSection[open] #accountMatrixBody{animation:matrix-enter .2s ease-out}
   @keyframes account-spin{to{rotate:360deg}}
+  #personalPage .personal-game:before{animation:personal-signal .75s ease-out}
+  #personalPage .personal-portrait:before{animation:personal-arrival .54s cubic-bezier(.2,.7,.3,1)}
+  #personalPage .matrix-score-dot.selected{animation:personal-point .32s ease-out}
+  #personalPage .matrix-score-dot{transition:stroke .16s,fill .16s}
+  #personalPage .matrix-team-order{transition:transform .2s,color .2s}
+  #personalPage :is(#personalKuro,#localPlanOpen):after{transition:translate .2s ease}
+  @keyframes personal-arrival{from{opacity:.25;transform:translateX(13px)}}
+  @keyframes personal-signal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes personal-point{from{r:3px}60%{r:7px}to{r:6px}}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #personalPage .matrix-real-team>summary:hover .matrix-team-order{transform:translateX(2px);color:var(--night-blue)}
+  #personalPage :is(#personalKuro,#localPlanOpen):hover:after{translate:3px 0}
 }
 
 /* 首次连接与暂无战绩：展示本期目标和已有草稿，不伪造实战记录。 */
@@ -320,30 +362,61 @@
 #localPlanSummary{gap:12px 28px;flex-wrap:wrap;margin:14px 0 2px;font-size:13px;color:var(--night-sub)}
 #localPlanSummary span{gap:9px}
 #localPlanSummary b{font:italic 700 23px/1.2 var(--num);color:var(--night-gold)}
-#localBossRoute{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;isolation:isolate;position:relative;overflow:hidden;clip-path:var(--night-cut);background:linear-gradient(108deg,#222a41,#191e2e)}
-#personalPage #localBossRoute button{
-  display:grid;align-items:center;justify-items:center;position:relative;isolation:isolate;overflow:hidden;gap:0;
-  border:none;border-radius:0;padding:0;min-width:0;white-space:normal;color:var(--night-ink);
-  background:radial-gradient(ellipse at 50% 40%,#adbdff19,transparent 72%)
+#personalPage #localBossRoute{
+  --art:clamp(118px,13vw,162px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  margin:12px 0 5px;counter-reset:boss-position;isolation:isolate;position:relative;
+  background:linear-gradient(90deg,transparent,#eac78773 10%,#bdd5ff36 49%,#eac78773 90%,transparent) center calc(var(--art) + 2px)/100% 1px no-repeat
 }
-#localBossRoute button+button:before{position:absolute;content:"";height:100%;left:0;width:1px;background:linear-gradient(transparent,#cddafc42,transparent)}
-#localBossRoute img{display:block;width:100%;height:clamp(85px,12vw,149px);object-fit:contain;scale:1.08;opacity:.85;mask-image:linear-gradient(black 40%,transparent 94%)}
-#localBossRoute span{position:absolute;bottom:9px;font:700 clamp(12px,1.3vw,18px)/1.4 var(--title);text-shadow:0 1px 4px #090d1d}
-#personalPage #localBossRoute button:is(:hover,:focus-visible){background-color:#d0dcff0f;color:var(--night-gold)}
+#personalPage #localBossRoute button{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--art) auto;align-items:center;justify-items:center;
+  position:relative;isolation:isolate;gap:0;counter-increment:boss-position;
+  border:none;border-radius:0;padding:0;min-width:0;white-space:normal;color:var(--night-ink);
+  background:radial-gradient(ellipse at 50% 46%,#a2beff19,transparent 65%)
+}
+#personalPage #localBossRoute button:before{
+  content:counter(boss-position,decimal-leading-zero);position:absolute;top:4%;left:10%;z-index:-1;
+  font:italic 700 clamp(27px,3.4vw,48px)/1 var(--num);color:transparent;
+  -webkit-text-stroke:1px #b2cbff50
+}
+#personalPage #localBossRoute button:after{
+  content:"";position:absolute;top:calc(var(--art) - 2px);width:7px;height:7px;
+  transform:rotate(45deg);border:1px solid var(--night-gold);background:var(--night-panel);
+  box-shadow:0 0 0 3px var(--night-bg)
+}
+#personalPage #localBossRoute img{
+  display:block;width:100%;height:100%;grid-row:1;object-fit:contain;
+  mask-image:radial-gradient(ellipse calc(var(--art) * .54) 51%,black 62%,transparent 100%);
+  filter:drop-shadow(0 4px 11px #8cacfd21)
+}
+#personalPage #localBossRoute span{
+  grid-row:2;padding-top:14px;text-align:center;
+  font:700 clamp(12px,1.3vw,18px)/1.4 var(--title);text-shadow:0 1px 4px #090d1d
+}
+#personalPage #localBossRoute button:is(:hover,:focus-visible){color:var(--night-gold)}
+#personalPage #localBossRoute button:is(:hover,:focus-visible):after{background:var(--night-gold);box-shadow:0 0 9px #efc88877}
 #personalPage #localBossRoute button:focus-visible{outline-offset:-4px}
 @media(prefers-reduced-motion:no-preference){
-  #localBossRoute img{transition:scale .3s ease,opacity .25s ease}
-  #localBossRoute button:is(:hover,:focus-visible) img{scale:1.16;opacity:1}
+  #personalPage #localBossRoute button{animation:personal-route .36s ease-out backwards}
+  #personalPage #localBossRoute button:nth-child(2){animation-delay:40ms}
+  #personalPage #localBossRoute button:nth-child(3){animation-delay:80ms}
+  #personalPage #localBossRoute button:nth-child(4){animation-delay:120ms}
+  #personalPage #localBossRoute button:nth-child(5){animation-delay:160ms}
+  #personalPage #localBossRoute img{transition:transform .3s ease}
+  #personalPage #localBossRoute button:is(:hover,:focus-visible) img{transform:translateY(-3px) scale(1.045)}
+  @keyframes personal-route{from{opacity:.3;transform:translateY(6px)}}
 }
 @media(max-width:800px){
   #personalPage .local-heading h2{font-size:18px;gap:8px}
   .local-heading h2:before{margin:0 3px}
   .local-heading{min-height:48px}
-  #localBossRoute img{height:clamp(96px,24vw,134px);object-fit:cover;object-position:center;scale:1.04}
+  #personalPage #localBossRoute{--art:clamp(80px,23vw,132px)}
+  #personalPage #localBossRoute button:before{display:none}
+  #personalPage #localBossRoute button{overflow:hidden}
+  #personalPage #localBossRoute img{object-fit:cover;mask-image:radial-gradient(ellipse 55% 51%,black 62%,transparent 100%)}
   #localPlanSummary{font-size:12px;gap:14px}
   #localPlanSummary b{font-size:21px}
 }
 @media(max-width:380px){
   #personalPage .local-heading h2{font-size:16px}
-  #localBossRoute span{font-size:11px}
+  #personalPage #localBossRoute span{font-size:11px}
 }

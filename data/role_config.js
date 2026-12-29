@@ -23,16 +23,34 @@ function roleProps(list){
     name:roleText(p.attributeName ?? p.name ?? p.key),value:roleText(p.attributeValue ?? p.value)
   })).filter(p=>p.name && p.value!=="");
 }
+const ROLE_SKILL_TYPES=["常态攻击","共鸣技能","共鸣回路","共鸣解放","变奏技能"];
+function roleSkillLevels(data){
+  // 同一技能可能出现多次，沿用小维的最高等级与固定顺序。旧缓存缺技能时留空。
+  if(!Array.isArray(data.skillList)){
+    return Array.isArray(data.skills)?ROLE_SKILL_TYPES.map((_,i)=>roleInteger(data.skills[i],0,20)):null;
+  }
+  return ROLE_SKILL_TYPES.map(type=>{
+    let best=null;
+    for(const row of data.skillList){
+      if((row?.skill?.type??row?.type)!==type)continue;
+      const level=roleInteger(row.level,0,20);
+      if(level!=null && (best==null || best<level))best=level;
+    }
+    return best;
+  });
+}
 function normalizeRoleDetail(data,cid){
   if(typeof data==="string") {try{data=JSON.parse(data);}catch(e){data=null;}}
   if(!data || typeof data!=="object" || Array.isArray(data)) throw new Error("角色详情返回结构不完整");
   const role=data.role||{}, expected=String(cid);
   if(role.roleId!=null && String(role.roleId)!==expected) throw new Error("接口返回的角色与所选角色不一致");
   const wd=data.weaponData||{}, w=wd.weapon||data.weapon||{}, pd=data.phantomData||{};
-  const chain=Array.isArray(data.chainList) ? data.chainList.filter(c=>c && (c.unlocked===true || c.unlocked===1)).length : roleInteger(data.chain ?? data.chainLevel,0,6);
+  const chain=Array.isArray(data.chainList) ? data.chainList.filter(c=>c && (c.unlocked===true || c.unlocked===1)).length : roleInteger(data.chain ?? data.chainLevel ?? role.chainUnlockNum,0,6);
   let stats=data.roleAttributeList ?? data.attributeData ?? data.attributes ?? data.attributeList ?? data.props ?? [];
   if(stats && !Array.isArray(stats) && typeof stats==="object") stats=stats.attributeList||stats.attributes||stats.list||Object.entries(stats).map(([name,value])=>({name,value}));
-  const echoes=(pd.equipPhantomList || data.echoes || []).filter(Boolean).slice(0,5).map(e=>{
+  const equipped=pd.equipPhantomList ?? data.echoes;
+  const echoesAvailable=Array.isArray(equipped) && data.echoesAvailable!==false;
+  const echoes=(Array.isArray(equipped)?equipped:[]).filter(Boolean).slice(0,5).map(e=>{
     const p=e.phantomProp||e, f=e.fetterDetail||{};
     return {id:roleText(p.phantomId ?? e.id),name:roleText(p.name||e.name),icon:rolePublicIcon(p.iconUrl||e.icon),
       level:roleInteger(e.level,0,25),cost:roleInteger(e.cost ?? p.cost,0,4),set:roleText(f.name||e.set),
@@ -42,11 +60,17 @@ function normalizeRoleDetail(data,cid){
   });
   if(!data.role && !data.weaponData && !data.chainList && !data.stats && !data.echoes && !data.attributeData && !data.attributes)
     throw new Error("角色详情未包含配置数据");
+  const branch=Array.isArray(data.skillBranchList) && data.skillBranchList.find(b=>b && data.activeBranchId && String(b.branchId)===String(data.activeBranchId));
+  const modal=branch?.branchName||"";
+  const echoModal=expected!=="1109"?"":modal.includes("霜渐")?"frost":modal.includes("声骸")?"phantom":
+    ["phantom","frost"].includes(data.echoModal)?data.echoModal:"";
   return {id:expected,level:roleInteger(data.level ?? role.level,1,90),chain:roleInteger(chain,0,6),
     weapon:{id:roleText(w.weaponId ?? w.id),name:roleText(w.weaponName||w.name),type:roleText(w.weaponTypeName||w.type),
       rank:roleInteger(w.weaponStarLevel ?? w.rank,1,5),icon:rolePublicIcon(w.weaponIcon||w.icon)},
     refinement:roleInteger(wd.resonLevel ?? data.refinement,1,5),weaponLevel:roleInteger(wd.level ?? data.weaponLevel,1,90),
-    stats:roleProps(data.stats||stats),echoes,at:Date.now()};
+    skills:roleSkillLevels(data),weaponBreach:roleInteger(wd.breach??data.weaponBreach,0,6),echoModal,
+    echoStats:roleProps(data.equipPhantomAddPropList||data.echoStats),
+    stats:roleProps(data.stats||stats),echoes,echoesAvailable,at:Date.now()};
 }
 function roleAccountKey(){
   return typeof KURO!=="undefined" && KURO.user ? String(KURO.user.roleId||"")+":"+String(KURO.user.serverId||"") : "";
@@ -63,14 +87,28 @@ function roleLoadCache(){
 }
 function roleSnapshot(value,id){
   if(!value || typeof value!=="object") return null;
-  return normalizeRoleDetail({role:{roleId:id},level:value.level,chain:value.chain,
-    weapon:value.weapon,refinement:value.refinement,weaponLevel:value.weaponLevel,stats:value.stats||[],echoes:value.echoes||[]},id);
+  const detail=normalizeRoleDetail({role:{roleId:id},level:value.level,chain:value.chain,
+    skills:value.skills,weaponBreach:value.weaponBreach,echoStats:value.echoStats,echoModal:value.echoModal,
+    weapon:value.weapon,refinement:value.refinement,weaponLevel:value.weaponLevel,stats:value.stats||[],echoes:value.echoes||[],
+    echoesAvailable:value.echoesAvailable??Boolean(value.echoes?.length)},id);
+  detail.at=Number.isSafeInteger(value.at)?value.at:0;
+  return detail;
 }
-function roleResetAccount(){
-  if(typeof resetAccountMatrix==="function")resetAccountMatrix();
-  ROLE_SESSION++; ROLE_CACHE={account:roleAccountKey(),roles:{}};
+function roleResetAccount(keepOwned=false){
+  const account=roleAccountKey(),roles={};
+  if(keepOwned && KURO.user?.roleId && KURO.user.serverId && account===ROLE_CACHE.account){
+    for(const c of kuroRoster()){
+      if(ROLE_CACHE.roles[c.id])roles[c.id]=ROLE_CACHE.roles[c.id];
+    }
+  }
+  ROLE_SESSION++; ROLE_CACHE={account,roles};
   ROLE_PENDING.clear();ROLE_ERRORS.clear();ROLE_ACCESS=null;ROLE_BINDING=null;ROLE_SYNC_PROMISE=null;
-  try{localStorage.removeItem(ROLE_DETAIL_KEY);}catch(e){}
+  try{
+    if(Object.keys(roles).length)localStorage.setItem(ROLE_DETAIL_KEY,JSON.stringify(ROLE_CACHE));
+    else localStorage.removeItem(ROLE_DETAIL_KEY);
+  }catch(e){}
+  if(ROLE_DIALOG?.training)closeRoleDialog();
+  if(typeof resetAccountMatrix==="function")resetAccountMatrix();
   if(ROLE_DIALOG) renderRoleDialog();
 }
 function roleEnsureAccount(){if(ROLE_CACHE.account!==roleAccountKey()) roleResetAccount();}
@@ -90,7 +128,7 @@ function roleConfigOf(team,cid){
   return {chain:own("chain") ? roleInteger(cfg.chain,0,6) : detail.chain??null,weapon,
     refinement:own("refinement") ? roleInteger(cfg.refinement,1,5) : detail.refinement??(id?1:null),
     weaponLevel:own("weaponLevel") ? roleInteger(cfg.weaponLevel,1,90) : detail.weaponLevel??null,
-    detail:{...detail,echoModal:cfg.echoModal||""},source:ROLE_CACHE.account===roleAccountKey() && ROLE_CACHE.roles[cid] ? "account" : detail.id?"snapshot":"empty",manual:Object.keys(cfg).some(k=>["chain","weaponId","refinement","weaponLevel"].includes(k))};
+    detail:{...detail,echoModal:cfg.echoModal||detail.echoModal||""},source:ROLE_CACHE.account===roleAccountKey() && ROLE_CACHE.roles[cid] ? "account" : detail.id?"snapshot":"empty",manual:Object.keys(cfg).some(k=>["chain","weaponId","refinement","weaponLevel"].includes(k))};
 }
 function cleanRoleConfigs(raw){
   const out={};
@@ -170,7 +208,10 @@ async function fetchRoleDetail(cid,force){
   try{return await task;}catch(e){if(session===ROLE_SESSION) ROLE_ERRORS.set(cid,kuroSafeText(e.message||e));throw e;}
   finally{if(ROLE_PENDING.get(cid)===task) ROLE_PENDING.delete(cid);}
 }
-function roleRefreshViews(){ renderSummary();if(ROLE_DIALOG) renderRoleDialog(); }
+function roleRefreshViews(){
+  renderSummary();window.renderPersonalDashboard?.();
+  if(ROLE_DIALOG) renderRoleDialog();
+}
 let ROLE_SYNC_PROMISE=null;
 function roleSyncTeams(force){
   if(ROLE_SYNC_PROMISE) return ROLE_SYNC_PROMISE;
@@ -301,13 +342,14 @@ function bindRoleConfigControls(root){
 function renderRoleDialog(){
   const root=document.getElementById("roleDlg");if(!root) return;
   if(!ROLE_DIALOG){root.hidden=true;return;}
+  if(ROLE_DIALOG.training){window.trainingOverview.showDetail(ROLE_DIALOG);return;}
   const team=findTeam(ROLE_DIALOG.teamId),c=CH_INDEX[ROLE_DIALOG.cid];
   if(!team || !c || !team.members.some(m=>m && m.id===c.id)){closeRoleDialog();return;}
   root.hidden=false;
   const cfg=roleConfigOf(team,c.id),detail=cfg.detail;
   const tab=ROLE_DIALOG.tab||"config",busy=ROLE_PENDING.has(c.id),err=ROLE_ERRORS.get(c.id)||"";
   const weapons=Object.values(ROLE_WEAPONS).filter(w=>w.type===c.weapon);
-  const html=`<div class="role-hero"><img class="role-portrait" src="${charIcon(c)}" alt="${esc(characterLabel(c))}"><div><span class="role-eyebrow">RESONATOR / 角色档案</span><h2 id="roleDialogTitle">${esc(characterLabel(c))}</h2><p>${esc(c.element)} · ${esc(c.weapon)} · ${detail.level?"Lv. "+detail.level:"等级未读取"}</p><span class="role-source">${cfg.manual?"含手动配置":cfg.source==="account"?"账号配置":cfg.source==="snapshot"?"配置快照":"待配置"}</span></div><button class="role-close" id="roleClose" aria-label="关闭角色详情">✕</button></div>
+  const html=`<div class="role-hero"><img class="role-portrait" src="${charIcon(c)}" alt="${esc(characterLabel(c))}"><div><span class="role-eyebrow">RESONATOR / 角色档案</span><h2 id="roleDialogTitle">${esc(characterLabel(c))}</h2><p>${elementIcon(c.element)}${esc(c.element)} · ${esc(c.weapon)} · ${detail.level?"Lv. "+detail.level:"等级未读取"}</p><span class="role-source">${cfg.manual?"含手动配置":cfg.source==="account"?"账号配置":cfg.source==="snapshot"?"配置快照":"待配置"}</span></div><button class="role-close" id="roleClose" aria-label="关闭角色详情">✕</button></div>
     <div class="role-toolbar"><div class="role-tabs">${[["config","配置"],["stats","面板"],["echoes","声骸"]].map(([key,label])=>`<button data-role-tab="${key}" class="${tab===key?"on":""}" aria-pressed="${tab===key}">${label}</button>`).join("")}</div><button class="btn ghost" id="roleRefresh" ${busy || !KURO_CRED.token?"disabled":""}>${busy?"读取中…":"↻ 读取账号配置"}</button></div>
     ${err?`<div class="role-read-error" role="status">${esc(err)}</div>`:""}
     ${!KURO_CRED.token?'<p class="role-local-note">当前为本地配置。登录库街区后，会自动读取队伍角色的声骸与可用面板。</p>':""}
@@ -340,7 +382,10 @@ function openRoleDialog(teamId,cid){
 }
 function closeRoleDialog(){
   const prior=ROLE_DIALOG;ROLE_DIALOG=null;const root=document.getElementById("roleDlg");if(root) root.hidden=true;
-  if(prior && prior.focus && prior.focus.isConnected) prior.focus.focus({preventScroll:true});
+  if(prior?.training){
+    document.getElementById("roleDialogBody").textContent="";
+    window.trainingOverview.returnFocus(prior.cid);
+  }else if(prior && prior.focus && prior.focus.isConnected) prior.focus.focus({preventScroll:true});
 }
 function initRoleDialog(){
   roleLoadCache();const root=document.getElementById("roleDlg");if(!root) return;
@@ -349,7 +394,7 @@ function initRoleDialog(){
     if(!ROLE_DIALOG) return;
     if(ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();closeRoleDialog();}
     if(ev.key==="Tab"){
-      const controls=[...root.querySelectorAll('button:not(:disabled),select:not(:disabled),input:not(:disabled)')].filter(el=>el.getClientRects().length>0);
+      const controls=[...root.querySelectorAll('button:not(:disabled),select:not(:disabled),input:not(:disabled),summary,a[href]')].filter(el=>el.getClientRects().length>0);
       const first=controls[0],last=controls[controls.length-1];
       if(ev.shiftKey && document.activeElement===first){ev.preventDefault();last.focus();}
       else if(!ev.shiftKey && document.activeElement===last){ev.preventDefault();first.focus();}

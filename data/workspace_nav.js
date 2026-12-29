@@ -140,12 +140,14 @@
   window.renderPersonalDashboard=()=>{
     if(active!=='personal')return;
     renderLocalPlan();
+    window.trainingOverview?.render();
     const box=document.getElementById('personalAccountSummary');
     const count=(KURO.ownedIds||[]).length||(KURO.ownedNames||[]).length;
     const cached=ROLE_CACHE.account===roleAccountKey()?Object.keys(ROLE_CACHE.roles||{}).length:0;
     const linked=Boolean(KURO.user&&KURO_CRED.token);
     const name=KURO.user?.roleName||KURO.user?.nickname||KURO.user?.name;
     const level=Number(KURO.user?.level);
+    const world=Number(KURO.user?.worldLevel);
     const expired=linked&&matrixLoginExpired();
     const teamCount=state.teams.filter(t=>t.on).length;
     document.getElementById('activePlan').innerHTML=`<span>${esc(state.period.label||'当前编排')}</span><span>${teamCount} 队上场</span>`;
@@ -153,7 +155,7 @@
     action.textContent=linked?'管理账号':'连接库街区';
     action.classList.toggle('is-connect',!linked);
     box.innerHTML=`<div class="account-caption">KURO BBS<span class="account-state ${expired?'expired':linked?'connected':''}">${expired?'登录过期':linked?'已连接':count?'本机缓存':'未连接'}</span></div>
-      <h2 id="personalName">${esc(name||(linked?'鸣潮账号':'连接鸣潮账号'))}${linked&&level>0?`<small>Lv. ${level}</small>`:''}</h2>
+      <h2 id="personalName">${esc(name||(linked?'鸣潮账号':'连接鸣潮账号'))}${linked&&level>0?`<small>Lv. ${level}${world>0?` · 索拉 ${world} 阶`:""}</small>`:''}</h2>
       ${linked||count?`<div class="personal-game-stats"><span>已拥有角色 <b>${count}</b></span><span>已读取配置 <b>${cached}</b></span></div>`:'<p>登录凭据仅保存在本机</p>'}`;
   };
   function sync(){
@@ -168,7 +170,17 @@
     if(['pool','teams','waves'].includes(view))view='planner';
     if(!routes[view] && view!=='character')return;
     const changed=active!==view;
-    if(changed){scrolls[active]=window.scrollY;document.getElementById('libraryDialog').hidden=true;closeTeamPop();if(ROLE_DIALOG)closeRoleDialog();if(BOSS_DIALOG)closeBossDialog();setPoolOpen(false);}
+    if(changed){
+      scrolls[active]=window.scrollY;
+      document.getElementById('libraryDialog').hidden=true;
+      closeTeamPop();
+      if(ROLE_DIALOG)closeRoleDialog();
+      if(BOSS_DIALOG)closeBossDialog();
+      if(BUFF_DIALOG)closeBuffDialog();
+      if(!document.getElementById('kuroDlg').hidden)setKuroOpen(false);
+      if(document.getElementById('posterDlg').open)window.setPosterOpen(false);
+      setPoolOpen(false);
+    }
     if(changed&&view==='boss')bossOrigin=['personal','library'].includes(active)?active:'planner';
     if(view==='boss')document.getElementById('bossAtlasBack').textContent={library:'返回图鉴',personal:'返回个人中心',planner:'返回编排'}[bossOrigin];
     if(changed&&view==='character')scrolls.character=0;
@@ -202,7 +214,7 @@
     const options=['',...categories[libraryKind]];
     if(libraryKind==='weapon')options.push('投影');
     const ranks=libraryKind==='character'?['5','4']:['5','4','3','2','1'];
-    document.getElementById('libraryFilter').innerHTML=options.map(value=>`<button type="button" data-archive-filter="${esc(value)}" aria-pressed="${filterValue===value}" style="--filter-color:${EL_COLOR[value]||'#8b729c'}">${libraryKind==='boss'?resistanceIcon(value):value?'<i aria-hidden="true"></i>':''}${esc(value||'全部')}</button>`).join('');
+    document.getElementById('libraryFilter').innerHTML=options.map(value=>`<button type="button" data-archive-filter="${esc(value)}" aria-pressed="${filterValue===value}" style="--filter-color:${EL_COLOR[value]||'#8b729c'}">${libraryKind==='weapon'&&value?'<i aria-hidden="true"></i>':libraryKind==='boss'?resistanceIcon(value):elementIcon(value)}${esc(value||'全部')}</button>`).join('');
     document.getElementById('libraryRarity').innerHTML=[['','全部星级'],...ranks.map(n=>[n,n+' 星'])].map(([v,name])=>`<button type="button" data-archive-rarity="${v}" aria-pressed="${rarityValue===v}">${name}</button>`).join('');
     document.getElementById('libraryRarity').hidden=libraryKind==='boss'||filterValue==='投影';
   }
@@ -222,7 +234,7 @@
     document.getElementById('libraryGrid').dataset.kind=libraryKind;
     document.getElementById('libraryResultsCount').textContent=items.length+' 条档案';
     document.querySelectorAll('[data-library-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.libraryKind===libraryKind)));
-    document.getElementById('libraryGrid').innerHTML=items.map(item=>`<button type="button" class="archive-card ${libraryKind}" data-archive-id="${item.id}" style="--archive-color:${EL_COLOR[item.element||item.res?.[0]]||'#baa172'}"><div class="archive-art"><img src="${esc(itemIcon(item))}" alt="${esc(item.name)}" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">${libraryKind==='weapon'&&skin(item)?'<span class="archive-rarity projection">投影</span>':item.rank?`<span class="archive-rarity">${'★'.repeat(item.rank)}</span>`:''}</div><div class="archive-caption"><small>${libraryKind==='boss'?bossResistanceHTML(item.res):esc(libraryKind==='weapon'?item.type:item.element)}</small><b>${esc(libraryKind==='character'?characterLabel(item):item.name)}</b><span>${esc(libraryKind==='character'?item.weapon:libraryKind==='weapon'?(skin(item)?'外观':WEAPON_DETAILS[item.id]?.stats?.['90']?.[1]?.Name||'武器'):'查看特性 ↗')}</span></div></button>`).join('')||'<div class="archive-empty">没有匹配的档案 <button type="button" data-clear-library>清空筛选</button></div>';
+    document.getElementById('libraryGrid').innerHTML=items.map(item=>`<button type="button" class="archive-card ${libraryKind}" data-archive-id="${item.id}" style="--archive-color:${EL_COLOR[item.element||item.res?.[0]]||'#baa172'}"><div class="archive-art"><img src="${esc(itemIcon(item))}" alt="${esc(item.name)}" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">${libraryKind==='weapon'&&skin(item)?'<span class="archive-rarity projection">投影</span>':item.rank?`<span class="archive-rarity">${'★'.repeat(item.rank)}</span>`:''}</div><div class="archive-caption"><small>${libraryKind==='boss'?bossResistanceHTML(item.res):libraryKind==='weapon'?esc(item.type):elementIcon(item.element)+esc(item.element)}</small><b>${esc(libraryKind==='character'?characterLabel(item):item.name)}</b><span>${esc(libraryKind==='character'?item.weapon:libraryKind==='weapon'?(skin(item)?'外观':WEAPON_DETAILS[item.id]?.stats?.['90']?.[1]?.Name||'武器'):'查看特性 ↗')}</span></div></button>`).join('')||'<div class="archive-empty">没有匹配的档案 <button type="button" data-clear-library>清空筛选</button></div>';
   }
   document.querySelectorAll('[data-library-kind]').forEach(b=>b.onclick=()=>{
     if(libraryKind===b.dataset.libraryKind)return;

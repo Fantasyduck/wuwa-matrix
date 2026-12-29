@@ -65,7 +65,7 @@ body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss
 #libraryGrid .archive-caption{display:flex;flex-wrap:wrap;gap:5px 9px;padding:11px 12px 13px;align-items:center;justify-content:space-between;min-height:0;text-align:left}
 #libraryGrid .archive-caption b{order:-1;width:100%;font:700 16px/1.4 var(--font-display);color:#192439;white-space:normal;overflow-wrap:anywhere}
 #libraryGrid .archive-caption :is(small,span){font:500 12px var(--font-body);color:#536379;margin:0}
-#libraryGrid .character .archive-caption small:before{content:'';display:inline-block;background:var(--archive-color);width:8px;height:8px;border-radius:50%;margin-right:6px}
+#libraryGrid .character .archive-caption small{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 #libraryGrid[data-kind=boss]{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 #libraryGrid .boss .archive-art{aspect-ratio:1.45;background:linear-gradient(125deg,#254056,#0d233c)}
 #libraryGrid .boss .archive-art img{padding:0}
@@ -80,7 +80,7 @@ body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss
 #libraryPage .library-source{color:#536379}
 @media(hover:hover){
  #libraryGrid .archive-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px #17355219;border-color:#76aca9}
- #libraryGrid .archive-card:hover img{transform:scale(1.055)}
+ #libraryGrid .archive-card:hover .archive-art img{transform:scale(1.055)}
 }
 /* 角色档案与武器资料 */
 #characterPage{max-width:1340px}
@@ -106,7 +106,6 @@ body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss
 #characterPage .resonator-heading .resonator-stars{margin:6px 0 14px;color:#ffe0a0}
 #characterPage .resonator-heading .resonator-meta span{display:inline-flex;gap:6px;align-items:center;background:#ffffff12;border:1px solid #d0e3ef29;border-radius:7px;color:#f5faff;font-size:13px}
 #characterPage .resonator-heading .resonator-meta span:empty{display:none}
-#characterPage .resonator-meta span:first-child:before{content:'';height:9px;width:9px;border-radius:50%;background:var(--resonator-color)}
 #characterPage .resonator-heading p:last-child:not(.resonator-stars){color:#dfebf5;max-width:42em;margin-bottom:0}
 #characterPage .resonator-tabs{margin:16px 0 12px;border-color:#cedfe3;padding:4px}
 #characterPage .resonator-content{padding:clamp(14px,2vw,26px);background:#fbfcfe;border-color:#d7e2eb;border-radius:18px}
@@ -300,5 +299,5 @@ body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss
  #libraryPage:has([data-library-kind=weapon][aria-pressed=true]) [data-archive-filter] i{width:14px;height:14px}
  #libraryGrid .archive-caption{padding-inline:5px}
  #libraryGrid .archive-caption :is(span,small){font-size:10.5px}
- #libraryGrid .character .archive-caption small:before{margin-right:3px}
+ #libraryGrid .character .archive-caption small{gap:2px}
 }
