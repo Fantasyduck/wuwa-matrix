@@ -66,8 +66,6 @@
     linear-gradient(110deg,#161b2a,#28334d 84%,#191e30);
   border-bottom:1px solid var(--night-line)
 }
-#kuroDlg .k-identity .personal-portrait{overflow:hidden;background-size:auto;mask-image:linear-gradient(90deg,transparent 28%,black 67%)}
-#kuroDlg .k-identity .personal-portrait:before{top:calc(4px - var(--portrait-size)*.24)}
 #kuroDlg .k-name{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
 #kuroDlg .k-name h2{font:700 26px/1.26 var(--night-serif);overflow-wrap:anywhere;letter-spacing:.03em}
 #kuroDlg .k-name b{font:italic 700 16px/1.2 var(--night-num);color:var(--night-gold)}

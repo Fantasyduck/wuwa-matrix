@@ -14,14 +14,10 @@ html[data-theme=light] #kuroDlg .k-identity {
   box-shadow:inset 0 1px #fff,inset 0 -1px var(--night-line)
 }
 html[data-theme=light] #kuroDlg .personal-portrait {
-  background:
-    radial-gradient(circle at var(--axis) 59%,transparent calc(var(--ring,108px) - 1px),
-      #347c9680 var(--ring,108px),transparent calc(var(--ring,108px) + 1px) calc(var(--ring,108px) + 5px),
-      #347c9640 calc(var(--ring,108px) + 6px),transparent calc(var(--ring,108px) + 7px)),
-    repeating-linear-gradient(113deg,transparent 0 68px,#347c960e 68px 69px)
+  background:radial-gradient(#1170862b .8px,transparent 1px) 0 0/16px 16px
 }
-html[data-theme=light] #kuroDlg .personal-portrait:after {
-  background:linear-gradient(0deg,#e5f1f4b3,transparent 31%)
+html[data-theme=light] #kuroDlg .personal-portrait:before {
+  filter:brightness(.5) hue-rotate(16deg) saturate(1.8)
 }
 html[data-theme=light] #kuroDlg .k-meta {color:var(--night-sub)}
 html[data-theme=light] :is(.personal-game-stats,#kuroDlg .k-meta) span+span {border-color:var(--night-line)}

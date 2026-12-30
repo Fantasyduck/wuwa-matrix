@@ -1,7 +1,7 @@
 {
   "index.html": {
-    "bytes": 204598,
-    "sha256": "6ce31698a6a23f65d16a369e7f85112a2805d7b8a702e110b59e0833224715f1"
+    "bytes": 204769,
+    "sha256": "b4d1ea8b5e5b31c9910e9c76107373d25740e16dde98e5882243a474d63c0ea1"
   },
   "_headers": {
     "bytes": 144,
@@ -20,8 +20,8 @@
     "sha256": "9dc65c8382deff2067c9443e1776320c4d7a702938ffb50dd1cabc06b97bb18f"
   },
   "data/character_archive.js": {
-    "bytes": 8816,
-    "sha256": "8ac5e60338c75b0969c8180d5b9689c0c67140c6c7b336b38b221ffa5ee5eaee"
+    "bytes": 12484,
+    "sha256": "d8bde5c8449e931198663b167e6d6317d2d57ab2afbbf561261f0e93d646dc0a"
   },
   "data/character_details.js": {
     "bytes": 1137617,
@@ -104,8 +104,12 @@
     "sha256": "f928d315eedf8241b241493bb8147f582806b826060d7e674b24cdbbb94732f2"
   },
   "data/resonator_art.js": {
-    "bytes": 15063,
-    "sha256": "8fb2f3ffdacbc7dbd342318a42b122e4251a4eed2a20513364da9826a99f9d20"
+    "bytes": 17927,
+    "sha256": "65cc092a1319f34dd680f4911cd439aa158853d0bba57f12b5fcd35d7b5a6d06"
+  },
+  "data/resonator_factions.js": {
+    "bytes": 1450,
+    "sha256": "51fcfcb9bfebb0f942ac028f478443d0ed41c3c11a46bd6b7c19c84b23b0d560"
   },
   "data/resource_assets.js": {
     "bytes": 383731,
@@ -156,8 +160,8 @@
     "sha256": "3adfabe3b5304bdf5c681edfc6ebe64e3f7dce1377b2bdf03c2dbb2b178394e2"
   },
   "styles/archives.css": {
-    "bytes": 25059,
-    "sha256": "c8b35831e5419453a9c8b565ad7ecef4b5e756f01a37c69b8872bc18f57a0153"
+    "bytes": 24837,
+    "sha256": "88ebe0a745538d8528830cffa5e7c57ef4c9da708f711513eb434b54a7b6754a"
   },
   "styles/battle-report.css": {
     "bytes": 12460,
@@ -184,12 +188,12 @@
     "sha256": "1460f9eb47978bd1e59013f6bb65756ea7ac1c6f385ce9cd8ec589a12378c1b6"
   },
   "styles/day-library.css": {
-    "bytes": 8964,
-    "sha256": "f75b8a00c35bbaee1d6a4e6bb1e84f2b6a945c17d3ee9bd71e67bd9351f5f07f"
+    "bytes": 8707,
+    "sha256": "5fb0fd5306a0d030738fc513320f1abe1326e530c922e8b4092309555bdf46a2"
   },
   "styles/day-personal.css": {
-    "bytes": 8562,
-    "sha256": "92ba09cba6c85ab9a310d6e7442d7f080a8f4b1c164962d0b1b3f297209dae18"
+    "bytes": 8256,
+    "sha256": "1b862b3cecadc9c8d331a51c84ffd1edefecc76bdacbfbc129f5cfb06da840be"
   },
   "styles/day-planner.css": {
     "bytes": 3709,
@@ -232,12 +236,12 @@
     "sha256": "98649681233b8dac281fbf4bc01f0af24aa440a0029324936e572aad2fd35db9"
   },
   "styles/night-library.css": {
-    "bytes": 25064,
-    "sha256": "305e0e50cfc9655efd676d31283be243dbbdc688283f30cef147d1891ffc3d3a"
+    "bytes": 24767,
+    "sha256": "2abe1cef3f39bac26a5369b0a8c3184760e0a098e06e4315c580be212fb7a60d"
   },
   "styles/night-personal.css": {
-    "bytes": 9025,
-    "sha256": "74dd370da209e60d43cc6540ed033adbfa3bf71ad5794e2c91bf0f482759e6c5"
+    "bytes": 8796,
+    "sha256": "6cb10a990a5269b962c6fe53b6b2a4187617da4f3884d04a6a903eea8e55b77d"
   },
   "styles/night.css": {
     "bytes": 20933,
@@ -256,12 +260,12 @@
     "sha256": "7cbd3bf405839b58fdbf84074e4c1af2780b0e84d3825b06a62b50cd4a237519"
   },
   "styles/profile-finish.css": {
-    "bytes": 28496,
-    "sha256": "41eecf26d1a0dd685416aa30697c588be37b962c0bae13c56066a76e5609a55c"
+    "bytes": 30189,
+    "sha256": "f9bf257150730a516b1fe7d5c33f6b7fb9b121d492d30ad69134151ba9f0f439"
   },
   "styles/resonator-art.css": {
-    "bytes": 3034,
-    "sha256": "c1fbc4504b6b49ad1ef1e23d1a73be0631d64362ad20d0e5f6af29349b98a64b"
+    "bytes": 8534,
+    "sha256": "f53f237fb37fa697ba55ecac86eee23188a0cf14f20d94a57a1afc38c15b81e3"
   },
   "styles/role-dossier.css": {
     "bytes": 27589,
@@ -4703,6 +4707,10 @@
     "bytes": 1580,
     "sha256": "1f777db2e8378e6b7031935f52c235eefbafe476644c27e1f5f826a9f14fa09b"
   },
+  "assets/resonators/1102-close.png": {
+    "bytes": 125819,
+    "sha256": "fba97739332bd44050af972499ae8e0e9fcec74217402ad075b26df87397551b"
+  },
   "assets/resonators/1102-feature.webp": {
     "bytes": 82204,
     "sha256": "8d339c1c3f737e9281019370e27399dd35f908b366d87448ab2a91ee44cf039e"
@@ -4714,6 +4722,10 @@
   "assets/resonators/1102-vertical.webp": {
     "bytes": 90586,
     "sha256": "bc59ffd6faaf372467e25005e5ec574d4e857651010c7c1256284bbb916cee9a"
+  },
+  "assets/resonators/1103-close.png": {
+    "bytes": 253257,
+    "sha256": "62011eb31ffb9e8f05d28859d8c342276e5b938362775a4c0f1381d15bfd3625"
   },
   "assets/resonators/1103-feature.webp": {
     "bytes": 184412,
@@ -4731,6 +4743,10 @@
     "bytes": 307210,
     "sha256": "fee084cb9dc23b0bce91b6bbb90b8356e672010c5d250e506159fc1045920604"
   },
+  "assets/resonators/1104-figure.webp": {
+    "bytes": 131086,
+    "sha256": "31b3ead609b438d19f78b083f462a96346e3a270ce2fab9c2621374fb5e5bd1c"
+  },
   "assets/resonators/1104-portrait.webp": {
     "bytes": 87102,
     "sha256": "12b3a155f8ef7013d806fe2d8df4fb8f4fdcbc95d9d830a2a507f2d5fc926527"
@@ -4742,6 +4758,10 @@
   "assets/resonators/1105-feature.webp": {
     "bytes": 491504,
     "sha256": "ec5cfec898a41d578bc289a0b28e4bd5f69ad684a082a8d9403901c9a394e8ce"
+  },
+  "assets/resonators/1105-figure.webp": {
+    "bytes": 187200,
+    "sha256": "32c461fb0a2a9536e6b4787b10801894cdc6db675d2abd6a66c6e090fa402c0e"
   },
   "assets/resonators/1105-portrait.webp": {
     "bytes": 88090,
@@ -4767,6 +4787,10 @@
     "bytes": 468628,
     "sha256": "1f62078f0f10b5d0560ae564174506fdf1dac9aad2858cc6ee8935d030ded01d"
   },
+  "assets/resonators/1107-figure.webp": {
+    "bytes": 233396,
+    "sha256": "cb4f930714e020969e0d7f8e3ac79bf068c1d284338ff10d092217391cc02d35"
+  },
   "assets/resonators/1107-portrait.webp": {
     "bytes": 82648,
     "sha256": "f8c6c497c85469c095ebf3a00e459626e1ff22174ff0a42f8913d8dbea40c735"
@@ -4778,6 +4802,10 @@
   "assets/resonators/1108-feature.webp": {
     "bytes": 365754,
     "sha256": "175f7da821901e2acb9c6a5fe40469e7ab8276c59f30e25704b338ec96e89eeb"
+  },
+  "assets/resonators/1108-figure.webp": {
+    "bytes": 251486,
+    "sha256": "fa5895e3fae7cb4f1957e8e2d3fb3f762ac9c43ad5921d5f1d1304f16508919f"
   },
   "assets/resonators/1108-portrait.webp": {
     "bytes": 82318,
@@ -4791,6 +4819,10 @@
     "bytes": 323040,
     "sha256": "70d27f4b5dccbc05bbf2436b3f7c014f37b0bac3e84a6aa0c8c12dae9ed4464d"
   },
+  "assets/resonators/1109-figure.webp": {
+    "bytes": 231568,
+    "sha256": "444b7e5d42e552fe63dfde89098bd0945aa0bcad402752c351163e8447dac4ca"
+  },
   "assets/resonators/1109-portrait.webp": {
     "bytes": 80592,
     "sha256": "22bd666e47486c9dae5aedd275b8426b740766b51e420bd71fbb3dea4e768e1d"
@@ -4803,6 +4835,10 @@
     "bytes": 400106,
     "sha256": "7376c92ba3003caa66d58974abb5069a8aea88c052a4ce13fba76abc70e1a337"
   },
+  "assets/resonators/1110-figure.webp": {
+    "bytes": 200476,
+    "sha256": "6586a2d5772e1b3a5113147017f37fab28ea66d78feaa3c560fb4a82647d8c7c"
+  },
   "assets/resonators/1110-portrait.webp": {
     "bytes": 74268,
     "sha256": "6ed399198e452deb933c5269a66213ab7cac3f2f85063e54612475854fa35994"
@@ -4810,6 +4846,10 @@
   "assets/resonators/1110-vertical.webp": {
     "bytes": 110292,
     "sha256": "28dc844622a546da5194f29f1e16101918b4867f457bb604c23e8fd4a0cbc39f"
+  },
+  "assets/resonators/1202-close.png": {
+    "bytes": 122364,
+    "sha256": "0f467141349d63a093efbd6a9f3e7504af2762425420a14c941fd40435f37890"
   },
   "assets/resonators/1202-feature.webp": {
     "bytes": 79794,
@@ -4827,6 +4867,10 @@
     "bytes": 277726,
     "sha256": "6f3885af0e9d43f1ec9d6a1c4ae4038acb12bbdf0096ef016b613d9442b6c2e0"
   },
+  "assets/resonators/1203-figure.webp": {
+    "bytes": 88102,
+    "sha256": "a8318e788ebc41ac7a1aa43c3c4e476c23dd7ba22542d1d858cb2986d2305da5"
+  },
   "assets/resonators/1203-portrait.webp": {
     "bytes": 75074,
     "sha256": "c8e8537178b91143d2662d78a115071b1ff8c6d3ae0675f75e7bf5ddc915ae04"
@@ -4834,6 +4878,10 @@
   "assets/resonators/1203-vertical.webp": {
     "bytes": 152320,
     "sha256": "fa1cdbeb03d41bf5a01da1b0ad4c2dc6518527b35df63306087b687eb584a0a4"
+  },
+  "assets/resonators/1204-close.png": {
+    "bytes": 172937,
+    "sha256": "3b06b9a26d4bc1ba0c5a7fb55e9f6257cc73efa108acb3789e6b2a50e1b2e94d"
   },
   "assets/resonators/1204-feature.webp": {
     "bytes": 103058,
@@ -4851,6 +4899,10 @@
     "bytes": 437892,
     "sha256": "ef48386c81b112251c6ee4f59cc0ec3200a1f410e10c8389cb83eaf5f0957c04"
   },
+  "assets/resonators/1205-figure.webp": {
+    "bytes": 170654,
+    "sha256": "3d5932c8acce8a82139d83f2ffe48b2f28fc987a19e05377332ca861aae8da33"
+  },
   "assets/resonators/1205-portrait.webp": {
     "bytes": 81230,
     "sha256": "694f5f7c5e5e50503fb78a4cdb8c6bd32790019d39039acee6057df5d127e334"
@@ -4862,6 +4914,10 @@
   "assets/resonators/1206-feature.webp": {
     "bytes": 571128,
     "sha256": "cbc9c6f310f65fe74267d3ef8d87c6cf6d32d6ef9c78f5001e17d0e191c8ea55"
+  },
+  "assets/resonators/1206-figure.webp": {
+    "bytes": 228984,
+    "sha256": "ae3d08b7b00b677edaf3fbf0bd923655685ce4d0f5682aba5da88048ecedaa2a"
   },
   "assets/resonators/1206-portrait.webp": {
     "bytes": 88862,
@@ -4875,6 +4931,10 @@
     "bytes": 415576,
     "sha256": "81bba966f67545a98a2f735bd7bb4e2d30fc406ff9f19c62d399011ce3ae1aa5"
   },
+  "assets/resonators/1207-figure.webp": {
+    "bytes": 256850,
+    "sha256": "367a7afbfe5792fd7fcce8c4209a68366b1a7f7e0b232149553b2576fc1d3f1d"
+  },
   "assets/resonators/1207-portrait.webp": {
     "bytes": 69284,
     "sha256": "81e7b1916f30cd92017356e2b7b17d4a450e6efa786abdd1212f4d5d73bc59e3"
@@ -4886,6 +4946,10 @@
   "assets/resonators/1208-feature.webp": {
     "bytes": 477938,
     "sha256": "914862d999332a5c8cedce8b5543d850bfa9b80dfe16098440bba05eb4daadee"
+  },
+  "assets/resonators/1208-figure.webp": {
+    "bytes": 170926,
+    "sha256": "a24019f6995e74728791183406153f5b432a1da8e4ba6fc6c73ffaaae8d88403"
   },
   "assets/resonators/1208-portrait.webp": {
     "bytes": 71070,
@@ -4899,6 +4963,10 @@
     "bytes": 417684,
     "sha256": "4728eb60d72d6c792d503a48d7822330c6044e4d79a3004a95d7e39a6f548853"
   },
+  "assets/resonators/1209-figure.webp": {
+    "bytes": 211068,
+    "sha256": "b4fbd1f26b16b23ccad87f73f28af002ed2a4117b38aafc947a365e6b8a70540"
+  },
   "assets/resonators/1209-portrait.webp": {
     "bytes": 68884,
     "sha256": "ea327483d69bdcee868573027dd77b68bf540a3daa76175153cb392c5a573374"
@@ -4910,6 +4978,10 @@
   "assets/resonators/1210-feature.webp": {
     "bytes": 452772,
     "sha256": "0f50a120365ca9a5c9ad0d5ab0cc28c694ad1f6c35ceed65ce9fabb7fe8ab2b6"
+  },
+  "assets/resonators/1210-figure.webp": {
+    "bytes": 250482,
+    "sha256": "8ad56dae98370e7f78ed6d54d1a1b6db0a738712735663b7629fdbac748d9064"
   },
   "assets/resonators/1210-portrait.webp": {
     "bytes": 84346,
@@ -4923,6 +4995,10 @@
     "bytes": 399594,
     "sha256": "2bd06f8cb197ccb03adc85876ee2c6cc962ad646f7b2aa7d3d9e404129412749"
   },
+  "assets/resonators/1211-figure.webp": {
+    "bytes": 235604,
+    "sha256": "75aaa333fe9e7bdbc4a9798a147a3105e3d5fc144bea7d7063ed7bffddcfdc1a"
+  },
   "assets/resonators/1211-portrait.webp": {
     "bytes": 88396,
     "sha256": "15bbe28e0ea7d9e8d3124498555437277ce6ef81890b870cc04ce5f77e2463b8"
@@ -4934,6 +5010,10 @@
   "assets/resonators/1212-feature.webp": {
     "bytes": 363532,
     "sha256": "8d46c31453be46bbbcac10cef1d1e79a8b3032f8e39436e72551324afa1b95cf"
+  },
+  "assets/resonators/1212-figure.webp": {
+    "bytes": 206154,
+    "sha256": "d2d2acd8c6bd137b17a700beed347684d42e69d876cda31b9cb41b72540ed800"
   },
   "assets/resonators/1212-portrait.webp": {
     "bytes": 71656,
@@ -4947,6 +5027,10 @@
     "bytes": 373412,
     "sha256": "bbe37dd72381a8cf73bf2dc21f31a2a45787e91afb93b1426d3965aac95992b3"
   },
+  "assets/resonators/1213-figure.webp": {
+    "bytes": 232924,
+    "sha256": "014b18b8eaad1110b2f4c8e71fad0b24b42788c40e28de322be6ed61f21b6007"
+  },
   "assets/resonators/1213-portrait.webp": {
     "bytes": 81426,
     "sha256": "16982ec60c2711d551636415c77ed58ec8aa1f453edc9189fcff68105bb66117"
@@ -4959,6 +5043,10 @@
     "bytes": 426836,
     "sha256": "3b2ac05c5aaef48f1738cc1a1b7d266a9245853cfc3cc390cce8460ac775392e"
   },
+  "assets/resonators/1301-figure.webp": {
+    "bytes": 167374,
+    "sha256": "93118d8dff3bf12e5ed1055015fcc02a5e3159c3406be0a89971d8d993292a61"
+  },
   "assets/resonators/1301-portrait.webp": {
     "bytes": 72922,
     "sha256": "41c533cb1f519355c06f92bd1db32a79232a7d1896118280ee5353e5d880427c"
@@ -4970,6 +5058,10 @@
   "assets/resonators/1302-feature.webp": {
     "bytes": 428278,
     "sha256": "c47b09ce01a5e9f8bf4cb11114eb1c8862176b6503581bea281693323fdd3966"
+  },
+  "assets/resonators/1302-figure.webp": {
+    "bytes": 151088,
+    "sha256": "978c82659898b4bf0a656b4f489d1672b37c7ba8fae63f32ee6faf07185c1a16"
   },
   "assets/resonators/1302-portrait.webp": {
     "bytes": 92672,
@@ -4995,6 +5087,10 @@
     "bytes": 478518,
     "sha256": "7ac539a538db4ea9eccaa6963479a29f5eabc9614f15a0783b08d68dd9aa4b7c"
   },
+  "assets/resonators/1304-figure.webp": {
+    "bytes": 166342,
+    "sha256": "990f382e4fc453d57ef68d71b3378b53c71765c57ada256d470ecaeed4417bc3"
+  },
   "assets/resonators/1304-portrait.webp": {
     "bytes": 84908,
     "sha256": "0099da8ccb04ed389f16223a6a67860852be34d905383b59be0ce8a61f3b2856"
@@ -5007,6 +5103,10 @@
     "bytes": 464538,
     "sha256": "c7147e6dace360ccd07218fccc00a9a79242b3cce9a08a5c2aa0d3d690e4aa9e"
   },
+  "assets/resonators/1305-figure.webp": {
+    "bytes": 154292,
+    "sha256": "6c74b53d3d5e9f3d21d102f3df4d2f19408cffecc109639a822e1201a372e2d1"
+  },
   "assets/resonators/1305-portrait.webp": {
     "bytes": 77052,
     "sha256": "502db8135a9f71e6814a77850eb458656682c2b159c0d87b31863378596df4e8"
@@ -5018,6 +5118,10 @@
   "assets/resonators/1306-feature.webp": {
     "bytes": 517836,
     "sha256": "bea1ca3b4fd22bf43534ef2a7847e1439e991bd4a40ed539e186cd951da14220"
+  },
+  "assets/resonators/1306-figure.webp": {
+    "bytes": 300054,
+    "sha256": "87a7dace153e40699641c8594c6bbd69db309d5dd940859a132cc2576010c490"
   },
   "assets/resonators/1306-portrait.webp": {
     "bytes": 87408,
@@ -5043,6 +5147,10 @@
     "bytes": 458232,
     "sha256": "7737262e34a9796ed9707d12d4f01629981eec3f555df2083a27a30b9595624b"
   },
+  "assets/resonators/1308-figure.webp": {
+    "bytes": 161286,
+    "sha256": "516f7b31b4ed02be4ad5955f43554da2667c1b9cd8d890b06c46121eb232cc17"
+  },
   "assets/resonators/1308-portrait.webp": {
     "bytes": 58060,
     "sha256": "85c407f718d3289f98547d3a19916d281da99a42c478714a9d8276b86e37bd0c"
@@ -5054,6 +5162,10 @@
   "assets/resonators/1311-feature.webp": {
     "bytes": 385562,
     "sha256": "6ebd7078d4213a849618de5148bd791377f1f1f969f9695a579a6c6889efb83e"
+  },
+  "assets/resonators/1311-figure.webp": {
+    "bytes": 192772,
+    "sha256": "e43e31a9ee3373d463b1ef4ad696bb015dc350222ca35fe6e64cf2a2f75268f5"
   },
   "assets/resonators/1311-portrait.webp": {
     "bytes": 76486,
@@ -5067,6 +5179,10 @@
     "bytes": 336116,
     "sha256": "e2c0ac454a837a52e4d5db2874fa93910d259d3b61d4251109129d0cc2287b7f"
   },
+  "assets/resonators/1312-figure.webp": {
+    "bytes": 185270,
+    "sha256": "d109487f30b199778e82f3042b741a5cb9ed2b699fbf8ef9007610eb08038c04"
+  },
   "assets/resonators/1312-portrait.webp": {
     "bytes": 52538,
     "sha256": "cc986429a5ed383f6cc17fb631c4e196286f46f4bf5e1d033db00060f742e10b"
@@ -5074,6 +5190,10 @@
   "assets/resonators/1312-vertical.webp": {
     "bytes": 84800,
     "sha256": "08a3dd68a1c73dbd470136509defd689fc63326f220dbc03ebc4c8270bee6028"
+  },
+  "assets/resonators/1402-close.png": {
+    "bytes": 131644,
+    "sha256": "7a6bd1c45afc8c11e0e6d20de9890d5343843140e2929fb8fe2d3d17bf9dab6b"
   },
   "assets/resonators/1402-feature.webp": {
     "bytes": 97000,
@@ -5086,6 +5206,10 @@
   "assets/resonators/1402-vertical.webp": {
     "bytes": 91788,
     "sha256": "4d1992886ff090eeef4d868462d8fff00ea6929410e44b9ca8550ab07062ff2c"
+  },
+  "assets/resonators/1403-close.png": {
+    "bytes": 135585,
+    "sha256": "6bba5dc44275387dff99b392ed08a5b99f8b6f23238fec0f712d2ba5d17aeb79"
   },
   "assets/resonators/1403-feature.webp": {
     "bytes": 97750,
@@ -5103,6 +5227,10 @@
     "bytes": 451836,
     "sha256": "8bbdf6398fdec6974faa6cceea19aecbe88e16263fd1651cdd983c3373306057"
   },
+  "assets/resonators/1404-figure.webp": {
+    "bytes": 191418,
+    "sha256": "757c7f5db75f98053c25fc3392af81b00d8bca3ab0891f5c1e61cbb2b6d777a4"
+  },
   "assets/resonators/1404-portrait.webp": {
     "bytes": 90686,
     "sha256": "3838750c6a30efacd0740d0ad854ffb8e67828fe8d5aac3cb4cbdb86f902227b"
@@ -5111,9 +5239,17 @@
     "bytes": 161778,
     "sha256": "2eece347f9d8dcf2fea29e047a07b7b8259fefac85d0d36c1d31a098cd2e88ff"
   },
+  "assets/resonators/1405-close.png": {
+    "bytes": 155385,
+    "sha256": "c009f54590e74cd2acd95efc036fd5475b32a14b0dca7ff376769a2cb437c979"
+  },
   "assets/resonators/1405-feature.webp": {
     "bytes": 325320,
     "sha256": "e47cf7b65f76833ad6d2e47576fcc651c6b86c0899e8271af91d959a18479e1c"
+  },
+  "assets/resonators/1405-figure.webp": {
+    "bytes": 90730,
+    "sha256": "71bf2e6da22fb6a9b83c247e7fba339af805473c1ddee958fe40a785727a6622"
   },
   "assets/resonators/1405-portrait.webp": {
     "bytes": 77284,
@@ -5127,6 +5263,10 @@
     "bytes": 416596,
     "sha256": "eec3af517b3e7cc8cd17111c03bbd7e9c107bcc4cd041d454b38aa9aa128172e"
   },
+  "assets/resonators/1407-figure.webp": {
+    "bytes": 234090,
+    "sha256": "a4fc0d07d03ade06f9cf4bdb877dde561a7bc2c0f034dc9a1ab8bd2d54f97e51"
+  },
   "assets/resonators/1407-portrait.webp": {
     "bytes": 88362,
     "sha256": "a429a0dc47269cd56694ee1cea80fa914e1c584af3eec0cfa9afb0c27efa59d5"
@@ -5138,6 +5278,10 @@
   "assets/resonators/1409-feature.webp": {
     "bytes": 426918,
     "sha256": "ab1bbd3983c4335ccf0e201e2b2440b852e9d0cc408293fd6c5be691566caa71"
+  },
+  "assets/resonators/1409-figure.webp": {
+    "bytes": 1035810,
+    "sha256": "08475889c8bec421b736e435a53a04d5234d9fc6f9b59c08e96679610d8daec5"
   },
   "assets/resonators/1409-portrait.webp": {
     "bytes": 358850,
@@ -5151,6 +5295,10 @@
     "bytes": 436996,
     "sha256": "10cea9c06643e47723b90d2244fdd677364afd694d2c2dffb8e441b27dde4ad2"
   },
+  "assets/resonators/1410-figure.webp": {
+    "bytes": 302650,
+    "sha256": "e2816fcf964d2111d538e217611ed36da8e648dc39e28f9a13625610c2f90364"
+  },
   "assets/resonators/1410-portrait.webp": {
     "bytes": 77476,
     "sha256": "16dc65fccf768fd0d3da58c51596d9eb829566fbca87a78282f50a0b83f36aa9"
@@ -5162,6 +5310,10 @@
   "assets/resonators/1411-feature.webp": {
     "bytes": 411840,
     "sha256": "e106889f0d1778d9e4a7d0b54a9f2e72796c037b5901d1d6a17fe4a8d4e75fbe"
+  },
+  "assets/resonators/1411-figure.webp": {
+    "bytes": 185086,
+    "sha256": "25c2769d9206b82df7ccfc0bd43ea9e8c5ddf4bd03168ac627ad74817d0fc5de"
   },
   "assets/resonators/1411-portrait.webp": {
     "bytes": 63456,
@@ -5175,6 +5327,10 @@
     "bytes": 435844,
     "sha256": "1bc3f9c320c59a4c8f1747919186f0b8a0579ecf30c2e61f6135abdd7eff39f3"
   },
+  "assets/resonators/1412-figure.webp": {
+    "bytes": 189914,
+    "sha256": "b2752f6e0cfcc52fd9ec46d4f8bf7eb9f2338790ac6240dafcf800c592753902"
+  },
   "assets/resonators/1412-portrait.webp": {
     "bytes": 75442,
     "sha256": "f45db7ed009a4130f821082aaf582f0894e134f20fc418fd4c40219570da8464"
@@ -5187,6 +5343,10 @@
     "bytes": 385768,
     "sha256": "03b40c50904801fc4177a2067093ef5d91df2a650e23d1ea3fdc38011a38fd45"
   },
+  "assets/resonators/1413-figure.webp": {
+    "bytes": 225750,
+    "sha256": "b3872f8bd69eb9344f236c3a7c758230ebdcd5b363be3e8c47a23669b592ab6a"
+  },
   "assets/resonators/1413-portrait.webp": {
     "bytes": 75196,
     "sha256": "9e73570dcbcef0f39c6e8846d2b1c76ab49980660dcf0ed3aaa19e6214709e23"
@@ -5194,6 +5354,10 @@
   "assets/resonators/1413-vertical.webp": {
     "bytes": 97336,
     "sha256": "0492c7ccd293a699a2c9375976c0f05322130753b843d0dd27710b2619e0964f"
+  },
+  "assets/resonators/1501-close.png": {
+    "bytes": 131097,
+    "sha256": "92da3b6515cbea94309c38728148c4a6c8b7478d087f8a2c523b40563d1399b5"
   },
   "assets/resonators/1501-feature.webp": {
     "bytes": 83312,
@@ -5207,6 +5371,10 @@
     "bytes": 85176,
     "sha256": "836d548250af38395f2c2985b0a992031e5cfda202caac269acd16b22faf8806"
   },
+  "assets/resonators/1502-close.png": {
+    "bytes": 110559,
+    "sha256": "0c2a08091835eeca37830e63b0f5c2bbba0453bfabce83470b6ee0c2b79186c3"
+  },
   "assets/resonators/1502-feature.webp": {
     "bytes": 75156,
     "sha256": "17d89c4dc9e7d6c370a1d9867f16df7c6fc52d24b34c5950e6ef3e98618d54d2"
@@ -5219,9 +5387,17 @@
     "bytes": 77022,
     "sha256": "c9e6205aa11b18c8b8db683f6434420b5676bb5f40b1d5381543e682321024ad"
   },
+  "assets/resonators/1503-close.png": {
+    "bytes": 170484,
+    "sha256": "2e069f228c1e0b9f9fe03d01ec1519a1c31fd51777f05ef4a6cec953eed03e12"
+  },
   "assets/resonators/1503-feature.webp": {
     "bytes": 435442,
     "sha256": "fb4f2fc15fa14d0c1875b9e92a0c23e2acbc5244176488a749f0f40009572642"
+  },
+  "assets/resonators/1503-figure.webp": {
+    "bytes": 141364,
+    "sha256": "4baf1232f86e60b0e6c08fff9a522ce6611c11e12bbb33eaadda3a5177f1b13d"
   },
   "assets/resonators/1503-portrait.webp": {
     "bytes": 90414,
@@ -5247,6 +5423,10 @@
     "bytes": 449120,
     "sha256": "a366885ddb2ebdcf2b9aaa7e887e6ace5467555f340dddd6246b19d4c08d4120"
   },
+  "assets/resonators/1505-figure.webp": {
+    "bytes": 183670,
+    "sha256": "a42dcf906d737d7c5ab71a3b8f21db2ef56f242441c333818890d78e51a61590"
+  },
   "assets/resonators/1505-portrait.webp": {
     "bytes": 90706,
     "sha256": "1985f2b6b6cfd533e1ffebb5e61cbdfe9fc363bf59eec349f2b9972d36425685"
@@ -5258,6 +5438,10 @@
   "assets/resonators/1506-feature.webp": {
     "bytes": 499748,
     "sha256": "307b955bad6ba15d1feae08c31e2e2a6f5996e528783351d95e069b747dd05cd"
+  },
+  "assets/resonators/1506-figure.webp": {
+    "bytes": 230070,
+    "sha256": "c6a702115eceaadf8bf2910c6cc03dc04fe31fe7f61325fc226945d1545a44ce"
   },
   "assets/resonators/1506-portrait.webp": {
     "bytes": 86198,
@@ -5271,6 +5455,10 @@
     "bytes": 451940,
     "sha256": "ba818b1f1b3e2a2d6f00dd9cdb92200db575141301d6b2fdb5a16430982fcfd1"
   },
+  "assets/resonators/1507-figure.webp": {
+    "bytes": 215624,
+    "sha256": "015cb01b8da7b9b507dc7b3543e196b82d0a7e20e9350589be2b1a5159f39cf5"
+  },
   "assets/resonators/1507-portrait.webp": {
     "bytes": 61896,
     "sha256": "31f689995c2884289b3cd94feae807436a3aae3769f685c6b548ee541a445f51"
@@ -5282,6 +5470,10 @@
   "assets/resonators/1508-feature.webp": {
     "bytes": 452864,
     "sha256": "706f6a44cb1566ba1ca4da14f50aefd3950d3483a93f079c34bc23cab9da2e56"
+  },
+  "assets/resonators/1508-figure.webp": {
+    "bytes": 196942,
+    "sha256": "2d1286a898ded1a7f2d856d0023da5d491c669fb765df11c954c8a75f745316c"
   },
   "assets/resonators/1508-portrait.webp": {
     "bytes": 52416,
@@ -5295,6 +5487,10 @@
     "bytes": 474732,
     "sha256": "a6294f372a03877fba99168e194ba40a5cba18a300c2fa8f532383dbd703f1df"
   },
+  "assets/resonators/1509-figure.webp": {
+    "bytes": 193248,
+    "sha256": "4c2ff73b2357494ff92da559d7d5703307f306190c8196517586242c09dda864"
+  },
   "assets/resonators/1509-portrait.webp": {
     "bytes": 69370,
     "sha256": "89a8115868b10d064beed678629a6a850131c75a34e29aeef86bf808096180e9"
@@ -5306,6 +5502,10 @@
   "assets/resonators/1510-feature.webp": {
     "bytes": 442752,
     "sha256": "2d689c6fec11ab66784d95b53e13938c493e74000c915262832815a937ac74e6"
+  },
+  "assets/resonators/1510-figure.webp": {
+    "bytes": 204028,
+    "sha256": "74e965526eec24646f2088b266dde5a8e7111279c2c88a981ebffc66a550fb7a"
   },
   "assets/resonators/1510-portrait.webp": {
     "bytes": 67578,
@@ -5319,6 +5519,10 @@
     "bytes": 376556,
     "sha256": "41a3f43f20b459da51a7275cf373c2a3c53bdb88c17ebae0a1152958d2435415"
   },
+  "assets/resonators/1511-figure.webp": {
+    "bytes": 176034,
+    "sha256": "71632400549589b66a2a9853c931fece3a6b29899687105f93cc6827ea388475"
+  },
   "assets/resonators/1511-portrait.webp": {
     "bytes": 71056,
     "sha256": "51b1c4aace0f93aac54ee4ce3941739ca919406fee71843a763e9ad7e944c03c"
@@ -5330,6 +5534,10 @@
   "assets/resonators/1512-feature.webp": {
     "bytes": 322696,
     "sha256": "8831c5b9bcaa65e67967c9ddb4ada22251c6638e5210d562795c978a385dc553"
+  },
+  "assets/resonators/1512-figure.webp": {
+    "bytes": 154052,
+    "sha256": "68b9efefe164abc6d30c8a51c0147a68e5494a5aa0ddefcd6af6298086d4e0be"
   },
   "assets/resonators/1512-portrait.webp": {
     "bytes": 59848,
@@ -5347,6 +5555,10 @@
     "bytes": 223942,
     "sha256": "7b28d8ec20d132d7e1944a433d03124b7660bc1c3fd4503215a03ed12dc81465"
   },
+  "assets/resonators/1601-close.png": {
+    "bytes": 99354,
+    "sha256": "ed114c0fa0c1a3644d6844615cff9ff36fe30894edef5d6224a4ed7132d1435c"
+  },
   "assets/resonators/1601-feature.webp": {
     "bytes": 101878,
     "sha256": "65b10131053a96aae47a2c6c33fa721e0ffa886c365abf30188a529c4c17f1b9"
@@ -5358,6 +5570,10 @@
   "assets/resonators/1601-vertical.webp": {
     "bytes": 89006,
     "sha256": "ac35ae24ecba7b7eb786c9b38b2b27d0795f0101b27a700e58a3ddcd073dbb2e"
+  },
+  "assets/resonators/1602-close.png": {
+    "bytes": 138610,
+    "sha256": "f150082d3eb498e1b7db92249b0f1397df0cd8a8405947b83e3467159ab645ff"
   },
   "assets/resonators/1602-feature.webp": {
     "bytes": 85580,
@@ -5375,6 +5591,10 @@
     "bytes": 465414,
     "sha256": "c4d5f1a08d8cf878a7b47e8c93b63ac1973358447ef51fc39d92daa6b0e78127"
   },
+  "assets/resonators/1603-figure.webp": {
+    "bytes": 172870,
+    "sha256": "c5f3d3b1ef97f1813ca850d87f7b73463b23c0d34509d78282060293c0481bf5"
+  },
   "assets/resonators/1603-portrait.webp": {
     "bytes": 83738,
     "sha256": "ae3b83c6f66a6146c4e8b1fdf9ef419702b5c46fb1ebf33ed1009f8d25d58882"
@@ -5386,6 +5606,10 @@
   "assets/resonators/1606-feature.webp": {
     "bytes": 515698,
     "sha256": "f9487c661f21c559a9c83f66d77b19e0b71a0665348ce6268a9f405f0e2f2c34"
+  },
+  "assets/resonators/1606-figure.webp": {
+    "bytes": 213056,
+    "sha256": "2129cd9798699dc9a1ae61b1b539077224cab10e5576361159869b303a60cc36"
   },
   "assets/resonators/1606-portrait.webp": {
     "bytes": 92904,
@@ -5399,6 +5623,10 @@
     "bytes": 494760,
     "sha256": "6b3ea7c04b13593fe5c1f481ba9baa0dd548fb4697119549d8232a0342f3995f"
   },
+  "assets/resonators/1607-figure.webp": {
+    "bytes": 323420,
+    "sha256": "684b87da29747baf98afb20b1774b7c008a851be0e1c71f73a2826476c1c90da"
+  },
   "assets/resonators/1607-portrait.webp": {
     "bytes": 90374,
     "sha256": "128988f6a16a8e45b06181fcfd2b0791e67314b0af2893f76f1e7c8385c0d47f"
@@ -5411,6 +5639,10 @@
     "bytes": 536220,
     "sha256": "1abbc4480a9445d9a4ee93e7510f730016f15a07e7f452edb111a87471411c72"
   },
+  "assets/resonators/1608-figure.webp": {
+    "bytes": 185684,
+    "sha256": "a9e3af69d020a8d5a72a5e7df41ac7a2d07115ca1b99d2df67ce89e58723fad3"
+  },
   "assets/resonators/1608-portrait.webp": {
     "bytes": 64156,
     "sha256": "7d531678fca2e712daf89c056192f97d05d953e73a3048a8f09c05a8489e9e77"
@@ -5422,6 +5654,10 @@
   "assets/resonators/1610-feature.webp": {
     "bytes": 385822,
     "sha256": "460b8074811d788dbd703e682bd964d18b342ac9877efd11ced7100f8d4d6bc4"
+  },
+  "assets/resonators/1610-figure.webp": {
+    "bytes": 390340,
+    "sha256": "5e3139cb4114ac5c1b1bd1103b7932bbe829f26a6a11fc7c78f9a72072a502e4"
   },
   "assets/resonators/1610-portrait.webp": {
     "bytes": 105984,
@@ -6459,6 +6695,10 @@
     "bytes": 3628,
     "sha256": "d7fac7eed093971ae5fe4c8c2a0a906d81ee01e30ccea98df0c523fe7e2ca493"
   },
+  "assets/ui/archive-silk.svg": {
+    "bytes": 1390,
+    "sha256": "1664e457e1891d1b156178a3b8030329e02b537f88327213a39fac847806e11a"
+  },
   "assets/ui/dusk-range.svg": {
     "bytes": 5188,
     "sha256": "c31f1cad4a26cd83549db12b88a443639b25af38cfe876111635dcbba47c022c"
@@ -6519,9 +6759,65 @@
     "bytes": 499,
     "sha256": "7eba50a4f237ebf586e9bae4f6fd92a2294ae321964b04ec9a3227c67770e37d"
   },
+  "assets/ui/factions/logo-cxh-big-4e7ed75e.webp": {
+    "bytes": 24836,
+    "sha256": "4e7ed75e2fb283a946f2b9ce7af8bf1549a7ada242c1460422173b9618502927"
+  },
+  "assets/ui/factions/logo-hha-big1-ac99937a.png": {
+    "bytes": 18523,
+    "sha256": "ac99937a8ef243afb57095e3aad5a2489afa2d7a479db33ceac323ff1370f39b"
+  },
+  "assets/ui/factions/logo-hl-big1-d1a2da46.png": {
+    "bytes": 19399,
+    "sha256": "d1a2da46e0884fbccda814956c41d8680caeebe36ae08597cfbdbecdbb268e05"
+  },
+  "assets/ui/factions/logo-lhsk-big-e149e131.webp": {
+    "bytes": 25710,
+    "sha256": "e149e131153598035c03861bb66b8c4c6b75252c999562665b1dc84e82fe37ad"
+  },
+  "assets/ui/factions/logo-linaxita-big-gradual-3595ff9e.png": {
+    "bytes": 21717,
+    "sha256": "3595ff9e0115cbf99459b94abef82996b531bfe3b70ef0460ccf563532413977"
+  },
+  "assets/ui/factions/logo-lyr-big-03ab933c.webp": {
+    "bytes": 26642,
+    "sha256": "03ab933c924da62c918903527a22bc68276a5d0c503fde9e8b858e792a0aa921"
+  },
+  "assets/ui/factions/logo-other-big1-71aa044d.png": {
+    "bytes": 10044,
+    "sha256": "71aa044d7102092b9d18587253630074f165c1d23911068c2fe20a66d4d525dc"
+  },
+  "assets/ui/factions/logo-qq-big-2f711973.webp": {
+    "bytes": 26176,
+    "sha256": "2f711973a119ccb287ee4bf5d70e5eae39b4d951fb92ad265804557824000512"
+  },
+  "assets/ui/factions/logo-xjxy-big-ddbed192.webp": {
+    "bytes": 15032,
+    "sha256": "ddbed192889361bf65a7c77882dd6f2ff273c71ed465e9a51418c8d45c71d60d"
+  },
+  "assets/ui/factions/logo-xlb-big-d9b1d6b1.webp": {
+    "bytes": 16892,
+    "sha256": "d9b1d6b168c970cafc01deb6f5c2ee26f48fc8396687a15a69261a2c971d8e9d"
+  },
+  "assets/ui/factions/logo-zy-big-12373a0d.webp": {
+    "bytes": 31210,
+    "sha256": "12373a0d593b7de55e48ab6eefc5d10cfa0a3f24bb9272aaf75f87e2319e48cb"
+  },
+  "assets/ui/factions/unknown-bg-1fbfa8aa.png": {
+    "bytes": 11792,
+    "sha256": "1fbfa8aa9de7585b83a19dfe8ef05befea4030b581c5c117fa72d3c08c688833"
+  },
   "assets/ui/light-wave.svg": {
     "bytes": 405,
     "sha256": "81d0988abaebd260b72ae6f01964c44534953eb7f89195660710144e13a3b3a0"
+  },
+  "assets/ui/portrait-shore.svg": {
+    "bytes": 2905,
+    "sha256": "be65947242ff7fc7f5a7e6296b7c6656ca7c7fb7fb825a4a5c686b7d6e9658e7"
+  },
+  "assets/ui/profile-spectrum.svg": {
+    "bytes": 3584,
+    "sha256": "0587462ac69fb6d61b2ea03d45294f43ab1d869574d75cdb30f827b8cd602794"
   },
   "assets/ui/resistance/SP_RoleLabelF1.webp": {
     "bytes": 3802,
@@ -7161,6 +7457,6 @@
   },
   "release.json": {
     "bytes": 36,
-    "sha256": "3ce4b64e8ca04c3bb341e1fd4aecc5ef258c766d0f9e2a4c76aaecfd17e5aedf"
+    "sha256": "7552d064eac1df3730f55166c379900f3f1f27b6062e3d7dcf5b61874ea476a2"
   }
 }

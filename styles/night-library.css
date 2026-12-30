@@ -163,10 +163,6 @@
 #characterPage .resonator-hero:after{
   background:linear-gradient(105deg,transparent 19%,#141728b0 50%,#1f253b44),var(--archive-strokes)
 }
-#characterPage .resonator-art:before{
-  background:radial-gradient(circle at 50% 58%,transparent 53%,#efc8889c 53.3%,transparent 53.7% 55%,#efc88842 55.3%,transparent 55.7%);
-  mask-image:linear-gradient(114deg,transparent 1%,black 28% 59%,transparent 95%)
-}
 #characterPage .resonator-art:after{background:linear-gradient(transparent,#15182788)}
 #characterPage .resonator-heading small:not(:empty){color:var(--night-blue);margin:0 0 6px;display:block}
 #characterPage .resonator-heading h1{margin:0 0 6px;line-height:1.32}
@@ -292,7 +288,7 @@ body #characterPage .resonator-tabs{
 #libraryDialog .weapon-stat-heading button+button{margin-left:0}
 
 @media(prefers-reduced-motion:no-preference){
-  #libraryPage .banner-art,#characterPage .resonator-art img{
+  #libraryPage .banner-art{
     animation:archive-art-arrive .46s cubic-bezier(.16,.72,.23,1) both
   }
   #libraryDialog:not([hidden])>section{animation:archive-art-arrive .25s ease-out}

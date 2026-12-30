@@ -94,7 +94,6 @@ body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss
 #characterPage .resonator-backdrop{opacity:.16;filter:blur(12px)}
 #characterPage .resonator-hero:after{background:linear-gradient(110deg,transparent 19%,#102238b0 48%,#122538e0),repeating-linear-gradient(115deg,transparent 0 49px,#ccffff10 49px 50px)}
 #characterPage .resonator-art{position:relative;padding:0;align-self:end;overflow:hidden}
-#characterPage .resonator-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 58%,transparent 49%,#b1fafa40 49.3%,transparent 49.8%,transparent 57%,#b1fafa33 57.3%,transparent 57.7%)}
 #characterPage .resonator-art img{height:clamp(295px,26vw,355px);object-position:center bottom;filter:drop-shadow(0 8px 14px #071d3673)}
 #characterPage .resonator-art:after{content:"";position:absolute;inset:78% 0 0;background:linear-gradient(transparent,#1023385e);mask-image:linear-gradient(90deg,transparent,#000 28% 72%,transparent)}
 #characterPage .resonator-heading{padding:28px clamp(20px,4vw,58px) 28px 12px}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#161925">
 <script src="data/theme.js?v=7db53c4b7f40d45a"></script>
-<meta name="matrix-release" content="92c738e7a4f4b495">
+<meta name="matrix-release" content="1554f3e2849f7e94">
 <script>
 /* Kept inline so an older HTML entry can discover a new release independently of cached JS. */
 (()=>{
@@ -640,16 +640,16 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <link rel="stylesheet" href="styles/interface.css?v=a669a5bf0d1d32f1">
 <link rel="stylesheet" href="styles/workspace-nav.css?v=0832c0ed02fef4c4">
 <link rel="stylesheet" href="styles/planner.css?v=958f77e98b38f915">
-<link rel="stylesheet" href="styles/archives.css?v=c8b35831e5419453">
+<link rel="stylesheet" href="styles/archives.css?v=88ebe0a745538d85">
 <link rel="stylesheet" href="styles/battle.css?v=2da17946deb3c2a6">
 <link rel="stylesheet" href="styles/dialog-finish.css?v=733e4900d7c56db3">
 <link rel="stylesheet" href="styles/halo.css?v=b9bb5054d16540ac">
 <link rel="stylesheet" href="styles/halo-rail.css?v=a0d93833fc63b128">
 <link rel="stylesheet" href="styles/halo-battle.css?v=4d2fe75bffdf823d">
 <link rel="stylesheet" href="styles/night.css?v=a946204c91769e0b">
-<link rel="stylesheet" href="styles/night-library.css?v=305e0e50cfc9655e">
-<link rel="stylesheet" href="styles/night-personal.css?v=74dd370da209e60d">
-<link rel="stylesheet" href="styles/profile-finish.css?v=41eecf26d1a0dd68">
+<link rel="stylesheet" href="styles/night-library.css?v=2abe1cef3f39bac2">
+<link rel="stylesheet" href="styles/night-personal.css?v=6cb10a990a5269b9">
+<link rel="stylesheet" href="styles/profile-finish.css?v=f9bf257150730a51">
 <link rel="stylesheet" href="styles/night-dialogs.css?v=98649681233b8dac">
 <link rel="stylesheet" href="styles/poster.css?v=7cbd3bf405839b58">
 <link rel="stylesheet" href="styles/buff-picker.css?v=62a0c20836172fe3">
@@ -660,14 +660,14 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <link rel="stylesheet" href="styles/theme.css?v=15552e91ae219695">
 <link rel="stylesheet" href="styles/day-planner.css?v=074eb1f861ea0471">
 <link rel="stylesheet" href="styles/day-intel.css?v=1460f9eb47978bd1">
-<link rel="stylesheet" href="styles/day-library.css?v=f75b8a00c35bbaee">
-<link rel="stylesheet" href="styles/day-personal.css?v=92ba09cba6c85ab9">
+<link rel="stylesheet" href="styles/day-library.css?v=5fb0fd5306a0d030">
+<link rel="stylesheet" href="styles/day-personal.css?v=1b862b3cecadc9c8">
 <link rel="stylesheet" href="styles/day-dialogs.css?v=c7d8d7661b7d7a9c">
 <link rel="stylesheet" href="styles/support.css?v=20ff02024259c745">
 <link rel="stylesheet" href="styles/role-dossier.css?v=2f59d7e107a0ab85">
 <link rel="stylesheet" href="styles/battle-report.css?v=2a31598b5ede6c62">
 <link rel="stylesheet" href="styles/training-leaders.css?v=a7bdca54b713f32f">
-<link rel="stylesheet" href="styles/resonator-art.css?v=c1fbc4504b6b49ad">
+<link rel="stylesheet" href="styles/resonator-art.css?v=f53f237fb37fa697">
 </head>
 <body class="halo-mode" data-workspace="planner">
 
@@ -964,7 +964,13 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
   <button type="button" data-workspace="personal"><svg class="ui-icon i-personal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 6 0 0 1 16 0"/></svg>个人中心</button>
   <button type="button" id="workspaceNavHide" aria-label="收起导航" title="收起导航"><svg class="ui-icon i-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
 </nav>
-<section id="characterPage" class="character-page" hidden aria-labelledby="characterPageTitle"><div class="character-breadcrumb"><button type="button" id="characterBack">‹ 返回图鉴</button><span>共鸣者档案</span></div><div id="characterPageBody"></div></section>
+<section id="characterPage" class="character-page" hidden aria-labelledby="characterPageTitle">
+  <div class="character-breadcrumb">
+    <button type="button" id="characterBack">‹ 返回图鉴</button><span>共鸣者档案</span>
+    <div id="archiveViews" role="group" aria-label="切换角色插画"></div>
+  </div>
+  <div id="characterPageBody"></div>
+</section>
 <div id="libraryDialog" class="library-dialog" hidden><section role="dialog" aria-modal="true" aria-labelledby="libraryDialogTitle"><button type="button" id="libraryDialogClose" aria-label="关闭图鉴详情">✕</button><div id="libraryDialogBody"></div></section></div>
 <button type="button" id="workspaceNavShow" class="workspace-nav-show" aria-label="展开分区导航" aria-expanded="false" aria-controls="workspaceNav" hidden>☰ 导航</button>
 <div id="poolScrim" hidden></div>
@@ -1030,7 +1036,8 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <div id="bossDlg" class="boss-dialog" hidden><section class="boss-dialog-card" role="dialog" aria-modal="true" aria-labelledby="bossDialogTitle"><button id="bossDialogClose" class="boss-dialog-close" aria-label="关闭 BOSS 信息">✕</button><div id="bossDialogBody" tabindex="0" role="region" aria-labelledby="bossDialogTitle"></div></section></div>
 <script src="data/characters.js?v=f148ae8ad018de38"></script>
 <script src="data/character_details.js?v=8a966c0328eaf5a8"></script>
-<script src="data/resonator_art.js?v=8fb2f3ffdacbc7db"></script>
+<script src="data/resonator_art.js?v=65cc092a1319f34d"></script>
+<script src="data/resonator_factions.js?v=51fcfcb9bfebb0f9"></script>
 <script src="data/chain_icons.js?v=9dc65c8382deff20"></script>
 <script src="data/character_tags.js?v=88ca98d16f335298"></script>
 <script src="data/character_portraits.js?v=2a9c07722733e1c6"></script>
@@ -3547,7 +3554,7 @@ function initMatrixTransitions(){
 <script src="data/poster_painter.js?v=2812975144cf41fb"></script>
 <script src="data/poster_export.js?v=ece08156e8644742"></script>
 <script src="data/planner.js?v=cbdb220b19603630"></script>
-<script src="data/character_archive.js?v=8ac5e60338c75b09"></script>
+<script src="data/character_archive.js?v=d8bde5c8449e9311"></script>
 <script src="data/training_icons.js?v=ffa689e0939500cd"></script>
 <script src="data/training.js?v=5d95d500972a3ad6"></script>
 <script src="data/workspace_nav.js?v=3adfabe3b5304bdf"></script>

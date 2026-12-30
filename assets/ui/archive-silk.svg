@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="fade">
+   <stop stop-color="#c79651" stop-opacity=".09"/>
+   <stop offset=".2" stop-color="#c79651" stop-opacity=".19"/>
+   <stop offset=".62" stop-color="#c79651"/>
+   <stop offset="1" stop-color="#c79651" stop-opacity=".62"/>
+  </linearGradient>
+  <path id="wave" d="M-30 132C200 15 394 5 746 44"/>
+  <g id="band">
+   <use href="#wave"/>
+   <use href="#wave" y="6"/>
+   <use href="#wave" y="12"/>
+   <use href="#wave" y="18"/>
+   <use href="#wave" y="24"/>
+   <use href="#wave" y="30"/>
+  </g>
+ </defs>
+ <g stroke="url(#fade)" stroke-width=".65">
+  <use href="#band" opacity=".08"/>
+  <use href="#band" y="36" opacity=".13"/>
+  <use href="#band" y="72" opacity=".22"/>
+  <use href="#band" y="108" opacity=".28"/>
+  <use href="#band" y="144" opacity=".22"/>
+  <use href="#band" y="180" opacity=".14"/>
+  <use href="#band" y="216" opacity=".08"/>
+ </g>
+ <g stroke="#c79651" stroke-width=".8">
+  <path d="M0 258Q240 191 418 116T720 14" stroke="url(#fade)" opacity=".75"/>
+  <path d="M0 263Q240 196 418 121T720 19" stroke="url(#fade)" stroke-dasharray="1 5" opacity=".52"/>
+  <path d="M380 127h32m-16-16v32M574 267h64l8 7h74" opacity=".62"/>
+ </g>
+ <path d="M36 30l3 7-3 7-3-7zm360 87 2 8 7 2-7 2-2 8-2-8-7-2 7-2zm257 178 3 7-3 7-3-7Z" fill="#c79651"/>
+</svg>
