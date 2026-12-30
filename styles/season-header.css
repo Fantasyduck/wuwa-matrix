@@ -86,21 +86,45 @@ body.halo-mode .season-header #btnPoster {
 body.halo-mode .season-header #btnPoster:hover {background:#ffe7bd}
 body.halo-mode .season-header #btnPoster:focus-visible {outline:2px solid #43304a;outline-offset:-5px}
 
-/* 左侧模式标题不再参与路线居中计算，窄屏只收短轨道装饰。 */
-#haloStudio .mode-title {
-  display:flex;align-items:center;gap:13px;min-width:0;margin:0;overflow:hidden;white-space:nowrap;
-  color:#f4d69e;font:700 clamp(18px,1.8cqw,25px)/1.2 var(--night-serif);letter-spacing:.17em;
-  text-shadow:0 1px 10px #ffcc7315;mask-image:linear-gradient(90deg,black 85%,transparent)
+/* 锁定目标。模式、轮次与目标同列，长名称不挤占中间五段进度。 */
+#haloStudio .mode-title {display:flex;align-items:center;min-width:0;margin:0;font:inherit}
+#haloStudio #modeTarget {
+  text-align:left;gap:clamp(9px,1cqw,16px);min-height:48px;max-width:100%;white-space:nowrap;
+  color:var(--ink)
 }
-#haloStudio .mode-title svg {width:264px;height:60px;flex:none;opacity:.9}
+#haloStudio #modeTarget:disabled {opacity:1}
+#haloStudio .mode-sight {
+  width:clamp(39px,3.6cqw,54px);height:auto;flex:none;color:var(--sight-color);
+  filter:drop-shadow(0 0 6px color-mix(in srgb,currentColor 20%,transparent))
+}
+#haloStudio .mode-readout {min-width:0;display:grid;gap:4px}
+#haloStudio .mode-meta {
+  display:flex;align-items:center;font:600 clamp(11px,.94cqw,13px)/1.25 var(--num),var(--font-body);
+  color:var(--gold-dark);font-variant-numeric:tabular-nums;letter-spacing:.04em
+}
+#haloStudio #modeTargetWave:not(:empty):before {
+  content:"";display:inline-block;width:4px;height:4px;vertical-align:middle;
+  background:currentColor;transform:rotate(45deg);margin:0 .62em .15em
+}
+#haloStudio #modeTargetName {
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:700 clamp(19px,1.72cqw,25px)/1.22 var(--serif);letter-spacing:.07em
+}
+#haloStudio .mode-check,#haloStudio #modeTarget[data-status=clear] .mode-star {display:none}
+#haloStudio #modeTarget[data-status=clear] .mode-check {display:block}
+#haloStudio #modeTarget[data-status=clear] .mode-sight {color:var(--mint)}
+#haloStudio #modeTarget[data-status=empty] .mode-sight {color:var(--sub)}
+#haloStudio #modeTarget:enabled:is(:hover,:focus-visible) {color:var(--sight-color)}
 @container orbit (min-width:706px) {
   #haloStudio .apphead {display:grid;grid-template-columns:minmax(0,1fr) min(42cqw,590px) minmax(0,1fr)}
   #haloStudio #haloRoute {width:100%;justify-self:center}
   #haloStudio .apphead .total {justify-self:end}
 }
-@container orbit (max-width:945px) {
-  #haloStudio .mode-title {gap:6px;letter-spacing:.11em}
-  #haloStudio .mode-title svg {width:192px;height:44px}
+@container orbit (max-width:705px) {
+  #haloStudio #modeTarget {gap:8px;min-height:44px}
+  #haloStudio .mode-sight {width:36px}
+  #haloStudio .mode-readout {gap:2px}
+  #haloStudio #modeTargetName {font-size:18px}
 }
 @media (min-width:768px) {
   #workspaceNav {top:13px}

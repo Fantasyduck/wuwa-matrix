@@ -19,7 +19,7 @@
     el.textContent=value;
     if(!previous || !matrixMotionAllowed() || !el.animate)return;
     el.getAnimations?.().forEach(a=>a.cancel());
-    el.animate([{offset:0,color:'#fff2c5',textShadow:'0 0 12px #ffdc9980'}],
+    el.animate([{offset:0,color:'var(--readout-flash,#fff2c5)',textShadow:'0 0 12px #ffdc9980'}],
       {duration:370,easing:'ease-out'});
   }
 
@@ -34,13 +34,20 @@
     1509:[43,32],1510:[55,30],1511:[55,32],1513:[49,34],1602:[44,33],1604:[44,32],1605:[50,31],
     1606:[50,40],1610:[53,33]
   };
+  // 高帽、羽饰和长角需要额外的上沿空间。数值为立绘顶部留白占原图高度的比例。
+  const crownSpace={
+    1108:.04,1206:0,1208:0,1209:.05,1212:0,1213:.07,1306:.07,1308:.07,
+    1311:.02,1312:.02,1404:.07,1405:.04,1407:0,1411:.03,1413:0,
+    1505:.01,1511:.03,1606:.02
+  };
   function stagePortrait(member){
     const art=typeof CHARACTER_DETAILS!=='undefined' && CHARACTER_DETAILS[member.id]?.art;
     const fallback=esc(charIcon(member));
     if(!art)return `<img class="portrait" src="${fallback}" alt="" draggable="false">`;
     const [x,y]=portraitFocus[member.id]||[50,33];
+    const crown=crownSpace[member.id]??.1;
     return `<img class="portrait stage-art" src="${esc(art)}" alt="" draggable="false"
-      data-fallback="${fallback}" style="--pivot-x:${x}%;--pivot-y:${y}%">`;
+      data-fallback="${fallback}" style="--pivot-x:${x}%;--sight:${y/100};--crown:${crown}">`;
   }
 
   function members(t,changedTeam){
@@ -51,8 +58,8 @@
       faceIds=ids;
       $('#haloFaces').innerHTML=t.members.map((m,i)=>{
         const label=m?'查看'+m.name+'配置':'选择第 '+(i+1)+' 位共鸣者';
-        const tint=m?EL_COLOR[m.element]:'#63708e';
-        return `<button type="button" class="person ${m?'filled':'vacant'}" style="--hue:${tint||'#63708e'}"
+        const tone=m&&EL_COLOR[m.element];
+        return `<button type="button" class="person ${m?'filled':'vacant'}" style="--aura:${tone||'transparent'}"
           data-hslot="${i}" aria-label="${esc(label)}" title="${esc(label)}" draggable="${!!m}">
           ${m?stagePortrait(m):`<span class="invite">${icon('M4 12h16M12 4v16')}</span>`}
           </button>`;
@@ -78,17 +85,32 @@
       $('#haloCredits').innerHTML=credits;
     }
   }
+  const compactScore=new Intl.NumberFormat('zh-CN',{notation:'compact',maximumSignificantDigits:3,useGrouping:false});
   function renderControls(t,changed){
     const label=t.scoreIncludesKillBonus?'实战总分':'预估得分';
     const value=Math.max(0,Number(t.score)||0);
     if(changed||previousScore!==value||document.activeElement!==score)score.value=value||'';
     previousScore=value;
     score.placeholder='0';
-    $('#haloAmount').textContent=fmt(value);
-    score.title=t.scoreIncludesKillBonus?'实战总分已含奇藏击杀奖励':'预估得分不含奇藏击杀奖励';
+    // 超长分数只压缩展示，聚焦编辑和推演仍使用原值。
+    const amount=$('#haloAmount'),large=Math.round(value)>=1e7;
+    amount.textContent=large?compactScore.format(value):fmt(value);
+    amount.classList.toggle('long-score',Math.round(value)>=1e6);
+    score.title=(large?fmt(value)+' 分 · ':'')+(t.scoreIncludesKillBonus?'实战总分已含奇藏击杀奖励':'预估得分不含奇藏击杀奖励');
     $('#haloScoreLabel').textContent=label;
     $('#haloMinus').disabled=value<=0;
-    const buff=state.buffs.find(b=>b.id===t.buff), picker=$('#haloBuff');
+    const buff=matrixSupport.buffOf(t), picker=$('#haloBuff');
+    const supported=matrixSupport.selected(t);
+    picker.classList.toggle('is-supported',supported);
+    const supportBar=$('#haloSupport');
+    supportBar.hidden=!supported;
+    if(supported){
+      const line=supportPicker.summary(t);
+      if(supportBar.dataset.markup!==line){
+        supportBar.dataset.markup=line;
+        supportBar.innerHTML=line;
+      }
+    }
     const html=buffButtonHTML(buff);
     if(picker.dataset.buffMarkup!==html){
       picker.dataset.buffMarkup=html;
@@ -128,7 +150,7 @@
       updateReadout('#haloDps',roleDps(sim.rec[t.id]?.damage||0));
       members(t,changed);
       renderControls(t,changed);
-    }else $('#haloFlags').textContent='';
+    }else {$('#haloFlags').textContent='';$('#haloSupport').hidden=true;}
     window.haloRail.sync(t,sim);
     window.haloBattle.sync(t,sim);
   }
@@ -167,7 +189,7 @@
     const actions=document.createElement('div');
     actions.className='halo-role-actions';
     actions.innerHTML='<button type="button">'+icon('M4 8h16l-4-4M20 16H4l4 4')+'替换角色</button><button type="button">'+icon('M5 12h14')+'移出队伍</button>';
-    dialog.querySelector('.role-hero').after(actions);
+    dialog.querySelector('.rd-caption').append(actions);
     actions.firstElementChild.onclick=()=>pick(si);
     actions.lastElementChild.onclick=()=>{
       closeRoleDialog();
@@ -187,8 +209,7 @@
     if(!img.matches('img.portrait'))return;
     if(img.dataset.fallback){
       img.classList.remove('stage-art');
-      img.style.removeProperty('--pivot-x');
-      img.style.removeProperty('--pivot-y');
+      img.removeAttribute('style');
       img.src=img.dataset.fallback;
       delete img.dataset.fallback;
     }else if(!resourceImageError(img))img.hidden=true;
@@ -231,6 +252,7 @@
     moveTeamTo(current().id,Number(select.value));
   };
   $('#haloMore').onclick=()=>menu(panel.hidden);
+  $('#haloSupport').onclick=()=>openBuffDialog(current().id,true);
   $('#haloToggle').onclick=()=>{menu(false);toggleTeam(current().id);};
   $('#haloRemove').onclick=()=>{menu(false);deleteTeam(current().id);};
   document.addEventListener('click',e=>{if(!panel.hidden&&!e.target.closest('#haloOptions,#haloMore'))menu(false);});
@@ -239,6 +261,6 @@
   $('#haloOverview').onclick=$('#haloTotal').onclick=()=>window.plannerUI.openReport();
   $('#haloMath').onclick=()=>{menu(false);window.plannerUI.openReport(true);};
   $('#haloAtlas').onclick=()=>window.matrixNavigate('boss');
-  window.haloStudio={enabled,sync,select,workspace,restoreSlot,reveal,roleActions,current};
+  window.haloStudio={enabled,sync,select,workspace,restoreSlot,reveal,roleActions,current,stagePortrait};
   workspace();
 })();

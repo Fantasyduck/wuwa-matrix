@@ -98,7 +98,8 @@
     const members=t.members;
     const name=t.name||'队伍 '+(index+1);
     const score=fmt(Math.max(0,Number(t.score)||0));
-    const faceKey=members.map(m=>m?.id||'').join('/');
+    const supported=matrixSupport.selected(t);
+    const faceKey=members.map(m=>m?.id||'').join('/')+(supported?'/sp'+(t.supportIds||[]).join(','):'');
     const current=t.id===active;
     if(row.current!==current){
       row.current=current;
@@ -110,6 +111,7 @@
     row.value=score;
     button.dataset.hrTeam=t.id;
     button.classList.toggle('hr-idle',!t.on);
+    button.classList.toggle('hr-support',supported);
     row.name.textContent=name;
     row.score.textContent=t.on?score:'待命';
     if(row.faceKey!==faceKey){
@@ -118,8 +120,8 @@
     }
     const names=members.filter(Boolean).map(m=>m.name+' · '+m.element).join('、');
     const desc=`第 ${index+1} 位，${name}，${t.on?'':'待命，'}预估 ${score} 分，${names||'未选择角色'}`;
-    button.setAttribute('aria-label',desc);
-    button.title=desc;
+    button.title=desc+(supported?'，算力支援 · '+(matrixSupport.names(t)||'待补全'):'');
+    button.setAttribute('aria-label',button.title);
   }
 
   function updatePages(){

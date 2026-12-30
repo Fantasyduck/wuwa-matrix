@@ -1,0 +1,147 @@
+/* 个人中心与库街区共用账号横幅，保持文字所在的一侧明亮。 */
+html[data-theme=light] :is(#personalPage,#kuroDlg) {
+  --account-dark:#f5f9fa;
+  --account-active:#e5f2f4;
+  --account-outline:#28607859;
+  --account-alert:#ac3448;
+  color-scheme:light
+}
+html[data-theme=light] #personalPage .personal-game,
+html[data-theme=light] #kuroDlg .k-identity {
+  background:
+    radial-gradient(ellipse 29% 160% at var(--axis) 55%,#bbdce6a6,transparent),
+    linear-gradient(112deg,#fbfdfd,#e2eff2 68%,#edf7f6);
+  box-shadow:inset 0 1px #fff,inset 0 -1px var(--night-line)
+}
+html[data-theme=light] :is(#personalPage,#kuroDlg) .personal-portrait {
+  background:
+    radial-gradient(circle at var(--axis) 59%,transparent calc(var(--ring,108px) - 1px),
+      #347c9680 var(--ring,108px),transparent calc(var(--ring,108px) + 1px) calc(var(--ring,108px) + 5px),
+      #347c9640 calc(var(--ring,108px) + 6px),transparent calc(var(--ring,108px) + 7px)),
+    repeating-linear-gradient(113deg,transparent 0 68px,#347c960e 68px 69px)
+}
+html[data-theme=light] :is(#personalPage,#kuroDlg) .personal-portrait:after {
+  background:linear-gradient(0deg,#e5f1f4b3,transparent 31%)
+}
+html[data-theme=light] #personalName {text-shadow:none}
+html[data-theme=light] #personalAccountSummary :is(p,.personal-game-stats span),
+html[data-theme=light] #kuroDlg .k-meta {color:var(--night-sub)}
+html[data-theme=light] :is(.personal-game-stats,#kuroDlg .k-meta) span+span {border-color:var(--night-line)}
+html[data-theme=light] #personalPage :is(.account-caption,.personal-game-stats b,#personalName small,#localPlanSummary b),
+html[data-theme=light] #kuroDlg :is(.k-name b,.k-collection-head h3 b) {color:var(--night-blue)}
+html[data-theme=light] #personalPage #personalKuro {
+  color:var(--night-blue);background:#ffffffbf;border-color:var(--account-outline)
+}
+html[data-theme=light] #personalPage :is(#personalKuro.is-connect,.matrix-import-button,#matrixRead,#trainingSync),
+html[data-theme=light] #kuroDlg .btn.primary {
+  background:var(--night-blue);color:#fff;border-color:transparent
+}
+html[data-theme=light] #personalPage :is(#personalKuro.is-connect,.matrix-import-button,#matrixRead,#trainingSync):focus-visible {
+  outline-color:#fff;outline-offset:-4px
+}
+html[data-theme=light] #personalTitle:before,
+html[data-theme=light] #personalPage .local-heading h2:before,
+html[data-theme=light] #personalPage :is(.matrix-score-heading,.matrix-teams-heading) h3:before,
+html[data-theme=light] #kuroDlg .dlg-h>b:before {background:var(--night-blue)}
+html[data-theme=light] #accountMatrixSection>summary svg,
+html[data-theme=light] #trainingToggle svg {color:var(--night-blue)}
+html[data-theme=light] #trainingToggle:after,
+html[data-theme=light] #accountMatrixSection[open]>summary:after {border-color:var(--night-blue)}
+
+/* 库街区连接、凭据与账号状态 */
+html[data-theme=light] #kuroDlg {
+  --sheet:var(--night-panel);
+  --banner:var(--night-rule) bottom / 100% 1px no-repeat,linear-gradient(110deg,#fff,#e3f1f4);
+  background:#193d5359
+}
+html[data-theme=light] #kuroDlg .dlg-card {
+  border-color:var(--night-line);box-shadow:0 20px 64px -12px #1a405754
+}
+html[data-theme=light] #kuroDlg .kwrap :is(input,select,textarea),
+html[data-theme=light] #personalPage #trainingQuery {color-scheme:light}
+html[data-theme=light] #kuroDlg .kwrap :is(input,select,textarea):focus {outline-color:#16658424}
+html[data-theme=light] #kuroDlg .kwrap ::placeholder {color:#587282}
+html[data-theme=light] #kuroDlg #kuroOnly[aria-checked=false] span {background:#718a98}
+html[data-theme=light] #kuroDlg #kuroOnly[aria-checked=true] span {background:var(--night-mint)}
+html[data-theme=light] #kuroDlg #kuroOnly[aria-checked] span:after {background:#fff}
+html[data-theme=light] #kuroDlg .dlg-card,
+html[data-theme=light] #personalPage :is(.matrix-chart-scroll,.matrix-real-teams) {scrollbar-color:#8caab7 transparent}
+
+/* 实战曲线和当前队伍用同一组青绿色标记。 */
+html[data-theme=light] #personalPage .matrix-empty:after {
+  background:repeating-linear-gradient(113deg,#347c9638 0 1px,transparent 1px 6px)
+}
+html[data-theme=light] #personalPage .matrix-gridline {stroke:var(--night-line)}
+html[data-theme=light] #personalPage .matrix-score-card .matrix-score-line {filter:none}
+html[data-theme=light] #personalPage .matrix-score-dot {fill:var(--night-panel)}
+html[data-theme=light] #personalPage .matrix-score-dot.selected,
+html[data-theme=light] #personalPage .matrix-point-hit:hover+.matrix-score-dot {
+  stroke:var(--night-mint);fill:#bbefe5;filter:none
+}
+html[data-theme=light] #personalPage .matrix-team-axis.selected {fill:var(--night-mint)}
+html[data-theme=light] #personalPage .matrix-team-order {color:var(--night-sub)}
+html[data-theme=light] #personalPage :is(.matrix-chart-selection,.matrix-real-team.chart-selected) {
+  background:linear-gradient(100deg,#cfece8b3,#f9fdfd80);border-left:0;box-shadow:inset 2px 0 var(--night-mint)
+}
+html[data-theme=light] #personalPage .matrix-real-team.chart-selected>summary>b,
+html[data-theme=light] #personalPage :is(.matrix-chart-selection>strong,.matrix-total-score b,.chart-selected .matrix-team-order) {
+  color:var(--night-mint)
+}
+html[data-theme=light] #personalPage .matrix-real-team[open] .matrix-team-chevron {border-color:var(--night-mint)}
+html[data-theme=light] #personalPage #localBossRoute {
+  background:linear-gradient(90deg,transparent,#49829a70 10% 90%,transparent) center calc(var(--art) + 2px)/100% 1px no-repeat
+}
+html[data-theme=light] #personalPage #localBossRoute button {background:radial-gradient(ellipse,#b5d7e057,transparent 66%)}
+html[data-theme=light] #personalPage #localBossRoute button:before {-webkit-text-stroke-color:#40799266}
+html[data-theme=light] #personalPage #localBossRoute button:after {border-color:var(--night-blue)}
+html[data-theme=light] #personalPage #localBossRoute span {text-shadow:none}
+html[data-theme=light] #personalPage #localBossRoute button:is(:hover,:focus-visible) {color:var(--night-mint)}
+html[data-theme=light] #personalPage #localBossRoute button:is(:hover,:focus-visible):after {
+  background:var(--night-mint);border-color:var(--night-mint);box-shadow:0 0 0 3px #c0e4df
+}
+
+/* 练度总览与角色列表 */
+html[data-theme=light] #trainingMessage.is-error {color:var(--account-alert)}
+html[data-theme=light] #trainingStats {
+  --tr-meter:#217e94;--tr-track:#455d7040;background:#f7f9f9
+}
+html[data-theme=light] #personalPage #trainingFilter button[aria-pressed=true] {
+  color:var(--night-blue);background:linear-gradient(transparent,#16658412)
+}
+html[data-theme=light] #training .tr-search {background:#ffffffd9;border-color:var(--account-outline)}
+html[data-theme=light] #training .tr-search:focus-within {border-color:var(--night-blue);box-shadow:0 0 0 3px #16658418}
+html[data-theme=light] #training .tr-columns {background:#d6e6eb99}
+html[data-theme=light] #training .tr-columns>span:nth-child(2) {color:var(--night-blue)}
+html[data-theme=light] #personalPage #training .tr-row {background-color:#ffffffad}
+html[data-theme=light] #training .tr-rating[data-grade=A] {--grade:#674199}
+html[data-theme=light] :is(#training,#roleDlg .tr-detail) .tr-arm[data-rank="4"] {border-color:#8d66b1}
+html[data-theme=light] :is(#training,#roleDlg .tr-detail) .tr-skill>span:before {
+  background:linear-gradient(125deg,#f9fcfd,#ddebf0);border-color:#34789647
+}
+html[data-theme=light] #personalPage .matrix-real-buffs img,
+html[data-theme=light] :is(#training,#roleDlg .tr-detail) .tr-skill img {
+  filter:brightness(0) invert(30%) sepia(24%) saturate(1220%) hue-rotate(151deg)
+}
+
+/* 练度详情与角色配置共用弹层和声骸组件。 */
+html[data-theme=light] #roleDlg .tr-cover {
+  background:radial-gradient(ellipse at 74% 60%,color-mix(in srgb,var(--tone) 18%,transparent),transparent 62%),
+    linear-gradient(120deg,#f9fcfd,#e0ecf0)
+}
+html[data-theme=light] #roleDlg .tr-cover:before {border-color:#347c964d;outline-color:#347c9633}
+html[data-theme=light] #roleDlg .tr-caption {text-shadow:none}
+html[data-theme=light] #roleDlg .tr-meta {color:var(--night-sub)}
+html[data-theme=light] #roleDlg .tr-cover .role-close {background:#ffffffd9;color:var(--night-ink)}
+html[data-theme=light] #roleDlg .tr-cover .role-close:hover {background:#fff;color:var(--night-blue)}
+
+@media (max-width:600px) {
+  html[data-theme=light] #roleDlg .tr-art {mask-image:linear-gradient(90deg,transparent 5%,#000 45% 85%,transparent)}
+}
+@media (hover:hover) {
+  html[data-theme=light] #personalPage button:not(:disabled):hover {filter:none;border-color:var(--night-blue)}
+  html[data-theme=light] #personalPage :is(#personalKuro.is-connect,.matrix-import-button,#matrixRead,#trainingSync):enabled:hover,
+  html[data-theme=light] #kuroDlg .btn.primary:enabled:hover {background:#105571;border-color:transparent;filter:none}
+  html[data-theme=light] #personalPage #training .tr-row:hover {background-color:#ecf7f8}
+  html[data-theme=light] #personalPage .matrix-real-team>summary:hover {background:#1665840d}
+  html[data-theme=light] #accountMatrixSection>summary:hover h2 {color:var(--night-blue)}
+}

@@ -1,0 +1,237 @@
+/* 编排弹层共用纸面、标题和控件色。遮罩仍透出底层的队伍位置。 */
+html[data-theme=light] :is(#colPool,#roleDlg,#buffDlg,#bossDlg,#posterDlg) {
+  color-scheme:light;
+  --foam:#e5f3f5;
+  --border-2:#91adbb;
+  --sheet:var(--night-panel);
+  --banner:var(--night-rule) bottom / 100% 1px no-repeat,
+    radial-gradient(ellipse at 92% 0,#bfe7e480,transparent 56%),
+    linear-gradient(110deg,#fcfeff,#e4f1f7);
+  --glass-edge:inset 0 1px #fff;
+  --dialog-shadow:0 24px 78px -18px #1b40565c,0 4px 16px #21465a10;
+  --dialog-hover:#d6ecef;
+  --dialog-violet:#674199;
+  --dialog-error:#a33242;
+}
+html[data-theme=light] :is(#roleDlg,#buffDlg,#bossDlg,#posterDlg),
+html[data-theme=light] body.halo-mode[data-workspace=planner] #poolScrim:not([hidden]) {
+  background:#183c535e;
+}
+html[data-theme=light] :is(#roleDialogBody,#buffDlg .buff-dialog-card,#bossDlg .boss-dialog-card,#posterBody) {
+  background:var(--sheet);
+  border-color:var(--line);
+  box-shadow:var(--dialog-shadow);
+}
+html[data-theme=light] :is(#colPool .col-body,#roleDialogBody,#roleDlg .role-weapon-grid,
+  #buffDlg .buff-list,#bossDialogBody,#posterBody,#posterDlg .poster-prev) {
+  scrollbar-color:#89a8b7 transparent;
+}
+html[data-theme=light] :is(#roleDlg .role-hero,#buffDlg .buff-dialog-head) {
+  color:var(--ink);
+  background:var(--banner);
+}
+html[data-theme=light] :is(#colPool #closePool,#roleClose,#buffDlg [data-buff-close],
+  #bossDlg #bossDialogClose,#posterDlg #posterClose):hover {
+  background:var(--dialog-hover);
+  color:var(--night-ink);
+}
+html[data-theme=light] :is(#colPool,#roleDlg) :is(input,select) {color-scheme:light}
+html[data-theme=light] #colPool #search,
+html[data-theme=light] #roleDlg .role-config-grid input:not([type=range]),
+html[data-theme=light] #roleDlg .echo-modal-select select {background:#fff}
+html[data-theme=light] #colPool #search::placeholder,
+html[data-theme=light] #roleDlg .role-config-grid input::placeholder {color:#587182;opacity:1}
+html[data-theme=light] #colPool #search:focus,
+html[data-theme=light] #roleDlg .role-config-grid input:not([type=range]):focus {
+  border-color:var(--night-blue);
+  box-shadow:0 0 0 3px #1665841c;
+}
+html[data-theme=light] #colPool :is(#elChips,#rankChips,#ownChips) .chip.on,
+html[data-theme=light] #roleDlg .role-tabs button.on,
+html[data-theme=light] #roleDlg :is(.role-level-ticks,.role-weapon-ranks) button[aria-pressed=true] {
+  color:#fff;
+}
+@media (hover:hover) {
+  html[data-theme=light] #colPool .pool-tools .chip:not(.on):hover,
+  html[data-theme=light] #colPool #ownChips .chip:not(.on):hover,
+  html[data-theme=light] #roleDlg :is(.role-level-ticks,.role-weapon-ranks) button:not(:disabled,[aria-pressed=true]):hover,
+  html[data-theme=light] #roleDlg .btn:enabled:hover,
+  html[data-theme=light] #roleDlg .role-tabs button:not(.on):hover {
+    color:var(--ink);background:var(--dialog-hover);
+  }
+}
+
+/* 选人抽屉。头像保留属性底色，深色渐变只衬托图片上的白字。 */
+html[data-theme=light] body.halo-mode[data-workspace=planner] #colPool.open {box-shadow:12px 0 55px #17384f33}
+html[data-theme=light] #colPool,
+html[data-theme=light] #colPool .pool-tools {background:#f6fafc}
+html[data-theme=light] #colPool .pool-tools {box-shadow:0 6px 16px -11px #21465a55}
+html[data-theme=light] #colPool #elChips [data-el]:not(:first-child).on {
+  color:var(--ink);
+  background:color-mix(in srgb,var(--tone) 13%,white);
+  box-shadow:inset 0 -2px color-mix(in srgb,var(--tone) 76%,var(--ink));
+}
+html[data-theme=light] #colPool #ownChips .chip.on {background:var(--night-mint)}
+html[data-theme=light] #colPool #pickStatus:not([hidden]) {
+  color:var(--night-mint);background:linear-gradient(100deg,#dcf3ed,transparent);
+  border-color:currentColor;
+}
+html[data-theme=light] #colPool #pool .unit {
+  background:linear-gradient(150deg,color-mix(in srgb,var(--tone) 18%,white),#e5eff4);
+}
+html[data-theme=light] #colPool #pool .unit .el {background:#fffefcfa;box-shadow:0 1px 4px #173f562e}
+html[data-theme=light] #colPool #pool .unit .nm {
+  background:linear-gradient(transparent,#112d42bd 48%,#102c40f7);
+}
+html[data-theme=light] #colPool #pool .unit .ph {background:transparent;color:var(--ink)}
+html[data-theme=light] #colPool #pool .unit .used.buff {color:var(--night-gold);background:#ffedc8}
+html[data-theme=light] #colPool #pool .unit.sel {
+  outline-color:var(--night-mint);box-shadow:0 0 0 1px var(--night-mint),0 0 10px #08766333;
+}
+html[data-theme=light] #colPool #pool .unit.sel::after {color:#fff;background:var(--night-mint)}
+
+/* 角色、共鸣链与武器精炼 */
+html[data-theme=light] #roleDlg .role-portrait {
+  background:radial-gradient(circle at 50% 68%,#fff,#d3e6ef 68%,#b1d6dc);
+  border-color:#94b7c3;box-shadow:0 0 0 4px #ffffffaa,0 6px 14px #284c6217;
+}
+html[data-theme=light] #roleDlg .halo-role-actions button:last-child {color:var(--dialog-error)}
+html[data-theme=light] #roleDlg .btn:disabled,
+html[data-theme=light] #roleDlg .role-config-grid input:disabled:not([type=range]) {
+  color:#586f7e;border-color:#cbdbe2;background:#eef3f6;opacity:1;
+}
+html[data-theme=light] #roleDlg .role-read-error {
+  background:#fff5e5;border-color:#dabd90;color:var(--night-gold);
+}
+html[data-theme=light] #roleDlg .role-level-control:not(:first-child) {--meter:var(--night-mint)}
+html[data-theme=light] #roleDlg .role-level-control input[type=range] {
+  background:linear-gradient(90deg,var(--rail) var(--fill),#d4e2e9 var(--fill)) center/100% 4px no-repeat;
+}
+html[data-theme=light] #roleDlg .role-level-control input[type=range]:disabled {--rail:#91a6b4}
+html[data-theme=light] #roleDlg .role-level-control input[type=range]::-webkit-slider-thumb {
+  border-color:#fff;box-shadow:0 0 0 1px var(--rail),0 2px 5px #0c4c522b;
+}
+html[data-theme=light] #roleDlg .role-level-control input[type=range]::-moz-range-thumb {
+  border-color:#fff;box-shadow:0 0 0 1px var(--rail),0 2px 5px #0c4c522b;
+}
+html[data-theme=light] #roleDlg .role-level-ticks button:disabled {color:#607583}
+html[data-theme=light] #roleDlg .role-weapon-preview {background:#eef5f8}
+html[data-theme=light] #roleDlg :is(.role-weapon-current-art,.role-weapon-card-art) {
+  background:radial-gradient(ellipse at 50% 44%,#fff,#d6e7ef);
+}
+html[data-theme=light] #roleDlg [data-rank="5"] .role-weapon-card-art {
+  background:radial-gradient(ellipse at 50% 44%,#fffdf8,#f4e1bf);
+}
+html[data-theme=light] #roleDlg [data-rank="4"] .role-weapon-card-art {
+  border-color:var(--dialog-violet);background:radial-gradient(ellipse at 50% 44%,#fefcff,#e5dcf6);
+}
+html[data-theme=light] #roleDlg img.weapon-placeholder {filter:grayscale(.45)}
+html[data-theme=light] #roleDlg :is(.role-weapon-trigger,.role-weapon-card):hover {background:#f0f8fb}
+html[data-theme=light] #roleDlg :is(.role-weapon-card[aria-pressed=true],.role-weapon-trigger[aria-expanded=true]) {
+  background:#e7f6f3;border-color:var(--night-mint);box-shadow:inset 0 0 0 1px var(--night-mint);
+}
+html[data-theme=light] #roleDlg .role-weapon-selected {color:#fff;background:var(--night-mint)}
+
+/* 配置和只读详情共用同一套声骸评级。进度与徽章使用相同的等级色。 */
+html[data-theme=light] #roleDlg :where(.echo-grade,.echo-score-track i) {--grade:var(--night-gold)}
+html[data-theme=light] #roleDlg .grade-c {--grade:var(--night-mint)}
+html[data-theme=light] #roleDlg .grade-b {--grade:var(--night-blue)}
+html[data-theme=light] #roleDlg .grade-a {--grade:var(--dialog-violet)}
+html[data-theme=light] #roleDlg .echo-grade {
+  color:var(--grade);
+  background:color-mix(in srgb,var(--grade) 8%,white);
+  border-color:color-mix(in srgb,var(--grade) 30%,transparent);
+}
+html[data-theme=light] #roleDlg .echo-score-track {background:var(--night-deep)}
+html[data-theme=light] #roleDlg .echo-score-track i {background:var(--grade)}
+html[data-theme=light] #roleDlg .echo-props span {background:#f4f8fa}
+html[data-theme=light] #roleDlg .echo-props :is(.main,.echo-valid-high) {background:#fff7e9;border-color:#e4cb9f}
+html[data-theme=light] #roleDlg .echo-props .echo-valid-medium {color:var(--dialog-violet);background:#f5f1ff}
+html[data-theme=light] #roleDlg .echo-props .echo-valid-low {background:#ecf8f5}
+
+/* 增幅回路。原图为白色符号，菱形底板随回路着色。 */
+html[data-theme=light] #buffDlg .buff-dialog-card {background:#f2f7fa}
+html[data-theme=light] #buffDlg .buff-option {
+  --tint:var(--night-blue);
+  border-color:var(--line);
+  background:radial-gradient(ellipse 230px 114px at 0 0,color-mix(in srgb,var(--tint) 8%,transparent),transparent),#fff;
+}
+html[data-theme=light] #buffDlg .buff-option:has(img[src*="redhot"]) {--tint:#a5462c}
+html[data-theme=light] #buffDlg .buff-option:has(img[src*="redphysics"]) {--tint:var(--night-mint)}
+html[data-theme=light] #buffDlg .buff-option:has(img[src*="redcrit"]) {--tint:var(--dialog-violet)}
+html[data-theme=light] #buffDlg .buff-option-icon::before {background:var(--tint);opacity:1}
+html[data-theme=light] #buffDlg .buff-option-icon img {filter:drop-shadow(0 1px 2px #17384f44)}
+html[data-theme=light] #buffDlg .buff-option-icon img[src$="augment.svg"] {filter:brightness(0) invert(1)}
+html[data-theme=light] #buffDlg .buff-check {color:var(--night-mint)}
+html[data-theme=light] #buffDlg .buff-check::after {background:white;border-color:#7f9dad}
+html[data-theme=light] #buffDlg [aria-checked=true] .buff-check::after {
+  background:currentColor;border-color:currentColor;box-shadow:inset 0 0 0 2px #fff;
+}
+html[data-theme=light] #buffDlg .buff-option[aria-checked=true] {
+  background:linear-gradient(110deg,#e1f5f0,#f8fcfb);border-color:var(--night-mint);
+  box-shadow:inset 0 0 0 1px var(--night-mint);
+}
+html[data-theme=light] #buffDlg .buff-option[aria-checked=true] b {color:var(--night-mint)}
+html[data-theme=light] #buffDlg .buff-effect {color:var(--sub)}
+html[data-theme=light] #buffDlg .buff-effect .buff-duration {color:var(--night-blue)}
+html[data-theme=light] #buffDlg .buff-empty {background:#fff}
+html[data-theme=light] #buffDlg .buff-empty[aria-checked=true] {background:#e5f5f1;color:var(--night-mint)}
+html[data-theme=light] #buffDlg .buff-empty:hover {background:var(--dialog-hover)}
+
+/* BOSS 情报弹窗。标题左侧以雾色遮住场景，右侧保留原立绘。 */
+html[data-theme=light] #bossDlg #bossDialogClose {background:#fffffff0;border-color:var(--line)}
+html[data-theme=light] #bossDlg .boss-cover {background:linear-gradient(115deg,#f8fcfe,#c7dfe9)}
+html[data-theme=light] #bossDlg .boss-scene {opacity:.23}
+html[data-theme=light] #bossDlg .boss-cover::before {
+  background:linear-gradient(105deg,#f9fdff,#eef7fbde 40%,transparent 74%);
+}
+html[data-theme=light] #bossDlg .boss-cover::after {
+  background:var(--night-rule) bottom/100% 1px no-repeat,linear-gradient(0deg,#eaf5f9ad,transparent 22%);
+}
+html[data-theme=light] #bossDlg .boss-large-art {mask-image:linear-gradient(90deg,transparent 4%,black 36%)}
+html[data-theme=light] #bossDlg .boss-large-art::before {border-color:#16658447;outline-color:#16658436}
+html[data-theme=light] #bossDlg .boss-large-art img {filter:drop-shadow(0 9px 11px #14374f35)}
+html[data-theme=light] #bossDlg .boss-info {text-shadow:0 1px 4px #fff}
+html[data-theme=light] #bossDlg :is(.boss-info p,.boss-data-line small,.boss-edition) {color:var(--sub)}
+html[data-theme=light] #bossDlg .boss-combat {background:#f2f8fa}
+html[data-theme=light] #bossDlg .boss-status {border-color:var(--line)}
+html[data-theme=light] #bossDlg .boss-damage-track {
+  background:repeating-linear-gradient(110deg,#fff7 0 1px,transparent 1px 6px),#ccdce5;
+}
+html[data-theme=light] #bossDlg .boss-damage-track i {box-shadow:inset -1px 0 #ffffff9e}
+html[data-theme=light] #bossDlg .boss-share::before {box-shadow:0 0 0 1px var(--line)}
+html[data-theme=light] #bossDlg .boss-handbook h3::after {background:linear-gradient(90deg,var(--line),transparent)}
+html[data-theme=light] #bossDlg .boss-feature-group .boss-feature-card:not(:last-child) {border-color:var(--line)}
+html[data-theme=light] #bossDlg .boss-feature-card::before {box-shadow:0 0 0 3px var(--sheet)}
+html[data-theme=light] #bossDlg :where(.boss-handbook) p {color:#344f60}
+html[data-theme=light] #bossDlg .boss-handbook strong {color:var(--night-gold)}
+html[data-theme=light] #bossDlg .boss-handbook .boss-recommendation {
+  border-color:var(--night-mint);background:linear-gradient(90deg,#e1f5ef,transparent);
+}
+
+/* 长图预览显示实际 PNG，浅色只作用于预览背景和设置面板。 */
+html[data-theme=light] #posterDlg {
+  --poster-gold:var(--night-mint);
+  --poster-edge:1px solid var(--line);
+}
+html[data-theme=light] #posterBody .poster-prev {
+  background:radial-gradient(#7396a735 .9px,transparent 1.1px) center/16px 16px,var(--night-deep);
+}
+html[data-theme=light] #posterImage {box-shadow:0 12px 34px #193f5636,0 0 0 1px var(--line)}
+html[data-theme=light] #posterBody .poster-settings {background:var(--sheet)}
+html[data-theme=light] #posterBody .poster-enlarged-head {background:var(--banner)}
+html[data-theme=light] #posterBody h3 {color:var(--ink)}
+html[data-theme=light] #posterBody .poster-meta {
+  background:linear-gradient(90deg,var(--night-mint),var(--line) 56%,transparent) left bottom/100% 1px no-repeat;
+}
+html[data-theme=light] #posterBody :is([data-poster-kind],[data-poster-scale]) {background:#f5f9fb}
+html[data-theme=light] #posterBody [data-poster-kind][aria-pressed=false]::after {border-color:#7796a6}
+html[data-theme=light] #posterBody [aria-pressed=true] {
+  border-color:var(--night-mint);background:linear-gradient(110deg,#e1f5f0,#f4fbf9);
+}
+html[data-theme=light] #posterStatus.has-error {color:var(--dialog-error)}
+html[data-theme=light] #posterBody #posterDl {
+  color:#fff;background:linear-gradient(114deg,#15617e,#087566);
+}
+html[data-theme=light] #posterBody #posterDl::before {border-color:#ffffff70}
+html[data-theme=light] #posterBody #posterDl:focus-visible {outline-color:white}

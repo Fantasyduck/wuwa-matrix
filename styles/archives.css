@@ -224,7 +224,7 @@ body:is([data-workspace=library],[data-workspace=character],[data-workspace=boss
 #bossAtlas .atlas-index{color:#fff;background:#172439b8;backdrop-filter:blur(8px)}
 #bossAtlas .icon-only .atlas-art img{width:min(98%,592px);height:auto;max-height:232px;object-fit:contain;transform:none}
 #bossAtlas .wave-reference{border-color:#d4e1ea;background:#fbfcfe;color:#22394f}
-#bossAtlas .wave-reference summary,#bossAtlas .wave-reference summary span{color:#096a63}
+#bossAtlas .wave-reference summary{color:#096a63}
 #bossAtlas .wave-reference thead th{background:#e0ebef;color:#244862}
 #bossAtlas .wave-reference tbody tr:hover{background:#e2f2f1}
 #bossAtlas .wave-reference tbody th{background:#eff4f7}

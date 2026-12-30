@@ -192,7 +192,6 @@ body.halo-mode[data-workspace=planner] #colPool {border-radius:0;border-width:0 
 }
 #colPool #pool .unit .nm {background:linear-gradient(transparent,#101528ad 48%,#101528f7 100%)}
 #colPool .unit .used.buff {background:var(--night-gold);color:#36260e}
-#colPool .unit .own {background:var(--night-mint);color:#102824}
 #colPool #pool .unit.exhausted {opacity:.58}
 #colPool #pool .unit:not(.exhausted):hover,
 #colPool #pool .unit.sel {box-shadow:0 0 0 1.5px var(--tone),0 0 12px color-mix(in srgb,var(--tone) 35%,transparent)}

@@ -5,11 +5,21 @@
   --hr-stroke:var(--line,color-mix(in srgb,var(--ink) 15%,transparent));
   --hr-duration:var(--dur,300ms);
   display:block;position:relative;isolation:isolate;min-width:0;min-height:0;
-  max-height:var(--halo-rail-height,calc(5 * var(--hr-row)));
+  --hr-limit:var(--halo-rail-height,calc(5 * var(--hr-row)));
+  max-height:var(--hr-limit);
   overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;overflow-anchor:none;
   scrollbar-width:thin;scrollbar-color:var(--hr-stroke) transparent;
 }
+/* 大屏侧栏按整行收尾，拖拽靠近边缘时仍可连续滚动。 */
+@container orbit (min-width:706px){
+  #haloRail{max-height:round(down,var(--hr-limit),var(--hr-row))}
+  #haloRail:not(:has(.hr-drag)){scroll-snap-type:y proximity}
+  #haloRail .hr-row{scroll-snap-align:start}
+}
 #haloRail:empty{display:none}
+@media (max-height:800px) and (min-width:1060px){
+  #haloRail{--hr-row:82px}
+}
 #haloStudio .hr-page{display:none}
 #haloRail .hr-row{
   display:grid;grid-template-columns:clamp(50px,6.3cqw,68px) minmax(0,1fr);
@@ -169,6 +179,12 @@
 }
 @container orbit (max-width:390px){
   #haloRail .hr-name{font-size:12px}
+}
+@media (max-height:815px){
+  @container orbit (max-width:705px){
+    #haloRail .hr-order{height:32px}
+    #haloRail .hr-order:before,#haloRail .hr-order:after,#haloRail .hr-pointer{top:23px}
+  }
 }
 @container orbit (max-width:355px){
   #haloRail.hr-long .hr-row{flex-basis:25%}

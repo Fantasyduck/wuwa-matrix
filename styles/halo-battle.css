@@ -35,6 +35,7 @@
   user-select:none;cursor:pointer;list-style:none;scroll-margin-block:80px
 }
 #haloStudio .hb-history>summary::-webkit-details-marker{display:none}
+#haloStudio .hb-history-mobile{display:none}
 #haloStudio .hb-history>summary:before,#haloStudio .hb-history>summary:after{
   content:"";flex:1;height:1px;margin-inline:6px;background:linear-gradient(90deg,transparent,var(--line))
 }
@@ -70,6 +71,7 @@
 #haloStudio .hb-boss-cap{gap:4px}
 #haloStudio .hb-target{display:flex;align-items:center;gap:8px}
 #haloStudio .hb-wave-no{font:600 11px/1.2 var(--num);color:var(--trim);letter-spacing:.06em}
+#haloStudio .hb-reached .hb-wave-no{display:none}
 #haloStudio .hb-target h3{font:700 17px var(--serif);letter-spacing:.055em}
 #haloStudio .hb-result{display:inline-flex;align-items:center;gap:5px;color:var(--mint);font-weight:600;font-size:12px;white-space:nowrap}
 #haloStudio .hb-result.hb-left{color:#ffbb99}
@@ -79,7 +81,7 @@
 #haloStudio .hb-damage b{font-size:18px;color:var(--ink)}
 #haloStudio .hb-damage .hb-turn{margin-left:auto;color:var(--focus);font:600 14px var(--num)}
 #haloStudio .hb-track{
-  display:flex;position:relative;height:9px;transform:skewX(-18deg);overflow:hidden;
+  display:flex;position:relative;height:9px;margin-inline:1.5px;transform:skewX(-18deg);overflow:hidden;
   background:repeating-linear-gradient(115deg,var(--line) 0 1px,transparent 1px 6px),var(--soft)
 }
 #haloStudio .hb-track:empty{
@@ -89,6 +91,8 @@
 #haloStudio .hb-segment.hb-selected{background:linear-gradient(90deg,#b8b3ff,#8ba7fc 87%,var(--focus))}
 #haloStudio .hb-segment.hb-selected:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 7px,#ffffff45 7px 8px)}
 #haloStudio .hb-parts{display:flex;gap:5px 10px;align-items:center;flex-wrap:wrap;margin:5px 0 -2px}
+#haloStudio .hb-contribution{display:flex;align-items:center;column-gap:inherit;min-width:0}
+#haloStudio .hb-contribution :is(.hb-to,.hb-share-pct){flex:none;white-space:nowrap}
 #haloStudio .hb-parts:empty{display:none}
 #haloStudio button.hb-share{font-size:12px;color:var(--sub);gap:5px;min-height:26px}
 #haloStudio button.hb-share[aria-pressed=true]{font-weight:700;color:var(--focus)}
@@ -96,7 +100,7 @@
 #haloStudio .hb-share i{width:7px;height:7px;background:var(--fill);flex:none;border-radius:50%}
 #haloStudio .hb-share[aria-pressed=true] i{background:var(--focus);border-radius:0;transform:rotate(45deg)}
 #haloStudio .hb-share .hb-share-pct{font:600 12px var(--num)}
-#haloStudio .hb-parts .hb-to{display:flex;color:var(--dust);align-items:center}
+#haloStudio .hb-parts .hb-to{display:flex;gap:4px;color:var(--dust);align-items:center;font-size:11px}
 #haloStudio .hb-parts .hb-icon{width:14px;height:14px}
 #haloStudio .hb-all .hb-encounter{grid-template-columns:16% minmax(0,1fr);min-height:82px}
 #haloStudio .hb-all .hb-spec{padding:10px 0 6px}
@@ -161,7 +165,8 @@
 }
 #haloStudio .hb-disc .hb-monster{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:50%;overflow:hidden}
 #haloStudio .hb-disc svg.hb-monster{width:90%;height:90%;top:5%;left:5%}
-#haloStudio .hb-node:not(.hb-live,.hb-cleared) .hb-monster{opacity:.64;filter:saturate(.6)}
+#haloStudio .hb-node:not(.hb-live,.hb-cleared,.hb-next) .hb-monster{opacity:.64;filter:saturate(.6)}
+#haloStudio #haloRoute .hb-next{--accent:var(--sight-color);color:var(--sight-color)}
 #haloStudio #haloRoute .hb-cleared{--accent:#c9ac7d;color:#dce3f5}
 #haloStudio .hb-node .hb-done{
   width:14px;height:14px;position:absolute;right:-4px;bottom:-1px;display:grid;place-items:center;
@@ -201,6 +206,27 @@
   #haloStudio .hb-disc{transition:transform .25s var(--ease)}
   #haloStudio .hb-disc .hb-monster{transition:opacity .24s,filter .24s}
   #haloStudio .hb-node:is(:hover,:focus-visible) .hb-disc{transform:translateY(-2px) scale(1.04)}
+  /* 只有还在交战的目标保持呼吸。光圈避开头像，亮点紧跟实际进度。 */
+  #haloStudio .hb-live:not(.hb-cleared) .hb-disc:before{
+    animation:hb-orbit-turn 10s linear var(--hb-phase,0s) infinite
+  }
+  #haloStudio .hb-live:not(.hb-cleared) .hb-step i:before{
+    content:"";position:absolute;width:22px;height:14px;right:-11px;top:-5px;
+    background:radial-gradient(ellipse,var(--accent),transparent 68%);
+    animation:hb-beacon 2.5s ease-in-out var(--hb-phase,0s) infinite
+  }
+  #haloStudio .hb-impact .hb-disc:after{
+    content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;
+    border:1.5px solid var(--mint);opacity:0;
+    animation:hb-kill-ring .46s ease-out var(--hb-arrival)
+  }
+  #haloStudio .hb-impact .hb-done{
+    animation:hb-kill-check .32s var(--ease) var(--hb-arrival) backwards
+  }
+  @keyframes hb-orbit-turn{to{rotate:1turn}}
+  @keyframes hb-beacon{0%,100%{opacity:.18;scale:.6}50%{opacity:.82;scale:1.2}}
+  @keyframes hb-kill-ring{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.43}}
+  @keyframes hb-kill-check{0%{opacity:0;scale:.4}52%{opacity:1;scale:1.22}100%{scale:1}}
 }
 #haloStudio #haloProgress{margin:14px 2px 0 15px;position:relative}
 #haloStudio .hb-round-summary{margin-top:7px;height:4px}
@@ -260,7 +286,10 @@
 #haloStudio .hb-target h3,#haloStudio .hb-result,#haloStudio .hb-share{overflow-wrap:anywhere;white-space:normal}
 #haloStudio .hb-last-foe .hb-foe-title{overflow:hidden;text-overflow:ellipsis}
 #haloStudio .hb-dial img{border-radius:50%}
-#haloStudio .hb-boss-art{width:100%;align-self:stretch;min-height:80px}
+#haloStudio .hb-boss-art{width:100%;align-self:start;height:100%;min-height:80px;max-height:145px}
+@container orbit (max-width:705px){
+  #haloStudio .hb-boss-art{max-height:100px}
+}
 #haloStudio .hb-spec>.hb-tiny{margin-top:12px;line-height:1.6;color:var(--sub)}
 #haloStudio .hb-encounters:not(.hb-all) .hb-encounter:has(.hb-track:empty){
   background:linear-gradient(90deg,transparent,#a6c1ff07 22%,transparent)
@@ -272,8 +301,26 @@
 }
 #haloStudio .hb-spec>.hb-boss-cap+.hb-track{margin-top:9px}
 #haloStudio img.hb-monster.hb-crop{object-fit:cover;object-position:72% center}
-#haloStudio #haloMobileProgress button{gap:5px;color:inherit;font:inherit}
+#haloStudio #haloMobileProgress button{gap:5px;color:inherit;font:inherit;min-height:36px}
 @container orbit (max-width:705px){
-  #haloStudio #haloProgress,#haloStudio .hb-boss-head .hb-over{display:none}
-  #haloStudio .hb-damage{flex-wrap:wrap}
+  #haloStudio #haloProgress,#haloStudio .hb-over{display:none}
+  /* 顶部转火次数即为展开入口，免去独占一行的展开按钮。 */
+  #haloStudio .hb-history>summary{
+    position:absolute;bottom:100%;left:88px;min-height:40px;padding:0 8px;
+    font-size:12px;letter-spacing:0;gap:3px
+  }
+  #haloStudio .hb-history>summary:before{
+    height:13px;width:1px;flex:none;background:var(--line);margin:0 6px 0 0
+  }
+  #haloStudio .hb-history>summary:after,#haloStudio .hb-history-label{display:none}
+  #haloStudio .hb-history-mobile{display:inline}
+  #haloStudio .hb-history[open] .hb-history-mobile{color:var(--trim)}
+  #haloStudio .hb-reached .hb-reached-title{display:none}
+  #haloStudio .hb-reached .hb-wave-no{display:inline}
+  #haloStudio .hb-reached .hb-spec{padding:4px 0}
+  #haloStudio .hb-reached{min-height:88px}
+  #haloStudio .hb-damage{flex-wrap:wrap;margin:5px 0}
+}
+@container orbit (max-width:355px){
+  #haloStudio .hb-history>summary{left:86px;padding-inline:4px}
 }

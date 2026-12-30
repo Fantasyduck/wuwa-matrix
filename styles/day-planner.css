@@ -1,0 +1,45 @@
+/* 晨雾声环 · 舞台与编排 */
+html[data-theme=light] #haloStudio {
+  color-scheme:light;--dust:#51697b;--gold:#9b702c;--edge:#d3e3e8;--gold-dark:#82561c;--sight-color:#126f80;
+  --mist:linear-gradient(180deg,#f3fafb,#dfedf1 48%,#e8f0ef 80%,#fbfcfa)
+}
+html[data-theme=light] #haloStudio .theater {
+  --thread-filter:brightness(.52) saturate(1.4);--thread-strength:.38;
+  --stage-label:#2a586c;--stage-highlight:#2a586c;--stage-orbit:#277e912d;
+  --stage-haze:radial-gradient(closest-side,#ffffff65 56%,#ffffff20 80%,#5fa7b643 80.6%,#fff8 81.3%,transparent 84%);
+  --stage-arc:#177d96c7;--stage-echo:#2986a0a3;--wave-filter:none;
+  --invite-border:#33768d96;--invite-bg:#f6fcfcb3;--invite-hover:white;--invite-line:#458697;
+  --invite-halo:#fcffff61;--invite-shadow:#38738924
+}
+
+/* 队伍操作、上场列表和战局读数 */
+html[data-theme=light] #haloStudio #haloBuff img {filter:brightness(.36) sepia(.8) hue-rotate(155deg) saturate(1.8)}
+html[data-theme=light] #haloStudio #haloBuff img[src$="augment.svg"] {filter:brightness(.76)}
+html[data-theme=light] #haloStudio #haloOptions {box-shadow:0 8px 32px #24485c26}
+html[data-theme=light] #haloStudio :is(#haloRemove,#haloFlags) {color:var(--bad)}
+html[data-theme=light] #haloStudio #haloAdd {border-color:#a26c278a}
+html[data-theme=light] #haloStudio #haloRail .hr-score {color:var(--sub)}
+html[data-theme=light] #haloStudio #haloRail .hr-row[aria-pressed=true] .hr-score {color:var(--focus)}
+html[data-theme=light] #haloStudio #haloRail .hr-row:before {background:linear-gradient(110deg,transparent,#d6e8ee 54%,transparent)}
+html[data-theme=light] #haloStudio #haloRail .hr-empty {border-color:#8ba7b7;background:#f2f7f9}
+html[data-theme=light] #haloStudio #haloRail .hr-row[aria-pressed=true] .hr-empty {border-color:var(--focus)}
+html[data-theme=light] #haloRoster {background:linear-gradient(120deg,#f4fafb,white);border-color:var(--night-line);box-shadow:0 16px 45px #122e404d}
+html[data-theme=light] #haloRosterRows {scrollbar-color:#9bb3be transparent}
+html[data-theme=light] #haloRosterRows button {border-color:var(--night-line)}
+html[data-theme=light] #haloRosterRows button[aria-pressed=true] {background:linear-gradient(90deg,#dcecf1,#edf6f6)}
+html[data-theme=light] #haloRosterRows button:hover,html[data-theme=light] #haloRoster #haloRosterClose {background:#e7f0f4}
+html[data-theme=light] #haloStudio #haloRoute .hb-node {--accent:#738b99}
+html[data-theme=light] #haloStudio #haloRoute .hb-cleared {--accent:#237b78;color:#155f5b}
+html[data-theme=light] #haloStudio #haloRoute .hb-live {--accent:#996025;color:#86561b}
+html[data-theme=light] #haloStudio #haloRoute .hb-next {--accent:var(--sight-color);color:var(--sight-color)}
+html[data-theme=light] #haloStudio .hb-node .hb-done {background:white;box-shadow:0 0 0 1px #45867e}
+html[data-theme=light] #haloStudio .hb-live .hb-disc {box-shadow:0 0 0 1px white,0 0 0 2px var(--accent),0 0 16px #b7894a44}
+html[data-theme=light] #haloStudio .hb-live .hb-disc:before {border-color:#b884449e}
+html[data-theme=light] #haloStudio .hb-step i {background:linear-gradient(90deg,#14857a,#39998c);box-shadow:none}
+html[data-theme=light] #haloStudio .hb-live .hb-step i {background:linear-gradient(90deg,#996025,#bf833f)}
+html[data-theme=light] #haloStudio .hb-live .hb-step i:after {box-shadow:0 0 0 1px white}
+html[data-theme=light] #haloStudio .hb-node:is(:hover,:focus-visible) .hb-caption {color:var(--ink)}
+html[data-theme=light] #haloStudio .hb-result.hb-left {color:#ae4526}
+html[data-theme=light] #haloStudio .hb-segment.hb-selected {background:linear-gradient(90deg,#3b9caa,#226e8a)}
+html[data-theme=light] #haloStudio .hb-spec>.hb-track:empty+.hb-parts+.hb-tiny {color:var(--sub)}
+

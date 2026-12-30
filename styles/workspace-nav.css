@@ -25,7 +25,6 @@ body[data-workspace=character]>.layout{display:none}.character-page[hidden]{disp
 .wave-reference[hidden]{display:none}
 .wave-reference{margin:0 0 20px;background:#ffffffa8;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:18px;color:#383559;overflow:hidden;box-shadow:0 8px 28px #42396a0a}
 .wave-reference summary{cursor:pointer;padding:16px 20px;font-weight:700;font-size:15px;color:#514281}
-.wave-reference summary span{float:right;color:#6752a6;font:600 13px/1.7 var(--font-ui,sans-serif);font-variant-numeric:tabular-nums}
 .wave-reference p{font-size:12px;margin:0 20px 12px;color:#646079}
 .wave-reference-scroll{max-height:54vh;overflow:auto;overscroll-behavior:contain}
 .wave-reference table{width:100%;border-spacing:0;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -36,7 +35,6 @@ body[data-workspace=character]>.layout{display:none}.character-page[hidden]{disp
 .wave-reference tbody tr:hover{background:#ddd6ff77}
 @media(max-width:650px){
  .wave-reference summary{padding:12px 14px}
- .wave-reference summary span{float:none;display:block;padding-left:16px;font-size:12px}
  .wave-reference p{margin:0 14px 10px;line-height:1.6}
  .wave-reference :is(th,td){padding:9px;font-size:12px}
  .wave-reference th:first-child{position:sticky;left:0;background:#f1eef9}

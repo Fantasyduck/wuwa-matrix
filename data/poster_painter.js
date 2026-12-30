@@ -16,7 +16,9 @@
   const pad = n => String(n).padStart(2, '0');
   const hasValue = value => value != null && value !== '—' && value !== '';
   const hasMembers = team => team.members?.some(Boolean);
-  const teamHeight = (team, rich) => hasMembers(team) ? (rich ? 288 : 152) : (rich ? 128 : 73);
+  const supportHeight = team => team.support ? 64 : 0;
+  const teamHeight = (team, rich) =>
+    (hasMembers(team) ? (rich ? 288 : 152) : (rich ? 128 : 73)) + supportHeight(team);
   const remaining = wave => Math.min(positive(wave.hp), positive(wave.left ?? wave.hp));
   const killed = wave => wave.hp > 0 && remaining(wave) <= 1e-6;
   const percent = (left, full) => {
@@ -279,9 +281,24 @@
         }
       }
       const base = y + size - 40;
-      word('增幅回路  '+(t.buff || '未选择'), 70, base, 20, muted, 500, 'left', 365);
+      word((t.support ? '特殊回路  ' : '增幅回路  ')+(t.buff || '未选择'), 70, base, 20, muted, 500, 'left', 365);
       if (empty) word('暂未编入角色', 517, base, 19, soft, 500, 'center');
       word('转火 '+t.switches+' 次    ·    击杀 '+t.cleared+' 波', 1012, base, 20, muted, 500, 'right', 380);
+    }
+
+    function drawSupport(t, top) {
+      const { members, desc } = t.support;
+      const mid = top + supportHeight(t)/2;
+      box(67, top, 947, 1, '#efca9140');
+      word(rich ? '支援共鸣者' : t.buff, 70, mid, 21, gold, 600, 'left', 133);
+      for (let i = 0; i < 3; i++) {
+        const x = 245 + i*174, m = members[i];
+        face(m, x, mid, 21);
+        if (m) word(m.name, x+30, mid, 20, ink, 500, 'left', 118);
+      }
+      const complete = members.length === 3;
+      word(complete ? desc : '支援名单待补全  '+members.length+' / 3', 1012, mid, 19,
+        complete ? gold : muted, 500, 'right', 248);
     }
 
     function drawTeams() {
@@ -295,14 +312,16 @@
       word(rich ? '队伍配置与推演' : '估计得分  /  120 秒 DPS', 1034, HEADER+42, 21, muted, 500, 'right');
       rows.forEach((t, i) => {
         const size = teamHeight(t, rich), empty = !hasMembers(t);
-        const mid = y + (rich ? 43 : size/2-4);
+        const main = size - supportHeight(t);
+        const mid = y + (rich ? 43 : main/2-4);
         const wash = paint(44, y, 1036, y, [[0, i%2 ? '#232d439f' : '#2a354eab'], [1, i%2 ? '#1b243868' : '#202a406e']]);
         path([44,y+13,57,y,1036,y,1036,y+size-22,1023,y+size-9,44,y+size-9], wash, 1, true);
         box(44, y+19, 4, size-47, t.color || blue);
         digit(pad(i+1), 69, mid, rich ? 36 : 39, empty ? soft : blue, 'left', 66, true);
         word(t.name || '队伍 '+(i+1), 142, mid, rich ? 33 : 31, empty ? muted : ink, 700, 'left', rich ? 253 : 152, song);
-        if (rich) detailedTeam(t, y, size, empty);
+        if (rich) detailedTeam(t, y, main, empty);
         else shortTeam(t, y, mid, empty);
+        if (t.support) drawSupport(t, y+main-9);
         y += size;
       });
     }

@@ -1,4 +1,9 @@
 /* 编排主页和选人抽屉 */
+/* 展开历史波次不改变工作区可用宽度，避免切换容器断点。 */
+html:has(body[data-workspace=planner]){scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){
+  html:has(body[data-workspace=planner]){overflow-y:scroll}
+}
 #haloStudio,#haloStudio [hidden]{display:none!important}
 body[data-workspace=planner]{padding-bottom:0;min-height:100dvh;overflow-x:clip}
 body[data-workspace=planner] #haloStudio{display:block!important}
@@ -19,7 +24,7 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   --focus:var(--night-blue);--trim:var(--night-gold);--gold:#dfbd8a;--mint:var(--night-mint);
   --line:var(--night-line);--soft:color-mix(in srgb,var(--focus) 9%,transparent);
   --num:var(--night-num);--serif:var(--night-serif);--dur:340ms;--ease:cubic-bezier(.14,.78,.22,1);
-  --edge:#252b3d;--gold-dark:#ffda95;--shade:var(--night-panel);
+  --edge:#252b3d;--gold-dark:#ffda95;--shade:var(--night-panel);--sight-color:#97e7ec;
   background:none;font:13px/1.5 var(--font-body);color:var(--ink);
   color-scheme:dark;min-height:calc(100dvh - 60px)
 }
@@ -38,13 +43,14 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #haloStudio .tiny{color:var(--sub);font-size:12px}
 #haloStudio .num{font:700 15px/1.2 var(--num);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 #haloStudio .apphead{padding:0 2.7%;height:88px;position:relative;isolation:isolate;gap:14px}
-#haloStudio .total{position:relative;gap:12px;color:var(--sub);font-size:12px}
-#haloStudio .total:before{
-  content:"";pointer-events:none;position:absolute;z-index:-1;right:5px;top:50%;translate:0 -50%;
-  width:78px;aspect-ratio:1;border-radius:50%;border:1px solid #eaca9245;outline:1px dashed #eaca9229;outline-offset:4px;
-  mask-image:linear-gradient(180deg,transparent,#000 16% 84%,transparent)
+#haloStudio .total{
+  display:grid;justify-items:end;align-content:center;min-height:44px;gap:1px;
+  color:var(--sub);text-align:right;white-space:nowrap;font-size:12px
 }
-#haloStudio .total strong{font:italic 700 29px var(--num);color:var(--ink);letter-spacing:-.035em}
+#haloStudio .total strong{
+  font:italic 700 clamp(24px,2.1cqw,32px)/1.15 var(--num);font-variant-numeric:tabular-nums;
+  color:var(--ink);letter-spacing:-.025em
+}
 #haloStudio .apphead:after{content:"";position:absolute;bottom:0;inset-inline:2.7%;height:1px;background:linear-gradient(90deg,var(--gold) 0 4%,var(--line) 10% 82%,var(--gold))}
 #haloStudio .desk{position:relative;display:grid;grid-template-columns:26% minmax(0,1fr);padding:20px 2.7% 19px;column-gap:2.7%;align-items:start}
 #haloStudio .squads{position:relative;padding-right:8%;min-width:0;isolation:isolate}
@@ -61,71 +67,137 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 }
 #haloStudio .rail-title .tiny{font-size:12px}
 #haloStudio .focus-stage{min-width:0}
-#haloStudio .theater{position:relative;isolation:isolate;height:clamp(244px,min(27.6cqw,37vh),540px);overflow:hidden;--lit:#fffcf3;--gilt:#ffe4ab;color:var(--lit);background:#192542 url("../assets/ui/dusk-range.svg") 76% 29% / cover no-repeat;clip-path:var(--night-cut)}
-#haloStudio .portraits{position:absolute;inset:0 -3.4%;transform:skewX(-9deg);display:flex;gap:0;z-index:-3}
-#haloStudio .person{
-  position:relative;height:100%;flex:1;overflow:hidden;isolation:isolate;
-  border-radius:0;background:none
+/* 共鸣舞台 · 两种主题共用取景、声环和触控区，浅色仅替换颜色。 */
+#haloStudio{
+  --mist:radial-gradient(ellipse at 50% 49%,#4c819529,transparent 73%),
+    linear-gradient(180deg,#192235,#223249 47%,#1b283d 76%,#171f31)
 }
-#haloStudio .person+.person{border-left:1px solid #efdaa45e}
-#haloStudio .person.filled{
-  background:
-    radial-gradient(ellipse at 54% 49%,color-mix(in srgb,var(--hue) 28%,#cedbfa80),transparent 72%),
-    linear-gradient(142deg,#131a33b8,color-mix(in srgb,var(--hue) 22%,#1d253fbe) 46%,#141b30ba)
-}
-#haloStudio .person.filled:before{
-  content:"";position:absolute;width:105%;aspect-ratio:1;top:6%;border-radius:50%;
-  transform:skewX(9deg);border:1px solid #ffeed442;box-shadow:0 0 0 7px #fff1ce0b
-}
-#haloStudio .portrait{
-  position:absolute;left:50%;top:49%;max-width:none;
-  width:100%;height:100%;--pivot-x:50%;--pivot-y:50%;--zoom:1;
-  transform-origin:var(--pivot-x) var(--pivot-y);
-  transform:translate(calc(-1 * var(--pivot-x)),calc(-1 * var(--pivot-y))) skewX(9deg) scale(var(--zoom));
-  transition:transform var(--dur) var(--ease)
-}
-#haloStudio .stage-art{
-  /* 立绘按槽位高度等比取景，超宽屏限制在原图分辨率。 */
-  width:auto;height:min(190%,960px);
-  mask-image:linear-gradient(90deg,transparent,#000 7% 93%,transparent)
-}
-#haloStudio .person:first-child .stage-art{left:53%}
-#haloStudio .person:last-child .stage-art{left:47%}
-#haloStudio .person:after{
-  position:absolute;inset:0;content:"";pointer-events:none;opacity:0;
-  background:linear-gradient(100deg,transparent 25%,#ffe4bd1f 49%,transparent 74%) center / 220% 100%
+#haloStudio .theater{
+  --stage-clear:68px;--stage-header:58px;--thread-strength:.5;
+  --stage-label:#bed9e8;--stage-highlight:#a2e3ef;--stage-orbit:#a1dde944;
+  --stage-haze:radial-gradient(closest-side,#a7d8e443 22%,#7bb5db16 79%,#92cfe845 80.6%,#8fcbe318 81.4%,transparent 86%);
+  --stage-arc:#a0ebf9;--stage-echo:#8fc2eda6;--wave-filter:brightness(2.15) saturate(.65);
+  --invite-border:#a1dbe38a;--invite-bg:#19293bd9;--invite-hover:#294359;--invite-line:#b6eaf5a3;
+  --invite-halo:#ace2ff0a;--invite-shadow:#85e8ff21;
+  position:relative;isolation:isolate;container-type:size;overflow:hidden;
+  height:clamp(300px,min(29cqw,42vh),510px);background:var(--mist);
+  clip-path:var(--night-cut);color:var(--ink)
 }
 #haloStudio .theater:before{
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
-  background:linear-gradient(180deg,#101529ca,transparent 34% 59%,#0b132af5),
-    radial-gradient(ellipse 28% 42% at 96% 0,#101628a8,transparent),radial-gradient(ellipse 26% 39% at 3% 0,#11162796,transparent)
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("../assets/ui/stage-harmonics.svg") center/100% 100% no-repeat;
+  opacity:var(--thread-strength);filter:var(--thread-filter,none)
 }
 #haloStudio .theater:after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:var(--night-rule) top/100% 1px no-repeat,var(--night-rule) bottom/100% 1px no-repeat;
   opacity:.67
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  #haloStudio .person:hover .portrait{--zoom:1.04}
-  #haloStudio .person:hover:after{animation:halo-sheen .66s ease-out}
-  @keyframes halo-sheen{0%{opacity:0;background-position:100%}30%{opacity:1}100%{opacity:0;background-position:0}}
+#haloStudio .portraits{position:absolute;inset:0;display:flex;z-index:0}
+#haloStudio .person{
+  position:relative;height:100%;flex:1;overflow:hidden;isolation:isolate;
+  --ring:min(94%,79cqh);--cy:48%;
+  background:radial-gradient(ellipse 48% 58% at 50% 51%,color-mix(in srgb,var(--aura) 14%,transparent),transparent 100%)
 }
-#haloStudio .bill{pointer-events:none;align-items:flex-start;padding:14px 19px}
-#haloStudio .bill small{color:var(--gilt);font:600 11px var(--num);letter-spacing:.12em}
-#haloStudio .bill h3{font:700 24px/1.4 var(--serif);letter-spacing:.08em}
-#haloStudio .dps{text-align:right;font-size:12px}
-#haloStudio .dps .num{font-style:italic;font-size:26px;color:var(--gilt);line-height:1.2}
-#haloStudio .credits{pointer-events:none;position:absolute;left:0;right:0;bottom:11px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
-#haloStudio .credits b{font:bold 17px/1.5 var(--serif);letter-spacing:.075em}
-#haloStudio .credits span{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--gilt);font-size:11px}
+#haloStudio .person.filled:not(:focus-visible){
+  mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent)
+}
+/* 环线只在立绘后方。已编入的角色仅在头顶两侧浮动，避免透过肩部的淡出边缘。 */
+#haloStudio .person:before,#haloStudio .person:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;box-sizing:border-box;
+  inset:var(--cy) auto auto 50%;width:var(--ring);aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%
+}
+#haloStudio .person:before{
+  border:1px solid var(--stage-orbit);background:var(--stage-haze);
+  mask-image:linear-gradient(transparent,#000 10% 44%,transparent 78%)
+}
+#haloStudio .person:after{
+  scale:.81;rotate:26deg;
+  background:conic-gradient(var(--stage-arc),transparent 18%,transparent 66%,var(--stage-echo) 72%,transparent 82%);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px))
+}
+#haloStudio .person:nth-child(2):after{rotate:0deg}
+#haloStudio .person:last-child:after{rotate:-26deg}
+#haloStudio .person.filled:after{
+  background:conic-gradient(from -62deg,transparent,var(--stage-arc) 10%,transparent 22% 27%,var(--stage-echo) 30%,transparent 34%)
+}
+#haloStudio .portrait{
+  position:absolute;left:50%;top:18%;max-width:none;height:69%;width:auto;
+  --zoom:1;transform-origin:var(--pivot-x,50%) calc(var(--sight,.5) * 100%);
+  transform:translateX(-50%) scale(var(--zoom));transition:transform var(--dur) var(--ease);
+  mask-image:linear-gradient(black 62%,transparent 94%),linear-gradient(90deg,transparent,#000 9% 91%,transparent);
+  mask-composite:intersect
+}
+#haloStudio .portrait.stage-art{
+  /* 按眼位对齐。羽饰触顶的角色放小一些，角色名上方的淡出位置保持不变。 */
+  --face-limit:calc((80cqh - var(--stage-header) - var(--stage-clear)) / (var(--sight) - var(--crown)));
+  --art-size:min(calc(116cqh + var(--crown) * 190cqh),62cqw,var(--face-limit),940px);
+  --art-top:max(calc(var(--stage-header) - var(--art-size) * var(--crown)),calc(44cqh - var(--art-size) * var(--sight)));
+  --fade-end:calc(100cqh - var(--art-top) - var(--stage-clear));
+  --fade-start:max(calc(var(--fade-end) - 22cqh),calc(var(--art-size) * var(--sight) + 4cqh));
+  height:var(--art-size);top:var(--art-top);
+  left:50%;transform:translateX(clamp(-58%,calc(-25% - var(--pivot-x) / 2),-42%)) scale(var(--zoom));
+  mask-image:linear-gradient(transparent,#000 3%,#000 var(--fade-start),transparent var(--fade-end)),
+    linear-gradient(90deg,transparent,#000 9% 91%,transparent)
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #haloStudio .person:hover .portrait{--zoom:1.025}
+}
+#haloStudio .bill{position:relative;z-index:1;pointer-events:none;padding:14px 2.8%}
+#haloStudio .stage-title,#haloStudio .dps{display:flex;gap:11px;align-items:center}
+#haloStudio .stage-title{min-width:0}
+#haloStudio .stage-title svg{width:clamp(23px,3.8cqw,34px);flex:none;color:var(--stage-highlight)}
+#haloStudio .bill small{color:var(--stage-label);font:600 11px/1.35 var(--num);letter-spacing:.08em}
+#haloStudio #haloRank{flex:none;padding-left:13px;border-left:1px solid var(--stage-orbit);white-space:nowrap}
+#haloStudio .bill h3{font:700 24px/1.4 var(--serif);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#haloStudio .dps{align-items:baseline;text-align:right;font-size:12px;white-space:nowrap}
+#haloStudio .dps .num{font-style:italic;font-size:26px;color:var(--stage-highlight);line-height:1.2}
+#haloStudio .credits{pointer-events:none;position:absolute;left:0;right:0;bottom:20px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+#haloStudio .credits>div{min-width:0;position:relative}
+#haloStudio .credits b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:bold 17px/1.5 var(--serif);letter-spacing:.075em}
+#haloStudio .credits span{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--stage-label);font-size:11px;letter-spacing:.015em}
 #haloStudio .credits .spark{width:7px;height:10px}
+#haloStudio .credits .element-icon{display:inline-block;width:1.28em;height:1.28em;vertical-align:-.23em;margin-right:4px}
+#haloStudio .credits .free-slot b{font:500 14px/2.6 var(--font-body);letter-spacing:.09em}
+#haloStudio .credits .free-slot b:before,#haloStudio .credits .free-slot b:after{
+  content:"";display:inline-block;width:clamp(7px,1.5cqw,25px);height:1px;opacity:.6;
+  vertical-align:.32em;margin-inline:6px;background:linear-gradient(90deg,transparent,var(--stage-label))
+}
+#haloStudio .credits .free-slot b:after{transform:scaleX(-1)}
+#haloStudio .credits>div:after{
+  content:"";position:absolute;top:calc(100% + 2px);left:50%;translate:-50% 0;
+  width:min(62%,180px);height:12px;opacity:.61;filter:var(--wave-filter);
+  background:url("../assets/ui/light-wave.svg") center/100% 100% no-repeat
+}
+#haloStudio .credits .free-slot:after{opacity:.27;scale:1 .42}
+@media(prefers-reduced-motion:no-preference){
+  #haloStudio .person:after{animation:mist-orbit 19s linear infinite}
+  #haloStudio .person.filled:after{animation:mist-phase 9s ease-in-out infinite}
+  #haloStudio .person:nth-child(2):after{animation-direction:reverse;animation-duration:23s}
+  #haloStudio .credits>div:not(.free-slot):after{animation:mist-pulse 3.6s ease-in-out infinite}
+  #haloStudio .credits>div:nth-child(2):after{animation-delay:-1.2s}
+  #haloStudio .credits>div:nth-child(3):after{animation-delay:-2.4s}
+}
+@keyframes mist-orbit{to{transform:rotate(1turn)}}
+@keyframes mist-phase{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
+@keyframes mist-pulse{0%,100%{scale:1 .62;opacity:.4}32%,70%{scale:1 1;opacity:.7}53%{scale:1 .75}}
+@container (max-width:500px){
+  #haloStudio .theater:before{opacity:.31}
+  #haloStudio .dps{display:block}
+  #haloStudio .stage-title{gap:7px}
+  #haloStudio #haloRank{padding-left:8px;letter-spacing:0}
+}
 #haloStudio .actions{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;padding:14px 0 15px;gap:8px;position:relative}
 #haloStudio .actions:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--line),var(--gold) 48%,var(--gold) 52%,var(--line))}
 #haloStudio .actions>.spark{width:13px;height:17px;position:absolute;left:50%;bottom:0;translate:-50% 50%;color:var(--trim);z-index:1}
 #haloStudio .adjust,#haloStudio .swap{display:flex;align-items:center;gap:6px}
-#haloStudio :is(.adjust,.swap) button{position:relative;isolation:isolate;width:34px;height:34px;color:var(--focus)}
+#haloStudio :is(.adjust,.swap) button{
+  position:relative;isolation:isolate;flex:none;width:38px;height:40px;color:var(--focus)
+}
+#haloStudio :is(.adjust,.swap) button path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #haloStudio :is(.adjust,.swap) button:before{
-  content:"";position:absolute;inset:2px;border-radius:50%;z-index:-1;
+  content:"";position:absolute;width:min(32px,93%);aspect-ratio:1;border-radius:50%;z-index:-1;box-sizing:border-box;
   border:1px solid color-mix(in srgb,var(--focus) 30%,transparent);
   background:color-mix(in srgb,var(--edge) 52%,transparent);
   transition:background-color .18s,border-color .18s
@@ -138,21 +210,13 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   #haloStudio :is(.adjust,.swap) button:enabled:hover:before{background:var(--focus)}
   #haloStudio :is(.adjust,.swap) button:enabled:hover{color:var(--page)}
 }
-#haloStudio .actions .offense{display:flex;align-items:center;gap:7px}
-#haloStudio .actions .offense small{color:var(--sub);font-size:12px}
+#haloStudio .actions .offense{display:flex;align-items:center;gap:9px;min-width:0}
+#haloStudio .actions .offense small{color:var(--sub);font-size:12px;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){
   #haloStudio *,#haloStudio *::before,#haloStudio *::after{animation:none!important;transition:none!important}
 }
-#haloStudio .total{gap:9px;white-space:nowrap}
 #haloStudio .desk{padding-top:17px}
 #haloStudio .rail-title .heading{white-space:nowrap;gap:6px}
-#haloStudio .credits span{letter-spacing:.015em}
-#haloStudio .credits .element-icon{display:inline-block;width:1.28em;height:1.28em;vertical-align:-.23em;margin-right:4px}
-#haloStudio .credits .free-slot b:before,#haloStudio .credits .free-slot b:after{
-  content:"";display:inline-block;width:clamp(7px,1.5cqw,25px);height:1px;
-  vertical-align:.32em;margin-inline:6px;background:linear-gradient(90deg,transparent,#ffe2b49c)
-}
-#haloStudio .credits .free-slot b:after{transform:scaleX(-1)}
 #haloStudio :is(.desk,.apphead){width:100%;margin:auto}
 #haloStudio .identity{min-width:0;display:grid;justify-items:start;gap:2px}
 #haloStudio .quick-links{gap:20px}
@@ -178,30 +242,27 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #haloStudio #haloAdd:after{content:"";position:absolute;inset:-6px}
 #haloStudio #haloStart{
   width:100%;min-height:clamp(182px,30cqw,320px);margin-bottom:12px;
-  border-block:1px solid #e9c69247;clip-path:var(--night-cut);
-  color:var(--gold-dark);font:700 18px/1.5 var(--serif);letter-spacing:.07em;
-  background:linear-gradient(#11172a66,#10182cad),url("../assets/ui/dusk-range.svg") center/cover;text-shadow:0 1px 8px #0e152a
+  border-block:1px solid var(--line);clip-path:var(--night-cut);
+  color:var(--focus);font:700 18px/1.5 var(--serif);letter-spacing:.07em;
+  background:radial-gradient(circle at center,transparent 90px,var(--line) 91px,transparent 92px 109px,var(--line) 110px,transparent 111px),var(--mist)
 }
 #haloStudio #haloStart:focus-visible{outline-offset:-5px}
-#haloStudio #haloStart:is(:hover,:focus-visible){background-color:#a6c1ff20}
-#haloStudio .person.vacant{
-  background:radial-gradient(ellipse at center,#101b3252,#0c192834 46%,#111a3017)
-}
+#haloStudio #haloStart:is(:hover,:focus-visible){color:var(--ink);border-color:var(--focus)}
 #haloStudio .invite{
-  position:relative;width:clamp(38px,4.3cqw,65px);aspect-ratio:1;display:grid;place-items:center;
-  color:var(--gilt);transform:skewX(9deg);border-radius:50%;
-  border:1px solid #ffe3adc4;background:#141e35b3;box-shadow:0 0 0 5px #1b22383b,0 0 24px #0d173644;
+  position:relative;top:-2%;width:clamp(38px,4.3cqw,65px);aspect-ratio:1;display:grid;place-items:center;
+  color:var(--stage-highlight);border-radius:50%;border:1px solid var(--invite-border);
+  background:var(--invite-bg);box-shadow:0 0 0 5px var(--invite-halo),0 0 20px var(--invite-shadow);
   transition:background-color .2s,border-color .2s,box-shadow .25s,color .2s
 }
 #haloStudio .invite:before{
-  content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid #ffdfa985;
+  content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--invite-line);
   mask-image:conic-gradient(transparent 0deg 12deg,#000 13deg 67deg,transparent 68deg 192deg,#000 193deg 247deg,transparent 248deg)
 }
 #haloStudio .invite .icon{width:52%;height:52%;stroke-width:1.45}
-#haloStudio .person.vacant:is(:active,:focus-visible) .invite{background:var(--gilt);color:var(--page)}
+#haloStudio .person.vacant:is(:active,:focus-visible) .invite{background:var(--stage-highlight);color:var(--page)}
 @media(hover:hover){
   #haloStudio .person.vacant:hover:not(:active,:focus-visible) .invite{
-    border-color:var(--gilt);background-color:#273048d9;box-shadow:0 0 0 6px #ffe2a917,0 0 25px #ffd69345
+    border-color:var(--stage-highlight);background-color:var(--invite-hover);box-shadow:0 0 0 6px var(--invite-halo),0 0 26px var(--invite-shadow)
   }
 }
 @media(prefers-reduced-motion:no-preference){
@@ -212,28 +273,27 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   #haloStudio #haloOptions:not([hidden]){animation:halo-menu .2s var(--ease)}
   @keyframes halo-menu{from{opacity:.1;translate:0 -4px}}
 }
-#haloStudio .person:focus-visible{outline:3px solid #ffdfaa;outline-offset:-4px}
-#haloStudio .credits>div{min-width:0;position:relative;text-shadow:0 2px 6px #111a31}
-#haloStudio .credits b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#haloStudio .credits .free-slot b{font:500 14px/2.6 var(--font-body);letter-spacing:.09em;color:#f0f3ff;text-shadow:0 1px 6px #0c142c}
-#haloStudio .bill h3{max-width:34cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px #080e20,0 2px 16px #080e2077}
-#haloStudio .bill .dps{white-space:nowrap}
+#haloStudio .person:focus-visible{outline:3px solid var(--focus);outline-offset:-4px}
 #haloStudio .swap label{position:relative;display:flex;align-items:center;min-height:30px;gap:3px}
 #haloStudio .swap label:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;rotate:45deg;margin:-3px 4px 0 2px}
 #haloStudio .swap label:is(:hover,:focus-within){color:var(--gold-dark)}
 #haloPosition{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
-#haloStudio #haloScore{appearance:textfield;width:clamp(70px,7cqw,110px);height:36px;border:0;border-radius:3px;background:none;font-size:21px;padding:0;color:var(--ink);box-shadow:none;text-align:center;font-family:var(--num)}
+#haloStudio #haloScore{appearance:textfield;width:clamp(80px,7cqw,110px);height:40px;border:0;border-radius:3px;background:none;font-size:21px;padding:0;color:var(--ink);box-shadow:none;text-align:center;font-family:var(--num)}
 #haloStudio #haloScore::placeholder{color:var(--sub)}
 #haloScore::-webkit-inner-spin-button,#haloScore::-webkit-outer-spin-button{appearance:none}
 #haloStudio #haloScore:focus{background:var(--soft);outline:1px solid var(--focus);outline-offset:0;caret-color:var(--focus)}
-#haloStudio .actions .offense{min-width:0}
-#haloStudio #haloBuff{font-weight:600;min-height:36px;gap:4px;color:var(--ink);overflow:hidden}
-#haloStudio #haloBuff:hover{color:var(--trim)}
+#haloStudio #haloBuff {
+  min-height:40px;padding:0 11px 0 7px;gap:6px;font-weight:600;color:var(--ink);
+  border-block:1px solid var(--line);background:linear-gradient(105deg,var(--soft),transparent)
+}
+#haloStudio #haloBuff:after {
+  content:"";flex:none;width:6px;height:6px;border:solid var(--focus);border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);margin-left:3px
+}
+#haloStudio #haloBuff:is(:hover,:focus-visible){color:var(--sight-color);border-color:currentColor;background-color:var(--soft)}
 #haloStudio #haloBuff img[src$="augment.svg"]{filter:brightness(1.9) saturate(.55)}
 #haloStudio #haloBuff img{flex:none;width:25px;height:25px;filter:drop-shadow(0 1px 3px #0b132f)}
-#haloStudio #haloBuff span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
-#haloStudio #haloBuff small{color:var(--sub)}
-#haloStudio :is(.adjust,.swap) button{font:500 19px/1 var(--font-body)}
+#haloStudio #haloBuff span{line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
 #haloStudio #haloMore{font-weight:bold;font-size:14px}
 #haloStudio #haloOptions{position:absolute;top:calc(100% - 8px);right:0;z-index:5;background:var(--shade);padding:4px;box-shadow:0 10px 34px #0709137d;border:1px solid var(--line);border-radius:10px}
 #haloStudio #haloOptions{min-width:144px}
@@ -252,7 +312,7 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   #haloStudio .bill h3{font-size:29px}
   #haloStudio .credits b{font-size:20px}
   #haloStudio .credits span{font-size:13px}
-  #haloStudio .actions{padding:17px 0}
+  #haloStudio .actions{padding:14px 0}
   #haloStudio .actions .tiny,#haloStudio .offense,#haloStudio .quick-links button{font-size:14px}
   #haloStudio .squads{--halo-rail-height:clamp(450px,calc(100dvh - 366px),720px)}
 }
@@ -265,11 +325,7 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   #haloStudio .quick-links{gap:10px}
   #haloStudio .squads{padding-right:5%}
   #haloStudio .heading{font-size:15px;gap:5px}
-  #haloStudio .offense{max-width:126px}
   #haloStudio .actions .adjust label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-  #haloStudio .total{display:grid;gap:0;text-align:right;justify-items:end}
-  #haloStudio .total strong{font-size:24px}
-  #haloStudio .total>span:last-child{display:none}
   #haloStudio .swap label{display:none}
   #haloOptions .move-to{display:flex}
   #haloStudio .bill{padding:10px 13px}
@@ -285,30 +341,30 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 }
 @container orbit (max-width:705px){
  #haloStudio .apphead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:3px 4px;height:auto;padding:0 3.5% 7px}
- #haloStudio .apphead .total{grid-column:2;grid-row:1;display:flex;gap:6px}
- #haloStudio .total strong{font-size:19px}
- #haloStudio .total:before{display:none}
- #haloStudio .desk{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px 3.5% 12px}
+ #haloStudio .apphead .total{grid-column:2;grid-row:1;gap:0}
+ #haloStudio .total strong{font-size:22px}
+ #haloStudio .desk{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:5px 3.5% 12px}
  #haloStudio .heading{font-size:15px}
- #haloStudio .theater{height:clamp(182px,49cqw,263px)}
- #haloStudio .bill{padding:8px 11px}
- #haloStudio .bill .dps{text-shadow:0 1px 5px #080e20}
- #haloStudio .theater:before{
-   background:linear-gradient(180deg,#0a1227da,transparent 37% 58%,#0b132afc),
-     radial-gradient(ellipse 36% 38% at 95% 0,#101528bc,transparent),
-     radial-gradient(ellipse 36% 38% at 5% 0,#101528bc,transparent)
+ #haloStudio .theater{
+   /* 为页头、顺位、操作区、首条血线和底部导航预留空间。短屏仍保留足够的立绘高度。 */
+   height:clamp(208px,min(60cqw,calc(100svh - 602px - env(safe-area-inset-bottom))),290px);
+   --stage-clear:53px;--stage-header:clamp(45px,calc(25svh - 157px),54px)
  }
+ #haloStudio .portrait.stage-art{
+   --art-size:min(calc(99cqh + var(--crown) * 155cqh),62cqw,var(--face-limit));
+   --art-top:max(calc(var(--stage-header) - var(--art-size) * var(--crown)),calc(46cqh - var(--art-size) * var(--sight)))
+ }
+ #haloStudio .bill{padding:8px 11px}
  #haloStudio .bill h3{font-size:18px}
  #haloStudio .bill small{font-size:10px}
  #haloStudio .dps .num{font-size:20px}
- #haloStudio .credits{bottom:7px}
+ #haloStudio .credits{bottom:18px}
+ #haloStudio .credits>div:after{height:10px}
  #haloStudio .credits b{font-size:14px}
  #haloStudio .credits span{font-size:11px;gap:3px}
- #haloStudio .actions{padding:7px 0 10px;margin:0 0 4px}
- #haloStudio .actions :is(.adjust,.swap,.line){gap:3px}
- #haloStudio .actions .adjust .tiny{font-size:11px}
- #haloStudio :is(.adjust,.swap) button{width:35px;height:38px}
- #haloStudio :is(.adjust,.swap) button:before{inset:3px 2px}
+ #haloStudio .actions{padding:5px 0 7px;margin:0 0 2px;gap:4px}
+ #haloStudio .actions :is(.adjust,.swap){gap:1px}
+ #haloStudio :is(.adjust,.swap) button{width:clamp(30px,9cqw,40px);height:42px}
   #haloStudio .apphead{padding-top:4px}
   #haloStudio .squads{padding:0}
   #haloStudio .squads:after{display:none}
@@ -321,17 +377,17 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
   #haloStudio .credits .free-slot b{font-size:12px}
   #haloStudio .credits .element-icon{width:17px;height:17px;margin-right:2px}
   #haloStudio .credits b{letter-spacing:0;font-size:clamp(12px,3.6cqw,14px)}
-  #haloStudio #haloScore{width:63px;font-size:16px}
-  #haloStudio .actions{gap:4px}
-  #haloStudio .actions :is(.adjust,.swap){gap:1px}
-  #haloStudio #haloBuff{font-size:12px;gap:3px}
+  #haloStudio #haloScore{width:clamp(70px,18cqw,84px);font-size:16px}
+  #haloStudio .offense{container:augment / inline-size;flex:1;max-width:134px;justify-content:center}
+  #haloStudio #haloBuff{font-size:12px;gap:4px;padding:0 6px;background:none}
   #haloStudio #haloBuff img{width:20px;height:20px}
+  #haloStudio #haloBuff:after{width:5px;height:5px;margin-left:0}
 }
-@container orbit (max-width:445px){
-  #haloStudio #haloBuff span{max-width:4em}
-  #haloStudio :is(.adjust,.swap) button{width:34px;height:39px}
-  #haloStudio #haloBuff small{display:none}
-  #haloStudio #haloScore{width:58px}
+@container augment (max-width:95px){
+  #haloStudio #haloBuff{padding:0 2px}
+}
+@container augment (max-width:85px){
+  #haloStudio #haloBuff img{display:none}
 }
 @container orbit (max-width:359px){
   #haloStudio .rail-title h2 .icon{display:none}
@@ -351,7 +407,7 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #haloStudio .score-field:hover:before{opacity:.9}
 #haloStudio .score-field:focus-within:before{opacity:0}
 #haloStudio .adjust:focus-within .label{color:var(--focus)}
-#haloStudio #haloAmount{position:absolute;pointer-events:none;font-size:clamp(18px,1.55cqw,23px);white-space:nowrap}
+#haloStudio #haloAmount{position:absolute;pointer-events:none;font-size:clamp(18px,1.55cqw,23px);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #haloStudio #haloScore:not(:focus){opacity:0}
 #haloScore:focus+#haloAmount{display:none}
 #roleDlg .halo-role-actions{display:flex;justify-content:flex-end;gap:12px;align-items:center;padding:6px var(--gutter);background:#e9eff6;border-bottom:1px solid #d8e1e9}
@@ -361,15 +417,5 @@ body.halo-mode[data-workspace=planner]:has(#colPool.open){overflow:hidden}
 #roleDlg .halo-role-actions svg{width:17px;height:17px}
 @container orbit (max-width:705px){
   #haloStudio #haloAmount{font-size:17px}
-  #haloStudio .stage-art{height:174%}
-  #haloStudio .person:first-child .stage-art{left:56%}
-  #haloStudio .person:last-child .stage-art{left:44%}
 }
-@container orbit (max-width:405px){
-  #haloStudio .apphead .total{display:grid;gap:0;justify-items:end}
-}
-@container orbit (max-width:359px){
-  #haloStudio #haloBuff span{display:none}
-  #haloStudio #haloBuff img{width:27px;height:27px}
-  #haloStudio #haloBuff{min-width:36px}
-}
+#haloStudio #haloAmount.long-score{font-size:clamp(14px,1.42cqw,19px)}

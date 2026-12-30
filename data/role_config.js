@@ -210,7 +210,7 @@ async function fetchRoleDetail(cid,force){
 }
 function roleRefreshViews(){
   renderSummary();window.renderPersonalDashboard?.();
-  if(ROLE_DIALOG) renderRoleDialog();
+  if(ROLE_DIALOG) renderRoleDialog(true);
 }
 let ROLE_SYNC_PROMISE=null;
 function roleSyncTeams(force){
@@ -266,60 +266,216 @@ function roleSetConfig(key,value){
     if(value && (!w || w.type!==c.weapon)) return;
     cfg.weaponId=String(value);cfg.refinement=value?1:null;
   }else cfg[key]=roleInteger(value,key==="chain"?0:1,key==="chain"?6:key==="refinement"?5:90);
-  save();renderTeams();renderRoleDialog();
-  const field=document.querySelector('[data-role-field="'+key+'"]');if(field) field.focus({preventScroll:true});
+  save();renderTeams();
+  // 改变装备或声骸评分模态会切换整组控件和评分内容。
+  if(key==="weaponId" || key==="echoModal"){
+    renderRoleDialog();
+    if(key==="echoModal") document.querySelector('#roleDialogBody [data-role-field="echoModal"]')?.focus({preventScroll:true});
+    return;
+  }
+  // 数值修改不重建档案。保留滑块、刻度焦点和滚动位置，避免重播入场动画。
+  const root=document.getElementById('roleDialogBody');
+  const field=root.querySelector('[data-role-field="'+key+'"]');
+  if(!field){renderRoleDialog();return;}
+  if(field.type==="range"){
+    const resetFocused=root.querySelector('.rd-clear:focus');
+    paintRoleLevel(field,cfg[key]);
+    if(resetFocused && cfg[key]==null) field.focus({preventScroll:true});
+  }else field.value=cfg[key]??"";
+  root.querySelector('.role-source').textContent="含手动配置";
+  root.querySelector('#roleRestore').disabled=false;
 }
 function roleStatsHTML(props){
   return props.length ? `<div class="role-stats">${props.map(p=>`<div><span>${esc(p.name)}</span><b>${esc(p.value)}</b></div>`).join("")}</div>`
     : `<div class="role-empty">库街区暂未提供该角色的面板属性。共鸣链和武器配置可在「配置」中手动选择。</div>`;
 }
-function roleLevelControl(key,title,value,min,max,disabled=false){
-  const current=value??min,unit=key==="chain"?"链":"阶",fill=(current-min)/(max-min)*100;
-  return `<section class="role-level-control ${value==null?"unset":""} ${disabled?"unavailable":""}" aria-label="${title}">
-    <div class="role-level-heading"><span>${title}</span><output for="role-${key}">${disabled?"未选择武器":value==null?"未设置":`${value} <small>${unit}</small>`}</output></div>
-    <input id="role-${key}" data-role-field="${key}" type="range" min="${min}" max="${max}" step="1" value="${current}" aria-label="${title}" aria-valuetext="${value==null?"未设置":value+unit}" style="--fill:${fill}%" ${disabled?"disabled":""}>
-    <div class="role-level-ticks">${Array.from({length:max-min+1},(_,i)=>i+min).map(n=>`<button type="button" data-role-level="${key}" data-level="${n}" aria-label="${title} ${n} ${unit}" aria-pressed="${value===n}" ${disabled?"disabled":""}>${n}</button>`).join("")}</div>
-    ${key==="chain"?`<button type="button" class="role-level-reset" data-role-level="chain" data-level="" ${value==null?"disabled":""}>未设置</button>`:""}
+function roleEffect(key,n,weaponId){
+  if(!n) return null;
+  if(key==="chain"){
+    const row=typeof CHARACTER_DETAILS!=="undefined" && CHARACTER_DETAILS[ROLE_DIALOG.cid]?.chains?.find(item=>item.level==n);
+    if(!row) return null;
+    const text=String(row.desc||"").replace(/\{(\d+)\}/g,(_,i)=>row.param?.[i]??"").replace(/<[^>]*>/g,"");
+    return {name:row.name,text};
+  }
+  const weapon=typeof WEAPON_DETAILS!=="undefined" && WEAPON_DETAILS[weaponId];
+  const text=weapon?.refinements?.find(item=>item.rank==n)?.effect;
+  return text?{name:weapon.effectName||"精炼效果",text}:null;
+}
+// 每个阶位都有独立的声纹。中心主峰和两侧的泛音共用同一条水平轴。
+function roleTuningMark(rank){
+  const peaks=[20,11,6,3,6,4,2,1.5,1];
+  const signal=Array.from({length:17},(_,i)=>{
+    const distance=Math.abs(i-8);
+    const h=peaks[distance]*(.69+rank*.062),x=48+(i-8)*5;
+    const w=distance===0?2.2:distance<3?1.35:1;
+    return `<path style="--delay:${distance*21}ms" d="M${x} ${22-h}l${w} ${h} -${w} ${h} -${w} -${h}Z"/>`;
+  }).join("");
+  return `<svg class="rd-signal" viewBox="0 0 96 44" preserveAspectRatio="none" aria-hidden="true">
+    <path class="rd-overtone" d="M0 22C20 22 29 11 48 11S76 22 96 22C76 22 67 33 48 33S20 22 0 22Z"/>
+    <g>${signal}</g>
+  </svg><span class="rd-rank">${rank}</span>`;
+}
+function roleLevelControl(key,title,min,max,weaponId){
+  const chain=key==="chain",disabled=!chain&&!weaponId,unit=chain?"链":"阶";
+  const nodes=Array.from({length:max-min+1},(_,i)=>{
+    const n=i+min,src=chain&&window.CHAIN_ICONS?.[ROLE_DIALOG.cid]?.[n-1];
+    const name=roleEffect(key,n,weaponId)?.name;
+    const symbol=src?`<img src="${esc(src)}" alt="" draggable="false">`:
+      '<svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 16h2m3-3v6m4-11v16m4-19v22m4-16v10m4-8v6m3-3h2"/></svg>';
+    const mark=chain?`<span class="rd-sigil">${symbol}</span><span class="rd-ordinal">${n}</span>`
+      :roleTuningMark(n);
+    return `<button type="button" data-role-level="${key}" data-level="${n}" aria-label="${title} ${n} ${unit}" title="${esc(name||title)} · ${n} ${unit}" ${disabled?"disabled":""}>${mark}</button>`;
+  });
+  return `<section class="role-level-control rd-${key} ${disabled?"unavailable":""}" aria-label="${title}" data-weapon="${esc(weaponId||"")}">
+    <div class="rd-label"><strong>${title}</strong>
+      ${chain?' <button type="button" class="rd-clear" data-role-level="chain" data-level="" aria-label="清除共鸣链" title="将共鸣链设为未设置">清除</button>':""}
+      <button class="rd-info" type="button" hidden><span></span></button>
+      <output for="role-${key}"></output>
+    </div>
+    <input id="role-${key}" data-role-field="${key}" type="range" min="${min}" max="${max}" step="1" aria-label="${title}" ${disabled?"disabled":""}>
+    <div class="rd-track">${nodes.join("")}</div>
   </section>`;
 }
 function roleWeaponPickerHTML(c,cfg,weapons){
-  const open=!!ROLE_DIALOG.weaponPicker,w=cfg.weapon;
-  const image=(weapon)=>{const icon=typeof WEAPON_PORTRAITS!=="undefined"?WEAPON_PORTRAITS[weapon.id]||weapon.icon:weapon.icon;return icon?`<img src="${esc(icon)}" alt="" loading="lazy">`:weaponPlaceholder(c);};
-  return `<section class="role-weapon-select wide"><div class="role-weapon-heading"><span>武器 · ${esc(c.weapon)}</span><small>仅显示适用武器</small></div>
-    <button type="button" class="role-weapon-trigger" id="roleWeaponPicker" aria-expanded="${open}" aria-controls="roleWeaponCatalog"><span class="role-weapon-current-art">${image(w)}</span><span class="role-weapon-current-copy"><b>${esc(w.name||"未选择武器")}</b><small>${w.id?"★".repeat(w.rank||0)+" · 点击更换":"打开武器图鉴"}</small></span><span class="role-weapon-chevron">${open?"▴":"▾"}</span></button>
-    ${open?`<div class="role-weapon-catalog" id="roleWeaponCatalog"><div class="role-weapon-tools"><input id="roleWeaponSearch" type="search" placeholder="搜索武器名称…" aria-label="搜索武器名称" value="${esc(ROLE_DIALOG.weaponQuery||"")}"><button type="button" class="btn ghost" id="roleWeaponClear">卸下武器</button></div>
+  const w=cfg.weapon;
+  const image=(weapon)=>{
+    const icon=typeof WEAPON_PORTRAITS!=="undefined"?WEAPON_PORTRAITS[weapon.id]||weapon.icon:weapon.icon;
+    return icon?`<img src="${esc(icon)}" alt="" draggable="false">`:weaponPlaceholder(c);
+  };
+  if(!ROLE_DIALOG.weaponPicker) return `<div class="rd-equipment">
+    <button type="button" class="rd-pick" id="roleWeaponPicker" aria-label="${w.id?"更换武器":"选择武器"} · ${esc(w.name||c.weapon)}">
+      <span class="rd-weapon-art">${image(w)}</span>
+      <span class="rd-weapon-name">
+        <span class="rd-weapon-title"><b>${esc(w.id?w.name:"未选择武器")}</b>
+          <span class="rd-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>${w.id?"更换":"选择"}</span>
+        </span>
+        <small>${w.id&&w.rank?`<span>${"★".repeat(w.rank)}</span>`:""}${esc(c.weapon)}${w.id?"":" · 武器图鉴"}</small>
+      </span>
+    </button>
+    <label>武器等级<span class="rd-level">
+      <input data-role-field="weaponLevel" aria-label="武器等级" type="number" inputmode="numeric" min="1" max="90" value="${w.id?cfg.weaponLevel??"":""}" placeholder="—" ${!w.id?"disabled":""}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>
+    </span></label>
+  </div>`;
+  return `<div class="rd-catalog" id="roleWeaponCatalog">
+      <div class="role-weapon-tools"><button type="button" id="roleWeaponPicker" class="rd-back">返回配置</button>
+        <input id="roleWeaponSearch" type="search" placeholder="搜索${esc(c.weapon)}…" aria-label="搜索武器名称" value="${esc(ROLE_DIALOG.weaponQuery||"")}">
+        <button type="button" id="roleWeaponClear" ${!w.id?"disabled":""}>卸下武器</button></div>
       <div class="role-weapon-ranks" aria-label="武器星级筛选">${[0,5,4,3,2,1].map(rank=>`<button type="button" data-weapon-rank="${rank}" aria-pressed="${(ROLE_DIALOG.weaponRank||0)===rank}">${rank?rank+" 星":"全部"}</button>`).join("")}</div>
       <div class="role-weapon-grid">${[...weapons].sort((a,b)=>b.rank-a.rank||a.name.localeCompare(b.name,"zh-CN")).map(weapon=>`<button type="button" class="role-weapon-card" data-weapon-id="${weapon.id}" data-weapon-name="${esc(weapon.name)}" data-rank="${weapon.rank}" aria-pressed="${w.id===weapon.id}" title="${esc(weapon.name)} · ${weapon.rank} 星"><span class="role-weapon-card-art">${image(weapon)}</span><b>${esc(weapon.name)}</b><small>${"★".repeat(weapon.rank)}</small><span class="role-weapon-selected" aria-hidden="true">✓</span></button>`).join("")}</div>
-      <p class="role-weapon-no-results" id="roleWeaponEmpty" hidden>未找到符合条件的武器</p></div>`:""}</section>`;
+      <p class="role-weapon-no-results" id="roleWeaponEmpty" hidden>未找到符合条件的武器</p></div>`;
 }
 function roleConfigHTML(c,cfg,weapons){
-  return `<div class="role-config-grid">${roleLevelControl("chain","共鸣链",cfg.chain,0,6)}${roleLevelControl("refinement","武器精炼",cfg.refinement,1,5,!cfg.weapon.id)}${roleWeaponPickerHTML(c,cfg,weapons)}
-    <label>武器等级<input data-role-field="weaponLevel" type="number" min="1" max="90" value="${cfg.weaponLevel??""}" placeholder="未设置" ${!cfg.weapon.id?"disabled":""}></label>
-    <div class="role-weapon-preview">${cfg.weapon.icon?`<img src="${esc(cfg.weapon.icon)}" alt="${esc(cfg.weapon.name)}">`:weaponPlaceholder(c)}<div><b>${esc(cfg.weapon.name||"未选择武器")}</b><small>${cfg.weapon.id?"精炼 "+(cfg.refinement??"—")+" 阶":"配置将显示在队伍与长图中"}</small></div></div></div><p class="role-local-note">手动配置仅用于当前方案与长图。</p><button class="btn" id="roleRestore" ${!cfg.manual?"disabled":""}>恢复账号配置</button>`;
+  const weapon=roleWeaponPickerHTML(c,cfg,weapons);
+  if(ROLE_DIALOG.weaponPicker) return weapon;
+  return `<div class="rd-settings">${roleLevelControl("chain","共鸣链",0,6)}${weapon}${roleLevelControl("refinement","武器精炼",1,5,cfg.weapon.id)}</div>`;
 }
-function bindRoleConfigControls(root){
-  root.querySelectorAll('input[type="range"][data-role-field]').forEach(input=>input.oninput=()=>{
-    const unit=input.dataset.roleField==="chain"?"链":"阶",control=input.closest('.role-level-control');
-    input.style.setProperty('--fill',((Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min))*100)+'%');
-    input.setAttribute('aria-valuetext',input.value+unit);control.classList.remove('unset');
-    control.querySelector('output').innerHTML=input.value+' <small>'+unit+'</small>';
-    control.querySelectorAll('[data-level]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.level===input.value));
+function paintRoleLevel(input,value){
+  const key=input.dataset.roleField,chain=key==="chain",unit=chain?"链":"阶";
+  const control=input.closest('.role-level-control'),unset=value==null||input.disabled;
+  const current=value??Number(input.min);
+  if(input.valueAsNumber!==current) input.value=current;
+  const label=input.disabled?"未选择武器":unset?"未设置":value+unit;
+  input.setAttribute('aria-valuetext',label);
+  control.classList.toggle('unset',unset);
+  if(!chain)control.style.setProperty('--rank',current-1);
+  control.style.setProperty('--progress',((current-input.min)/(input.max-input.min)*100)+'%');
+  control.querySelector('output').innerHTML=unset?label:value+' <small>'+unit+'</small>';
+  control.querySelectorAll('.rd-track button').forEach(b=>{
+    b.setAttribute('aria-pressed',!unset && Number(b.dataset.level)===value);
+    b.classList.toggle('lit',!unset && Number(b.dataset.level)<=value);
   });
+  if(chain) control.querySelector('.rd-clear').disabled=unset;
+  const info=control.querySelector('.rd-info'),effect=unset?null:roleEffect(key,value,control.dataset.weapon);
+  info.hidden=!effect;
+  if(effect){
+    info.querySelector('span').textContent=effect.name;
+    info.title=effect.name+" · 查看"+label+"效果";
+    info.setAttribute("aria-label",info.title);
+  }
+}
+// 点击和键盘输入直接提交。横向拖动时只更新界面，放手才写入方案。
+function bindRoleLevel(input,value){
+  const control=input.closest('.role-level-control'),track=control.querySelector('.rd-track');
+  const key=input.dataset.roleField;
+  paintRoleLevel(input,value);
+  if(input.disabled)return;
+  input.oninput=()=>paintRoleLevel(input,input.valueAsNumber);
+  const info=control.querySelector('.rd-info');
+  info.onclick=()=>{
+    const effect=roleEffect(key,input.valueAsNumber,control.dataset.weapon);
+    if(!effect)return;
+    const settings=control.parentElement,details=document.createElement("section");
+    details.className="rd-description rd-"+key;
+    details.innerHTML=`<button type="button" class="rd-back">返回配置</button><h3>${esc(effect.name)}<small>${input.getAttribute("aria-valuetext")}</small></h3><p>${esc(effect.text)}</p>`;
+    const back=details.querySelector("button");
+    back.onclick=()=>{
+      details.remove();settings.hidden=false;
+      if(ROLE_DIALOG.refreshPending)renderRoleDialog();
+      const target=document.querySelector('.rd-'+key+' .rd-info');
+      (target?.hidden?document.getElementById('role-'+key):target)?.focus();
+    };
+    settings.hidden=true;settings.after(details);details.parentElement.scrollTop=0;back.focus({preventScroll:true});
+  };
+  track.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    const n=Number(e.target.dataset.level);
+    const steps={ArrowLeft:n-1,ArrowRight:n+1,ArrowUp:n+1,ArrowDown:n-1,Home:input.min,End:input.max};
+    if(!Object.prototype.hasOwnProperty.call(steps,e.key))return;
+    e.preventDefault();
+    const next=roleInteger(steps[e.key],Number(input.min),Number(input.max));
+    roleSetConfig(key,next);
+    track.children[next-Number(input.min)].focus({preventScroll:true});
+  };
+  let drag=null,slid=false;
+  track.addEventListener("click",e=>{
+    if(slid && e.detail){e.preventDefault();e.stopPropagation();}
+    slid=false;
+  },true);
+  track.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    const button=e.target.closest("button");
+    if(!button)return;
+    slid=false;
+    drag={id:e.pointerId,start:e.clientX,active:false,previous:control.classList.contains("unset")?null:input.valueAsNumber};
+    track.dataset.adjusting="true";
+    button.setPointerCapture(e.pointerId);
+  };
+  track.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    if(!drag.active&&Math.abs(e.clientX-drag.start)<5)return;
+    drag.active=true;
+    const rect=track.getBoundingClientRect();
+    const i=Math.floor((e.clientX-rect.left)/rect.width*track.childElementCount);
+    const next=roleInteger(i+Number(input.min),Number(input.min),Number(input.max));
+    if(next!==input.valueAsNumber||control.classList.contains("unset")) paintRoleLevel(input,next);
+  };
+  track.onpointerup=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const moved=drag.active;drag=null;
+    if(!moved)return;
+    // 捕获指针后 click 会回到起点，避免把滑动结果改回原值。
+    slid=true;
+    roleSetConfig(key,input.value);
+  };
+  track.onlostpointercapture=track.onpointercancel=e=>{
+    if(drag?.id===e.pointerId){paintRoleLevel(input,drag.previous);drag=null;}
+    delete track.dataset.adjusting;
+    if(ROLE_DIALOG?.refreshPending&&track.isConnected){
+      // 等待当前指针的 click 先写入手动配置。
+      requestAnimationFrame(()=>{if(track.isConnected&&ROLE_DIALOG?.refreshPending)renderRoleDialog(true);});
+    }
+  };
+}
+function bindRoleConfigControls(root,cfg){
+  root.querySelectorAll('input[type="range"][data-role-field]').forEach(input=>bindRoleLevel(input,cfg[input.dataset.roleField]));
   root.querySelectorAll('[data-role-level]').forEach(b=>b.onclick=()=>roleSetConfig(b.dataset.roleLevel,b.dataset.level));
   const trigger=root.querySelector('#roleWeaponPicker');
-  if(trigger)trigger.onclick=()=>{
+  if(trigger) trigger.onclick=()=>{
     ROLE_DIALOG.weaponPicker=!ROLE_DIALOG.weaponPicker;
     renderRoleDialog();
-    const body=document.getElementById('roleDialogBody');
-    const picker=document.getElementById('roleWeaponPicker');
-    const narrow=window.matchMedia('(max-width:660px)').matches;
-    if(narrow&&picker){
-      // 只移动弹窗内部。触屏下不主动弹出键盘，给武器网格留出空间。
-      const heading=body.querySelector('.role-hero');
-      body.scrollTop+=picker.getBoundingClientRect().top-body.getBoundingClientRect().top-(heading?.offsetHeight||0)-40;
-    }
-    const target=!narrow&&ROLE_DIALOG.weaponPicker?document.getElementById('roleWeaponSearch'):picker;
-    target?.focus({preventScroll:true});
+    const desktopSearch=ROLE_DIALOG.weaponPicker&&!window.matchMedia('(max-width:660px)').matches;
+    document.getElementById(desktopSearch?'roleWeaponSearch':'roleWeaponPicker')?.focus({preventScroll:true});
   };
   const filter=()=>{
     const q=(ROLE_DIALOG.weaponQuery||'').trim().toLocaleLowerCase(),rank=ROLE_DIALOG.weaponRank||0;
@@ -339,7 +495,64 @@ function bindRoleConfigControls(root){
   const clear=root.querySelector('#roleWeaponClear');if(clear)clear.onclick=()=>choose('');
   filter();
 }
-function renderRoleDialog(){
+// 对话框只挂载一次。保留立绘、页签和焦点，更新时仅替换当前页内容。
+const ROLE_PAGES=[["config","配置"],["stats","面板"],["echoes","声骸"]];
+function mountRoleDossier(root,team,c){
+  const portrait=window.haloStudio?.stagePortrait?.(c)||`<img class="portrait" src="${esc(charIcon(c))}" alt="">`;
+  const name=esc(c.gender?c.name.split("·")[0]:c.name);
+  const html=`<div class="role-dossier">
+    <div class="rd-hero">
+      <div class="rd-visual" aria-hidden="true">
+        <div class="rd-orbit"></div>
+        <svg viewBox="0 0 300 104" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".7">
+          <path d="M-5 26Q55 106 150 44T305 52M-5 52Q58 -12 150 56T305 40M-5 58Q65 15 150 52T305 30"/>
+          <path stroke-dasharray="1 3" d="M0 66Q68 -13 150 52T300 46M0 40Q55 116 150 60T300 20"/>
+        </svg>${portrait}
+      </div>
+      <div class="rd-caption">
+        <div class="rd-kicker"><svg viewBox="0 0 36 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 10h4m3-3v6m3-8v10m3-7v4m3-11v18m3-15v12m3-9v6m3-8v10m3-8v6m3-3h5"/></svg>RESONATOR</div>
+        <h2 id="roleDialogTitle" aria-label="${esc(characterLabel(c))}">${name}<small></small></h2>
+        <div class="rd-meta">${elementIcon(c.element)}${esc(c.element)}<i></i>${esc(c.weapon)}${c.gender?`<i></i>${esc(c.gender)}`:""}</div>
+      </div>
+    </div>
+    <div class="rd-editor">
+      <div class="rd-toolbar">
+        <div class="rd-tabs" role="group" aria-label="角色档案">
+          ${ROLE_PAGES.map(([key,label])=>`<button type="button" data-role-tab="${key}" aria-controls="rolePanel">${label}</button>`).join("")}
+        </div>
+        <button type="button" id="roleRefresh">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 00-14-3L3 10m0-6v6h6m-5 4a8 8 0 0014 3l3-3m0 6v-6h-6"/></svg><span></span></button>
+        <button type="button" id="roleClose" aria-label="关闭角色详情"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+      </div>
+      <div class="rd-content" id="rolePanel"></div>
+      <div class="rd-footer">
+        <span class="role-source" title="手动配置仅用于当前方案和长图"></span>
+        <button type="button" id="roleRestore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 113 9"/></svg>恢复账号配置</button>
+      </div>
+    </div>
+  </div>`;
+  document.getElementById("roleDialogBody").innerHTML=html;
+  const art=root.querySelector('.rd-visual img[data-fallback]');
+  if(art)art.onerror=()=>{art.onerror=null;art.classList.remove("stage-art");art.src=art.dataset.fallback;};
+  document.getElementById("roleClose").onclick=closeRoleDialog;
+  window.haloStudio?.roleActions?.(root,team,c.id);
+  root.querySelectorAll("[data-role-tab]").forEach(b=>b.onclick=()=>{
+    if(ROLE_DIALOG.tab===b.dataset.roleTab&&!root.querySelector(".rd-back"))return;
+    ROLE_DIALOG.tab=b.dataset.roleTab;ROLE_DIALOG.weaponPicker=false;
+    renderRoleDialog();
+    b.focus({preventScroll:true});
+  });
+  document.getElementById("roleRefresh").onclick=async()=>{
+    const cid=c.id;ROLE_ACCESS=null;
+    const promise=fetchRoleDetail(cid,true);renderRoleDialog();
+    try{await promise;}catch(e){}roleRefreshViews();
+  };
+  document.getElementById("roleRestore").onclick=()=>{
+    delete (team.roleConfigs||{})[c.id];save();renderTeams();renderRoleDialog();
+  };
+  return root.querySelector(".role-dossier");
+}
+function renderRoleDialog(background=false){
   const root=document.getElementById("roleDlg");if(!root) return;
   if(!ROLE_DIALOG){root.hidden=true;return;}
   if(ROLE_DIALOG.training){window.trainingOverview.showDetail(ROLE_DIALOG);return;}
@@ -348,27 +561,52 @@ function renderRoleDialog(){
   root.hidden=false;
   const cfg=roleConfigOf(team,c.id),detail=cfg.detail;
   const tab=ROLE_DIALOG.tab||"config",busy=ROLE_PENDING.has(c.id),err=ROLE_ERRORS.get(c.id)||"";
-  const weapons=Object.values(ROLE_WEAPONS).filter(w=>w.type===c.weapon);
-  const html=`<div class="role-hero"><img class="role-portrait" src="${charIcon(c)}" alt="${esc(characterLabel(c))}"><div><span class="role-eyebrow">RESONATOR / 角色档案</span><h2 id="roleDialogTitle">${esc(characterLabel(c))}</h2><p>${elementIcon(c.element)}${esc(c.element)} · ${esc(c.weapon)} · ${detail.level?"Lv. "+detail.level:"等级未读取"}</p><span class="role-source">${cfg.manual?"含手动配置":cfg.source==="account"?"账号配置":cfg.source==="snapshot"?"配置快照":"待配置"}</span></div><button class="role-close" id="roleClose" aria-label="关闭角色详情">✕</button></div>
-    <div class="role-toolbar"><div class="role-tabs">${[["config","配置"],["stats","面板"],["echoes","声骸"]].map(([key,label])=>`<button data-role-tab="${key}" class="${tab===key?"on":""}" aria-pressed="${tab===key}">${label}</button>`).join("")}</div><button class="btn ghost" id="roleRefresh" ${busy || !KURO_CRED.token?"disabled":""}>${busy?"读取中…":"↻ 读取账号配置"}</button></div>
-    ${err?`<div class="role-read-error" role="status">${esc(err)}</div>`:""}
-    ${!KURO_CRED.token?'<p class="role-local-note">当前为本地配置。登录库街区后，会自动读取队伍角色的声骸与可用面板。</p>':""}
-    <div class="role-content">${tab==="config"?roleConfigHTML(c,cfg,weapons)
-      : tab==="stats"?roleStatsHTML(detail.stats||[])
-      :roleEchoesHTML(c,detail)}</div>`;
-  document.getElementById("roleDialogBody").innerHTML=html;
-  document.getElementById("roleClose").onclick=closeRoleDialog;
-  window.haloStudio?.roleActions?.(root,team,c.id);
-  root.querySelectorAll("[data-role-tab]").forEach(b=>b.onclick=()=>{ROLE_DIALOG.tab=b.dataset.roleTab;renderRoleDialog();});
-  root.querySelectorAll("[data-role-field]").forEach(el=>el.onchange=()=>roleSetConfig(el.dataset.roleField,el.value));
-  bindRoleConfigControls(root);
-  document.getElementById("roleRefresh").onclick=async()=>{
-    const cid=c.id;ROLE_ACCESS=null;
-    const promise=fetchRoleDetail(cid,true);renderRoleDialog();
-    try{await promise;}catch(e){}roleRefreshViews();
-  };
-  const restore=document.getElementById("roleRestore");
-  if(restore) restore.onclick=()=>{delete (team.roleConfigs||{})[c.id];save();renderTeams();renderRoleDialog();};
+  if(!ROLE_DIALOG.dossier?.isConnected)ROLE_DIALOG.dossier=mountRoleDossier(root,team,c);
+  const card=ROLE_DIALOG.dossier,content=card.querySelector('.rd-content');
+  const refresh=card.querySelector('#roleRefresh'),restore=card.querySelector('#roleRestore');
+  card.querySelector('#roleDialogTitle small').textContent=detail.level?"Lv."+detail.level:"";
+  refresh.disabled=busy||!KURO_CRED.token;
+  refresh.title=KURO_CRED.token?"读取账号配置":"登录库街区后可读取账号配置";
+  refresh.querySelector("span").textContent=busy?"读取中…":"读取账号";
+  card.querySelector(".role-source").textContent=cfg.manual?"含手动配置":cfg.source==="account"?"账号配置":cfg.source==="snapshot"?"配置快照":"本机配置";
+  restore.hidden=tab!=="config"||!!ROLE_DIALOG.weaponPicker;
+  restore.disabled=!cfg.manual;
+  const tabs=card.querySelector('.rd-tabs'),index=ROLE_PAGES.findIndex(([key])=>key===tab);
+  const previous=Number(tabs.dataset.index??index);
+  tabs.dataset.index=index;
+  tabs.style.setProperty("--tab",index);
+  tabs.querySelectorAll('button').forEach(b=>b.setAttribute("aria-pressed",b.dataset.roleTab===tab));
+  const view=ROLE_DIALOG.weaponPicker?"weapons":tab;
+  const changed=content.dataset.view!==view;
+  // 后台的全队同步可能在编辑期间完成，不抢走图鉴搜索或拖动焦点。
+  if(background&&!changed){
+    if(content.querySelector('.rd-back,[data-adjusting]')||document.activeElement?.matches('.rd-equipment input')){
+      ROLE_DIALOG.refreshPending=true;
+      return;
+    }
+    if(ROLE_DIALOG.detailAt===detail.at&&ROLE_DIALOG.error===err)return;
+  }
+  ROLE_DIALOG.detailAt=detail.at;
+  ROLE_DIALOG.error=err;
+  ROLE_DIALOG.refreshPending=false;
+  const scroll=changed?0:content.scrollTop;
+  content.dataset.view=view;
+  content.getAnimations?.().forEach(animation=>animation.cancel());
+  const weapons=ROLE_DIALOG.weaponPicker?Object.values(ROLE_WEAPONS).filter(w=>w.type===c.weapon):[];
+  content.innerHTML=(err?`<div class="role-read-error" role="status">${esc(err)}</div>`:"")+
+    (tab==="config"?roleConfigHTML(c,cfg,weapons):tab==="stats"?roleStatsHTML(detail.stats||[]):roleEchoesHTML(c,detail));
+  content.querySelectorAll("[data-role-field]").forEach(el=>el.onchange=()=>roleSetConfig(el.dataset.roleField,el.value));
+  if(tab==="config")bindRoleConfigControls(content,cfg);
+  const level=content.querySelector('.rd-equipment input');
+  if(level)level.onblur=()=>requestAnimationFrame(()=>{
+    if(level.isConnected&&ROLE_DIALOG?.refreshPending)renderRoleDialog(true);
+  });
+  content.scrollTop=scroll;
+  if(index!==previous&&content.animate&&matrixMotionAllowed()){
+    const x=index>previous?20:-20;
+    content.animate([{opacity:.08,transform:`translateX(${x}px)`},{opacity:1,transform:"none"}],
+      {duration:290,easing:"cubic-bezier(.18,.74,.22,1)"});
+  }
 }
 function openRoleDialog(teamId,cid){
   const team=findTeam(teamId);
@@ -392,7 +630,10 @@ function initRoleDialog(){
   root.addEventListener("click",ev=>{if(ev.target===root) closeRoleDialog();});
   document.addEventListener("keydown",ev=>{
     if(!ROLE_DIALOG) return;
-    if(ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();closeRoleDialog();}
+    if(ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();
+      const back=root.querySelector(".rd-back");
+      if(back)back.click();else closeRoleDialog();
+    }
     if(ev.key==="Tab"){
       const controls=[...root.querySelectorAll('button:not(:disabled),select:not(:disabled),input:not(:disabled),summary,a[href]')].filter(el=>el.getClientRects().length>0);
       const first=controls[0],last=controls[controls.length-1];

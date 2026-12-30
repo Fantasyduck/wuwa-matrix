@@ -1,0 +1,167 @@
+/* 共鸣档案沿用原有的斜切轮廓与动效。 */
+html[data-theme=light] :is(#libraryPage,#characterPage,#libraryDialog){
+  --archive-glow:#117e7814;
+  --archive-glass:#ffffffb8;
+  --archive-strokes:repeating-linear-gradient(118deg,transparent 0 52px,#327b8b0e 52px 53px);
+  --archive-shine:linear-gradient(113deg,transparent 35%,#ffffff54 48%,transparent 61%);
+  --archive-active:linear-gradient(#ffffff80,#daf3ef);
+  --archive-copy:#304b5c;
+}
+html[data-theme=light] #libraryPage .archive-banner,
+html[data-theme=light] #characterPage .resonator-hero{
+  box-shadow:inset 0 -1px var(--night-line)
+}
+html[data-theme=light] #libraryPage .archive-banner{
+  color:var(--night-ink);
+  background:radial-gradient(ellipse at 80% 100%,#a4dcd8a6,transparent 53%),
+    linear-gradient(112deg,#fff,#e5f5f6 49%,#bed8eb)
+}
+html[data-theme=light] #libraryPage .archive-banner:before{
+  background:var(--archive-strokes),
+    radial-gradient(circle at 43% 128%,transparent 25%,#16658438 calc(25% + 1px),transparent calc(25% + 2px))
+}
+html[data-theme=light] #libraryPage .archive-banner:after{
+  background:linear-gradient(transparent 72%,#e2f3f759),
+    radial-gradient(circle at 76% 110%,transparent 24%,#ffffffaa calc(24% + 1px),transparent calc(24% + 2px))
+}
+html[data-theme=light] #libraryPage .banner-art img{filter:drop-shadow(1px 8px 18px #17476033)}
+html[data-theme=light] #libraryPage .archive-banner-copy{text-shadow:none}
+html[data-theme=light] #libraryPage .library-counts small{color:var(--night-sub)}
+
+/* 分类、搜索和筛选 */
+html[data-theme=light] :is(#libraryPage,#characterPage) input{color-scheme:light}
+html[data-theme=light] #libraryPage #librarySearch{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475f70' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E")
+}
+html[data-theme=light] #libraryPage #librarySearch:focus{background-color:var(--night-panel)}
+html[data-theme=light] #libraryPage .archive-filter-chips button{
+  color:var(--night-sub);box-shadow:inset 0 -1px var(--night-line)
+}
+html[data-theme=light] #libraryPage:has([data-library-kind=weapon][aria-pressed=true]) [data-archive-filter] i{
+  background-color:var(--archive-glass)
+}
+html[data-theme=light] #libraryPage :is(#libraryFilter,#libraryRarity) button[aria-pressed=true],
+html[data-theme=light] #characterPage :is(.resonator-section-heading,.chain-steps) button[aria-pressed=true],
+html[data-theme=light] #libraryDialog button[aria-pressed=true]{
+  color:var(--night-mint);background:var(--archive-active);box-shadow:inset 0 -2px var(--night-mint)
+}
+html[data-theme=light] #libraryPage #libraryFilter button[aria-pressed=true]:has(.element-icon){
+  color:var(--night-ink);box-shadow:inset 0 -2px color-mix(in srgb,var(--filter-color) 75%,var(--night-ink));
+  background:linear-gradient(transparent,color-mix(in srgb,var(--filter-color) 15%,transparent))
+}
+html[data-theme=light] #libraryPage #libraryReset:disabled{color:#536a79}
+html[data-theme=light] #libraryPage #libraryFilter .resist-symbol,
+html[data-theme=light] #libraryGrid .boss-resist .resist-symbol{
+  filter:brightness(.35) sepia(1) saturate(2) hue-rotate(151deg)
+}
+
+/* 元素色只用于卡片底纹及边线。星级和投影标签有独立底色，适配不同明度的图片。 */
+html[data-theme=light] #libraryGrid .archive-card:not(.boss){
+  --edge-tint:color-mix(in srgb,var(--archive-color) 77%,var(--night-ink));
+  background:var(--night-panel)
+}
+html[data-theme=light] #libraryGrid .character .archive-art,
+html[data-theme=light] #libraryGrid .boss .archive-art{
+  background:radial-gradient(ellipse at 55% 55%,color-mix(in srgb,var(--archive-color) 22%,transparent),transparent 78%),
+    linear-gradient(112deg,#ffffff70 24%,transparent 24.5% 72%,#ffffff42 72.5%),
+    color-mix(in srgb,var(--archive-color) 10%,#eef6fa)
+}
+html[data-theme=light] #libraryGrid .weapon .archive-art{
+  background:radial-gradient(ellipse at 50% 48%,#b9d4e3b0,transparent 70%),
+    linear-gradient(132deg,#f5fbfc 50%,#e1eef3 50.5%,#f5fbfc 80%)
+}
+html[data-theme=light] #libraryGrid .archive-card:not(.boss) .archive-art img{
+  filter:drop-shadow(0 5px 5px #15344940)
+}
+html[data-theme=light] #libraryGrid .archive-art:before,
+html[data-theme=light] #libraryGrid .archive-card:not(.boss) .archive-art:before{
+  border-color:var(--night-line);border-bottom-color:transparent;box-shadow:0 0 0 4px #ffffff3d
+}
+html[data-theme=light] #libraryGrid .archive-art:after,
+html[data-theme=light] #libraryGrid .archive-card:not(.boss) .archive-art:after{
+  inset:0;background:linear-gradient(transparent 69%,#ffffff70 85%,var(--night-panel))
+}
+html[data-theme=light] #libraryGrid .archive-card.weapon .archive-art:after{
+  background:linear-gradient(transparent 80%,var(--night-panel))
+}
+html[data-theme=light] #libraryGrid .archive-card:not(.boss) .archive-caption{background:none}
+html[data-theme=light] #libraryGrid .archive-rarity{
+  color:var(--night-gold);text-shadow:none;background:#fffffff2;
+  padding:1px 4px;border-radius:3px;box-shadow:0 1px 3px #15344912
+}
+html[data-theme=light] #libraryGrid .projection{color:var(--night-blue)}
+@media(hover:hover){
+  html[data-theme=light] #libraryGrid .archive-card:hover:after{
+    background:linear-gradient(90deg,var(--night-mint),#08766338)
+  }
+  html[data-theme=light] #libraryGrid .archive-card:not(.boss):is(:hover,:focus-visible) .archive-art:before{
+    border-color:color-mix(in srgb,var(--edge-tint) 60%,transparent)
+  }
+  html[data-theme=light] #libraryGrid .archive-card:hover b{color:var(--night-mint)}
+}
+
+/* 共鸣者资料、技能和共鸣链 */
+html[data-theme=light] #characterPage .resonator-hero{
+  --aura:color-mix(in srgb,var(--resonator-color) 25%,transparent);
+  background:radial-gradient(ellipse at 17% 57%,var(--aura),transparent 46%),
+    linear-gradient(125deg,#dcecf2,#fff)
+}
+html[data-theme=light] #characterPage .resonator-hero:after{
+  background:linear-gradient(105deg,transparent 19%,#ffffffca 50%,#ffffff57),var(--archive-strokes)
+}
+html[data-theme=light] #characterPage .resonator-art:before{
+  background:radial-gradient(circle at 50% 58%,transparent 53%,#ffffffd9 53.3%,transparent 53.7% 55%,#16658442 55.3%,transparent 55.7%)
+}
+html[data-theme=light] #characterPage .resonator-art img,
+html[data-theme=light] #libraryDialog .archive-detail-art img{filter:drop-shadow(0 8px 12px #15344938)}
+html[data-theme=light] #characterPage .resonator-art:after{background:linear-gradient(transparent,#eaf5f875)}
+html[data-theme=light] #characterPage .resonator-heading .resonator-stars,
+html[data-theme=light] #libraryDialog .archive-detail-stars{color:var(--night-gold)}
+html[data-theme=light] #characterPage .resonator-heading .resonator-meta span{border-color:var(--night-line)}
+html[data-theme=light] #characterPage :is(.resonator-heading p:not(.resonator-stars),.resonator-prose,.chain-card p),
+html[data-theme=light] #libraryDialog .weapon-refinement p{color:var(--archive-copy)}
+html[data-theme=light] #characterPage .resonator-stat-grid,
+html[data-theme=light] #libraryDialog .weapon-stat-list{
+  background:linear-gradient(112deg,#fff,#e2f2f3)
+}
+html[data-theme=light] #characterPage .resonator-skill-nav button[aria-pressed=true]{
+  background:linear-gradient(105deg,#daf3ef,#ffffff70);
+  box-shadow:inset 2px 0 var(--night-mint);border-color:var(--night-line)
+}
+html[data-theme=light] #characterPage .resonator-skill-nav button[aria-pressed=true] :is(span,small){
+  color:var(--night-mint)
+}
+html[data-theme=light] #characterPage .chain-card.unlocked{
+  background:linear-gradient(112deg,#fff6e6b3,transparent);border-color:#905b1d75
+}
+
+/* 武器档案 */
+html[data-theme=light] #libraryDialog{background:#19374c57}
+html[data-theme=light] #libraryDialog>section{
+  background:var(--archive-rule) top/100% 1px no-repeat,linear-gradient(133deg,#ecf6f9,#fff 65%);
+  box-shadow:0 20px 56px #12364c33;scrollbar-color:#87a8b7 transparent
+}
+html[data-theme=light] #libraryDialog #libraryDialogClose,
+html[data-theme=light] #libraryDialog .archive-detail-art span{background:#fffffff2}
+html[data-theme=light] #libraryDialog .archive-detail-art{
+  background:radial-gradient(ellipse at 50% 47%,#aaccde91,transparent 64%),var(--archive-strokes),
+    linear-gradient(138deg,#f1f8fb 44%,#dcecf3 44.3%,#e0f3ef 85%)
+}
+html[data-theme=light] #libraryDialog .archive-detail-art:before{
+  border-color:#1665844a;box-shadow:0 0 0 7px #ffffff52
+}
+@media(hover:hover){
+  html[data-theme=light] #libraryDialog #libraryDialogClose:hover{background:var(--night-deep)}
+}
+@media(max-width:767px){
+  html[data-theme=light] #libraryPage .archive-banner:after{
+    mask-image:none;background:linear-gradient(90deg,#ffffffdb 25%,#f0fafbf0 45%,transparent 71%)
+  }
+}
+@media(max-width:660px){
+  html[data-theme=light] #characterPage .resonator-hero{
+    background:radial-gradient(ellipse at 50% 22%,var(--aura),transparent 64%),var(--archive-strokes),#e9f4f7
+  }
+  html[data-theme=light] #characterPage .resonator-hero:after{background:linear-gradient(transparent 125px,#fff 65%)}
+  html[data-theme=light] #characterPage .resonator-art:after{background:linear-gradient(transparent,#f8fcfd)}
+}

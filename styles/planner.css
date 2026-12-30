@@ -260,8 +260,6 @@ img.weapon-placeholder{filter:grayscale(.85) sepia(.12) hue-rotate(145deg);opaci
 #colPool .unit .used{font:700 11px var(--font-number);line-height:15px;padding:0 4px}
 #colPool .unit .used.buff{font:700 11px/16px var(--font-body);background:#ffe2a5;color:#734b0c}
 #pickStatus button{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#colPool .unit .own{top:17px;right:3px;bottom:auto;left:auto}
-#colPool .unit:not(:has(.used)) .own{top:3px}
 @media(min-width:1200px) and (max-width:1329px),(max-width:385px){
  #colPool #elChips .chip{gap:2px;padding-inline:1px}
  #rankChips .chip{padding-inline:7px}

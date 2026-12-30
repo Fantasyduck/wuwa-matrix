@@ -31,7 +31,7 @@
     while (last > 0 && !groups[last].waves.some(({w}) => sim.seg[w.id]?.some(s => s.damage > 1e-6))) last--;
     return groups.slice(0, last + 1).map(({round, waves}) => waves.map(({w, idx}, i) => {
       const enemy = w.enemies[0] || {};
-      const name = esc(enemy.name || '未知目标') + (w.enemies.length > 1 ? ' ×' + w.enemies.length : '');
+      const label = (enemy.name || '未知目标') + (w.enemies.length > 1 ? ' ×' + w.enemies.length : '');
       const left = Math.max(0, sim.hp[w.id] ?? waveHp(w));
       const hp = (sim.seg[w.id] || []).reduce((total, s) => total + s.damage, left);
       const segments = (sim.seg[w.id] || []).filter(s => s.damage > 1e-6).map(s => ({
@@ -40,7 +40,7 @@
       const hit = segments.find(s => s.selected);
       const killed = hp > 0 && left <= 1e-6;
       const score = hit ? scoreOfDamage(w, hit.damage) + (sim.rec[team.id].killed.includes(w.id) ? killScoreOf(w) : 0) : 0;
-      return {id:w.id, wave:idx + 1, round, enemy, name, tone:tones[i % tones.length],
+      return {id:w.id, wave:idx + 1, round, enemy, label, name:esc(label), tone:tones[i % tones.length],
         segments, hit, score, killed, left, hp, remaining:hp ? left / hp * 100 : 100};
     }));
   }
@@ -50,7 +50,8 @@
     const killed = record.killed.includes(lastHit.id);
     // 恰好击杀时 shortfall 可能已指向下一波，击杀判定优先。
     const left = killed ? 0 : record.shortfall;
-    const reached = {...lastHit, killed, left, remaining:left / lastHit.hp * 100};
+    const segments = lastHit.segments.slice(0, lastHit.segments.indexOf(lastHit.hit) + 1);
+    const reached = {...lastHit, killed, left, segments, remaining:left / lastHit.hp * 100};
     const snapshot = round.map(f => {
       if (f === lastHit) return reached;
       if (f.wave < lastHit.wave) return f;
@@ -59,15 +60,46 @@
     return {round:snapshot, reached};
   }
 
+  // 标题、进度条和侧栏共享同一个目标。翻看已清场轮次时没有可锁定的目标。
+  const targetButton = document.getElementById('modeTarget');
+  const targetWave = document.getElementById('modeTargetWave');
+  const targetName = document.getElementById('modeTargetName');
+  targetButton.addEventListener('click', handle);
+  function lockTarget(target, last, reached) {
+    const wave = target || last;
+    const stamp = wave ? `R${wave.round} · ${number(wave.wave)}` : '';
+    const name = target ? target.label : last ? '本轮已清场' : '暂无目标';
+    const changed = targetWave.textContent !== stamp || targetName.textContent !== name;
+    const status = !wave ? 'empty' : !target ? 'clear' : target.killed ? 'won' : reached ? 'hit' : 'current';
+    if (!changed && targetButton.dataset.status === status && targetButton.dataset.hbWave === target?.id) return;
+    targetButton.dataset.status = status;
+    targetButton.disabled = !target;
+    if (target) targetButton.dataset.hbWave = target.id;
+    else delete targetButton.dataset.hbWave;
+    const desc = target ? `${reached ? '本队打到' : '当前目标'} R${target.round} · 第 ${target.wave} 波 · ${name}${target.killed ? '（本队击杀）' : ''}，查看详情` : name;
+    targetButton.title = desc;
+    targetButton.setAttribute('aria-label', document.querySelector('#tabs .mode-name').textContent + '，' + desc);
+    if (!changed) return;
+    targetWave.textContent = stamp;
+    targetName.textContent = name;
+    if (!matrixMotionAllowed() || !targetName.animate) return;
+    const sight = targetButton.querySelector('.mode-sight');
+    for (const el of [targetName, sight]) el.getAnimations().forEach(a => { if (a.id === 'hb-lock') a.cancel(); });
+    targetName.animate([{opacity:.32,translate:'0 4px'}, {opacity:1,translate:'0 0'}],
+      {id:'hb-lock',duration:240,easing:'ease-out'});
+    sight.animate([{scale:1.14,rotate:'-32deg',opacity:.4}, {scale:1,rotate:'0deg',opacity:1}],
+      {id:'hb-lock',duration:380,easing:'cubic-bezier(.14,.78,.22,1)'});
+  }
+
   // 一波一段。用离场快照中的余量，后续队伍的伤害不会填进本队的进度条。
-  function route(round, reached) {
+  function route(round, target, reached) {
     return round.map(f => {
       const partial = !f.killed && f.segments.length > 0;
-      const active = reached ? f === reached : partial;
+      const active = f === target;
       const fill = f.killed ? 100 : partial ? Math.max(0, Math.min(100, 100 - f.remaining)) : 0;
       const status = f.killed ? '击杀' : partial ? '剩余 ' + percent(f.remaining) : '未接战';
       const label = `${f === reached ? '本队打到 ' : ''}R${f.round} 第 ${f.wave} 波 ${f.name}，${status}`;
-      return `<button ${bossBtn(f)} class="hb-node${active ? ' hb-live' : ''}${f.killed ? ' hb-cleared' : ''}" aria-label="${label}">
+      return `<button ${bossBtn(f)} class="hb-node${active ? (partial || reached ? ' hb-live' : ' hb-next') : ''}${f.killed ? ' hb-cleared' : ''}"${active ? ' aria-current="step"' : ''} aria-label="${label}">
         <span class="hb-disc" style="--tone:${f.tone}">${image(f)}
           ${f.killed ? `<span class="hb-done">${icon('m4.5 12.5 5 5 10-11')}</span>` : ''}
         </span>
@@ -77,13 +109,12 @@
     }).join('');
   }
 
-  function progress(round, reached) {
-    const f = reached || round.find(f => !f.killed);
+  function progress(round, f, reached) {
     const counter = `击杀 ${round.filter(f => f.killed).length} / ${round.length}`;
     const track = round.map(f => `<span><i style="width:${100 - f.remaining}%"></i></span>`).join('');
-    const mobile = reached
-      ? `<button ${bossBtn(f)}>本队打到 <strong>R${f.round}</strong> ${f.name}</button>`
-      : f ? `<button ${bossBtn(f)}>R${f.round} · ${f.name}<strong>余 ${percent(f.remaining)}</strong></button>` : `R${round[0].round} · ${counter}`;
+    const mobile = f
+      ? `<button ${bossBtn(f)} aria-label="${reached?'本队打到':'当前目标'} R${f.round} · 第 ${f.wave} 波 · ${f.name}，${counter}"><strong>R${f.round}</strong> · ${counter}</button>`
+      : `R${round[0].round} · ${counter}`;
     update('haloMobileProgress', mobile);
     const target = f ? `<button class="hb-last-foe" ${bossBtn(f)}>
       <span class="hb-dial">
@@ -109,12 +140,18 @@
       : f.killed && killer
       ? `<span class="hb-result">${win}${killer.selected ? '本队' : killer.name} 击杀</span>`
       : `<span class="hb-result hb-left">${f.segments.length ? '剩余 ' + percent(f.remaining) : '未接战'}</span>`;
-    const bar = f.segments.map(s => `<span class="hb-segment${s.selected ? ' hb-selected' : ''}" data-hb-part="${esc(f.id)}:${esc(s.team)}" style="--fill:${s.fill};width:${s.percent}%"></span>`).join('');
-    const legend = f.segments.map(s => `<button type="button" class="hb-share" style="--fill:${s.fill}" data-hb-team="${esc(s.team)}" aria-pressed="${s.selected}" title="${s.name} · 削减 ${wan(s.damage)} 万"><i></i>${s.name} <span class="hb-share-pct">${percent(s.percent)}</span></button>`).join(`<span class="hb-to">${next}</span>`);
+    // 本队条只画到离场时为止，接战队伍保留为可跳转的预告。
+    const segments = reached?.segments ?? f.segments;
+    const bar = segments.map(s => `<span class="hb-segment${s.selected ? ' hb-selected' : ''}" data-hb-part="${esc(f.id)}:${esc(s.team)}" style="--fill:${s.fill};width:${s.percent}%"></span>`).join('');
+    const legend = f.segments.map((s,i) => {
+      const handoff = i === segments.length;
+      const join = i ? `<span class="hb-to">${next}${handoff ? '接战' : ''}</span>` : '';
+      return `<span class="hb-contribution">${join}<button type="button" class="hb-share" style="--fill:${s.fill}" data-hb-team="${esc(s.team)}" aria-pressed="${s.selected}" title="${s.name} · 削减 ${wan(s.damage)} 万"><i></i>${s.name} <span class="hb-share-pct">${percent(s.percent)}</span></button></span>`;
+    }).join('');
     const damage = f.hit && !all ? `<div class="hb-damage">本队削减 <b class="hb-num">${wan(f.hit.damage)}</b> 万 <span class="hb-turn">+${fmt(f.score)} 分</span></div>` : '';
-    const position = reached ? '' : `<span class="hb-wave-no">R${f.round} · ${number(f.wave)}</span>`;
+    const position = `<span class="hb-wave-no">R${f.round} · ${number(f.wave)}</span>`;
     return `<div class="hb-encounter${f.hit ? ' hb-involved' : ''}${reached ? ' hb-reached' : ''}" style="--tone:${f.tone}">
-      <button ${bossBtn(f)} aria-label="查看${f.name}详情" class="hb-boss-art">${orbit}${image(f)}</button>
+      <button ${bossBtn(f)} aria-label="查看${f.name}详情，R${f.round} 第 ${f.wave} 波" class="hb-boss-art">${orbit}${image(f)}</button>
       <div class="hb-spec">
         ${reached ? `<div class="hb-reached-title">本队打到 <b>R${f.round}</b> · 第 ${f.wave} 波</div>` : ''}
         <div class="hb-boss-cap hb-line hb-spread"><div class="hb-target">${position}<h3>${f.name}</h3></div>${result}</div>
@@ -131,8 +168,9 @@
     // 同队改分重绘时沿用当前开合状态。切队、切期后只展示最后命中的目标。
     const open = sameTeam && document.querySelector('#haloBlood .hb-history')?.open;
     return lead + `<details class="hb-history"${open ? ' open' : ''}>
-      <summary>
-        <span><span class="hb-expand">展开</span><span class="hb-collapse">收起</span>此前 ${hits.length - 1} 波</span>
+      <summary aria-label="转火 ${hits.length - 1} 次，查看此前波次">
+        <span class="hb-history-label"><span class="hb-expand">展开</span><span class="hb-collapse">收起</span>此前 ${hits.length - 1} 波</span>
+        <span class="hb-history-mobile">转火 ${hits.length - 1} 次</span>
         ${icon('m6 9 6 6 6-6')}
       </summary>
       ${hits.slice(1).map(f => encounter(f, false)).join('')}
@@ -140,13 +178,14 @@
   }
 
   // 切换查看范围或轮次仅影响此面板，编排顺序、分数和波次均来自现有推演。
-  let whole = false, pinnedRound = null, selected, simulation, stage;
+  let whole = false, pinnedRound = null, selected, simulation, stage, exitWaves;
   const rendered = new WeakMap();
   function handle(event) {
+    // 历史波次交给原生 details 展开，保留用户正在看的位置。
     const button = event.target.closest('button');
     if (!button || !event.currentTarget.contains(button)) return;
     const {hbWave, hbTeam, hbView, hbRound} = button.dataset;
-    if (hbWave) openBossDialog(hbWave, 0);
+    if (hbWave) openBossDialog(hbWave, 0, null, exitWaves?.get(hbWave));
     else if (hbTeam) window.haloStudio.select(hbTeam);
     else if (hbRound) showRound(+hbRound);
     else if (hbView) {
@@ -156,44 +195,83 @@
     }
   }
 
+  // 连续改分时从屏幕上的进度接着走，击杀反馈仍以实际状态变化为准。
+  function routeSnapshot(root) {
+    const snapshot = new Map();
+    for (const bar of root.querySelectorAll('[data-hb-part]')) {
+      const target = parseFloat(bar.style.width);
+      const running = bar.getAnimations().find(a => a.id === 'hb-fill');
+      const progress = running?.effect.getComputedTiming().progress;
+      const from = progress == null ? target : parseFloat(running.effect.getKeyframes()[0].width);
+      snapshot.set(bar.dataset.hbPart, {
+        fill:from + (target - from) * (progress ?? 1), cleared:!!bar.closest('.hb-cleared'),
+        pending:progress != null && progress < 1 && !!bar.closest('.hb-impact')
+      });
+    }
+    return snapshot;
+  }
+
   // 按各段变化量分配时间，调低分数时从最右侧回退。只在本轮内过渡。
-  function animateRoute(root, widths) {
+  function animateRoute(root, widths, allowImpact) {
     const changes = [];
     let distance = 0;
-    for (const el of root.querySelectorAll('[data-hb-part]')) {
-      const before = widths.get(el.dataset.hbPart) || '0%';
-      const delta = parseFloat(el.style.width) - parseFloat(before);
-      if (!delta) continue;
-      changes.push({el, before, delta});
+    // 数值重绘会替换节点，保持外环的转角和脉冲相位连续。
+    root.style.setProperty('--hb-phase', -(document.timeline.currentTime || 0) + 'ms');
+    for (const [index, el] of root.querySelectorAll('[data-hb-part]').entries()) {
+      const previous = widths.get(el.dataset.hbPart);
+      const node = el.closest('.hb-node');
+      if (!previous) {
+        node.querySelector('.hb-disc').animate([{opacity:0,translate:'0 4px'}, {opacity:1,translate:'0 0'}],
+          {duration:240,delay:index * 36,fill:'backwards',easing:'ease-out'});
+      }
+      const before = previous?.fill ?? 0;
+      const delta = parseFloat(el.style.width) - before;
+      if (Math.abs(delta) < .0001) continue;
+      // 切队、翻页和切换整轮只过渡数值。连续输入时保留尚在填充的击杀反馈。
+      const killed = allowImpact && previous && (!previous.cleared || previous.pending) && node.classList.contains('hb-cleared');
+      changes.push({el, node, before, delta, killed});
       distance += Math.abs(delta);
     }
     if (!distance) return;
     if (changes[0].delta < 0) changes.reverse();
-    const total = Math.min(440, 160 + distance * .65);
+    const total = Math.min(650, 190 + distance * 1.2);
     let delay = 0;
-    for (const {el, before, delta} of changes) {
+    for (const {el, node, before, delta, killed} of changes) {
       const duration = total * Math.abs(delta) / distance;
-      el.animate([{width:before}, {width:el.style.width}], {
-        duration, delay, fill:'backwards', easing:changes.length === 1 ? 'ease-out' : 'linear'
+      el.animate([{width:before + '%'}, {width:el.style.width}], {
+        id:'hb-fill', duration, delay, fill:'backwards', easing:changes.length === 1 ? 'ease-out' : 'linear'
       });
       delay += duration;
+      if (killed) {
+        node.style.setProperty('--hb-arrival', delay + 'ms');
+        node.classList.add('hb-impact');
+        node.querySelector('.hb-disc').addEventListener('animationend', () => node.classList.remove('hb-impact'), {once:true});
+      }
     }
   }
 
   // 逐键输入分数时仅更新内容发生变化的容器，保留切换按钮的键盘焦点。
-  function update(id, html, slide = false) {
+  function update(id, html, viewChanged = false) {
     const root = document.getElementById(id);
+    const slide = id === 'haloBlood' && viewChanged;
     if (!root || (!slide && rendered.get(root) === html)) return;
     if (!rendered.has(root)) root.addEventListener('click', handle);
     const controls = () => Array.from(root.querySelectorAll('button, summary'));
     const current = root.contains(document.activeElement) ? controls().indexOf(document.activeElement) : -1;
     const animate = (id === 'haloBlood' || id === 'haloRoute') && matrixMotionAllowed() && root.animate;
-    const widths = animate && !slide ? new Map(Array.from(root.querySelectorAll('[data-hb-part]:not(details:not([open]) *)'), el => [el.dataset.hbPart, el.style.width])) : null;
+    let widths;
+    if (animate && id === 'haloRoute') widths = routeSnapshot(root);
+    else if (animate && !slide) widths = new Map(Array.from(root.querySelectorAll('[data-hb-part]:not(details:not([open]) *)'), el => [el.dataset.hbPart, el.style.width]));
     root.innerHTML = html;
     rendered.set(root, html);
-    if (current >= 0) controls()[current]?.focus({preventScroll:true});
+    if (current >= 0) {
+      const control = controls()[current];
+      // 首页和末页的翻页按钮禁用时，将焦点交给可用的另一个方向。
+      const focus = control?.disabled ? control.closest('.hb-pager')?.querySelector('button:enabled') : control;
+      focus?.focus({preventScroll:true});
+    }
     if (!animate) return;
-    if (id === 'haloRoute') return animateRoute(root, widths);
+    if (id === 'haloRoute') return animateRoute(root, widths, !viewChanged);
     const options = {duration:300, easing:'cubic-bezier(.16,.76,.25,1)'};
     if (slide) root.querySelectorAll('.hb-encounters > .hb-encounter').forEach((el, i) => {
       el.animate([{opacity:.45, transform:'translateY(8px)'}, {opacity:1, transform:'none'}],
@@ -221,6 +299,9 @@
     simulation = sim;
     const rounds = roundsOf(sim, t);
     if (!rounds.length) {
+      exitWaves = null;
+      lockTarget(null, null);
+      lastView = null;
       for (const id of ['haloRoute','haloProgress','haloMobileProgress','haloBlood']) update(id,'');
       return;
     }
@@ -232,8 +313,14 @@
     if (round[0].round !== pinnedRound) pinnedRound = null;
     const exit = !whole && hits.length ? atTeamExit(round, hits[0], sim.rec[t.id]) : null;
     const visibleRound = exit?.round || round;
-    update('haloRoute', route(visibleRound, exit?.reached));
-    progress(visibleRound, exit?.reached);
+    // 已打完的此前各波与整轮数据相同。当前轮次的目标及后续波用离场快照覆盖。
+    exitWaves = exit ? new Map([...hits, ...visibleRound].map(f => [f.id, f])) : null;
+    const target = exit?.reached || visibleRound.find(f => !f.killed);
+    // 调整顺位会移动本队的起点，同样按切换视图处理，避免把前队的击杀算作本队的反馈。
+    const view = JSON.stringify([stage, t?.id, whole, round[0].round, sim.active.map(team => team.id)]);
+    lockTarget(target, visibleRound.at(-1), exit?.reached);
+    update('haloRoute', route(visibleRound, target, exit?.reached), lastView !== view);
+    progress(visibleRound, target, exit?.reached);
     const title = whole ? `R${round[0].round}　·　${round.filter(f => f.hit).length} 波涉及本队`
       : hits.length ? (hits.length > 1 ? `转火 ${hits.length - 1} 次　·　` : '') + `本队削减 ${wan(sim.rec[t.id].damage)} 万` : '';
     const focus = latest.find(f => !f.killed);
@@ -241,7 +328,6 @@
     const rows = whole ? round.map(f => encounter(f, true)).join('')
       : exit ? teamRows(hits, exit.reached, sameTeam)
       : focus ? encounter(focus, false, {hint}) : '<div class="hb-complete">全部目标已击杀</div>';
-    const view = [stage, t?.id, whole, round[0].round].join('/');
     update('haloBlood', `<div class="hb-boss-head hb-line hb-spread">
       <div class="hb-line">${icon('M3 12h4l3-8 4 16 3-8h4')}<h3 class="hb-heading">血线推演</h3><span class="hb-tiny hb-over">${title}</span></div>
       <div class="hb-tabs" role="group" aria-label="血线范围">

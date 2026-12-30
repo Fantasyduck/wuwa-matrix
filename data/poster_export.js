@@ -25,29 +25,41 @@
     const sources = new Map([['logo', art.logo], ['cover', art[season.cover?.split('/').pop()]]]);
     const order = new Map(sim.active.map((team, index) => [team.id, index]));
     const buffs = new Map(state.buffs.map(buff => [buff.id, buff.name]));
-    function member(team, m) {
-      if (!m) return null;
-      const { chain, weapon, refinement, detail } = roleConfigOf(team, m.id);
+    const special = window.matrixSupport?.config();
+    function profile(m) {
       const avatar = 'c' + m.id;
-      const icon = weapon.id ? 'w' + weapon.id : '';
       const portrait = typeof CHARACTER_PORTRAITS !== 'undefined' && CHARACTER_PORTRAITS[m.id];
       // file: 下不能把相邻文件直接画入可导出的画布，缺图使用文字回退。
       sources.set(avatar, portrait || (location.protocol !== 'file:' && charIcon(m)));
+      return { name:characterLabel(m), el:m.element, avatar };
+    }
+    function member(team, m) {
+      if (!m) return null;
+      const { chain, weapon, refinement, detail } = roleConfigOf(team, m.id);
+      const icon = weapon.id ? 'w' + weapon.id : '';
       if (icon && typeof WEAPON_PORTRAITS !== 'undefined') sources.set(icon, WEAPON_PORTRAITS[weapon.id]);
       const echoes = detail.echoes || [];
       const score = echoes.length ? echoScoreRole(m, detail) : null;
       return {
-        name:characterLabel(m), el:m.element, avatar, chain, icon, weapon:weapon.name || '未选择武器',
+        ...profile(m), chain, icon, weapon:weapon.name || '未选择武器',
         refine:refinement, echoes:echoes.length ? echoes.map(e => e.cost ?? '?').join('') : detail.id && detail.echoesAvailable!==false ? '未装备' : '未读取',
         rating:score?.ready ? (score.profile.generic ? '通用 ' : '') + score.total.toFixed(2) + ' ' + score.grade : ''
       };
     }
     const rows = sim.active.map((team, index) => {
       const record = sim.rec[team.id] || {};
+      let support = null;
+      if (special && team.buff === special.id) {
+        // 战绩可能仅记录了回路，没有三位支援者的名单。
+        const ids = Array.isArray(team.supportIds) ? team.supportIds.map(String) : [];
+        const members = [...new Set(ids)].filter(id => Object.hasOwn(CH_INDEX, id))
+          .slice(0, 3).map(id => profile(CH_INDEX[id]));
+        support = { members, desc:special.desc };
+      }
       return {
         name:team.name || '队伍 ' + (index+1), score:record.score || 0, dps:roleDps(record.damage),
         color:teamColor(index), cleared:record.cleared || 0, switches:teamSwitchCount(record),
-        buff:buffs.get(team.buff) || '未选择',
+        buff:support ? special.name : buffs.get(team.buff) || '未选择', support,
         members:team.members.map(m => member(team, m))
       };
     });

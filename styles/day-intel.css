@@ -1,0 +1,218 @@
+/* 独立 BOSS 情报和战局总览。保留各队标识色和推演血条的原始比例。 */
+html[data-theme=light] :is(#bossAtlas,#colWaves){
+  --accent-soft:#e1f1f6;
+  --foam:#edf6f9;
+  --faint:var(--night-sub);
+  --bad:#a13345;
+  --intel-hover:#dff1f2;
+  --intel-won:#dcf5ed;
+  --intel-bonus:#fff4de;
+  --intel-copy:#344f60;
+}
+
+/* 导览和逐波表 */
+html[data-theme=light] #bossAtlas #bossAtlasBack{
+  background:var(--night-panel);color:var(--night-blue)
+}
+html[data-theme=light] #bossAtlas #bossAtlasBack:hover{
+  background:var(--night-blue);color:#fff
+}
+html[data-theme=light] #bossAtlas #bossJump{
+  background:#f9fdffed;box-shadow:0 6px 14px #173a4e0c
+}
+html[data-theme=light] #bossAtlas #bossJump img{
+  background:radial-gradient(#fff,#d8eaf2);border-color:var(--night-line);filter:none
+}
+html[data-theme=light] #bossAtlas #bossJump button[aria-current]{
+  color:var(--night-mint);background:linear-gradient(transparent,var(--intel-won))
+}
+html[data-theme=light] #bossAtlas #bossJump button[aria-current] img{
+  border-color:var(--night-mint);box-shadow:0 0 0 2px #0876631f
+}
+html[data-theme=light] #bossAtlas #bossJump button:after{background:var(--night-mint)}
+@media(hover:hover){
+  html[data-theme=light] #bossAtlas #bossJump button:hover{
+    color:var(--night-ink);background-color:var(--intel-hover)
+  }
+}
+html[data-theme=light] #bossAtlas .wave-reference{background:#ffffffd9}
+html[data-theme=light] #bossAtlas .wave-reference :is(th,td){color:var(--night-ink)}
+html[data-theme=light] #bossAtlas .wave-reference thead th{background:#daeaf1;color:var(--night-blue)}
+html[data-theme=light] #bossAtlas .wave-reference tbody th{background:var(--foam)}
+html[data-theme=light] #bossAtlas .wave-reference .is-chest :is(th,td){
+  color:var(--night-gold);background:var(--intel-bonus)
+}
+html[data-theme=light] #bossAtlas .wave-reference summary:hover,
+html[data-theme=light] #bossAtlas .wave-reference tbody tr:hover :is(th,td){background:var(--intel-hover)}
+html[data-theme=light] #bossAtlas .wave-reference tbody .is-chest:hover :is(th,td){background:#ffebc4}
+html[data-theme=light] #bossAtlas .wave-reference :focus-visible{outline-offset:-2px}
+
+/* 背景图只在立绘侧透出，文本区以白色为底。 */
+html[data-theme=light] #bossAtlas .atlas-backdrop{background:#d3e8ef}
+html[data-theme=light] #bossAtlas .atlas-backdrop img{opacity:.22}
+html[data-theme=light] #bossAtlas .atlas-backdrop:after{background:linear-gradient(116deg,#d2eafa29,#f3fafdb8)}
+html[data-theme=light] #bossAtlas .atlas-art{
+  background:radial-gradient(ellipse at 48% 43%,#ffffff91,transparent 68%),
+    linear-gradient(0deg,#deeff6,transparent 45%,#e7f3f873)
+}
+html[data-theme=light] #bossAtlas .atlas-art:before{
+  border-color:#ffffffac;box-shadow:0 0 0 6px #ffffff29
+}
+html[data-theme=light] #bossAtlas .atlas-art img{filter:drop-shadow(0 9px 16px #14374f40)}
+html[data-theme=light] #bossAtlas .atlas-art:after{background:linear-gradient(0deg,#deeff6cd,transparent 21%)}
+html[data-theme=light] #bossAtlas .atlas-index{
+  color:var(--night-blue);background:#fffffff0;text-shadow:none
+}
+html[data-theme=light] #bossAtlas .atlas-copy{background:linear-gradient(115deg,#ffffffec,#f8fcfef7)}
+html[data-theme=light] #bossAtlas .boss-feature-group .boss-feature-card:not(:last-child){
+  border-color:var(--night-line)
+}
+html[data-theme=light] #bossAtlas .boss-feature-card:before{box-shadow:0 0 0 3px var(--night-panel)}
+html[data-theme=light] #bossAtlas :where(.boss-handbook) p{color:var(--intel-copy)}
+html[data-theme=light] #bossAtlas .boss-feature-card strong{color:var(--night-gold)}
+html[data-theme=light] #bossAtlas .boss-handbook .boss-recommendation{
+  border-color:var(--night-mint);background:linear-gradient(90deg,#e1f5ef,transparent)
+}
+
+/* 战局总览的固定标题、得分区和标签栏 */
+html[data-theme=light] #reportScrim{background:#19374c57}
+html[data-theme=light] body[data-workspace=planner] #colWaves.battle-report{
+  background:linear-gradient(135deg,#eef7fa,#f9fcfe 76%);box-shadow:-18px 0 60px #12364c2b;
+  scrollbar-color:#87a8b7 transparent
+}
+html[data-theme=light] #colWaves .report-head,
+html[data-theme=light] #colWaves #battleTabs{background:var(--night-panel)}
+html[data-theme=light] #colWaves #reportClose,
+html[data-theme=light] #colWaves .battle-switch button,
+html[data-theme=light] #colWaves #btnToggleRounds{
+  color:var(--night-blue);background:var(--accent-soft)
+}
+html[data-theme=light] #colWaves #reportClose:hover,
+html[data-theme=light] #colWaves .battle-switch button:hover,
+html[data-theme=light] #colWaves #btnToggleRounds:hover{background:var(--night-blue);color:#fff}
+html[data-theme=light] #colWaves .battle-switch button[aria-pressed=true]{background:var(--night-mint);color:#fff}
+html[data-theme=light] #colWaves .sum{
+  --score-mask:50%;
+  color:var(--night-ink);background:linear-gradient(118deg,#fff,#c0deea)
+}
+html[data-theme=light] #colWaves .sum:before{
+  background:linear-gradient(0deg,#eaf6f9 6%,#eff9fcf7 34%,transparent 62%),
+    linear-gradient(105deg,#fff 8%,#f6fcfee8 var(--score-mask),transparent 89%)
+}
+@container(max-width:420px){
+  html[data-theme=light] #colWaves .sum{--score-mask:63%}
+}
+html[data-theme=light] #colWaves .battle-label{color:var(--night-mint)}
+html[data-theme=light] #colWaves #battleStage{
+  color:var(--intel-copy);border-color:var(--night-line)
+}
+/* animNum 的白色尾帧在浅底上不可读，仅保留它的位移动画。 */
+html[data-theme=light] #colWaves .sum-total #totalScore{color:var(--night-ink)!important}
+html[data-theme=light] #colWaves .stat b{color:var(--night-ink)}
+html[data-theme=light] #colWaves .sum-total>span{color:var(--intel-copy)}
+html[data-theme=light] #colWaves .sum-total #tierHint{
+  color:var(--night-blue);background:#fffffff5
+}
+html[data-theme=light] #colWaves .sum-total #tierHint.warn{
+  color:var(--night-gold);background:var(--intel-bonus)
+}
+html[data-theme=light] #colWaves .sum-total #tierHint.ok{
+  color:var(--night-mint);background:var(--intel-won)
+}
+html[data-theme=light] #colWaves .stat+.stat{border-color:var(--night-line)}
+html[data-theme=light] #colWaves .tier-track{background:#bfd8e0}
+html[data-theme=light] #colWaves .tier-track i{background:linear-gradient(90deg,var(--night-blue),var(--night-mint))}
+html[data-theme=light] #colWaves #battleTabs:after{background:var(--night-mint)}
+html[data-theme=light] #colWaves #battleTabs button:hover{background:var(--foam);color:var(--night-blue)}
+html[data-theme=light] #colWaves #battleTabs button[aria-pressed=true]{
+  color:var(--night-mint);background:linear-gradient(transparent,var(--intel-won))
+}
+
+/* 得分明细、贡献排行 */
+html[data-theme=light] #colWaves #reportTeam>summary,
+html[data-theme=light] #colWaves #reportBreakdown :is(.mem i,.note,.tpop-cross span){
+  background:var(--night-panel)
+}
+html[data-theme=light] #colWaves #reportTeam[open]>summary,
+html[data-theme=light] #colWaves #reportTeam>summary:hover{background:var(--intel-hover)}
+html[data-theme=light] #colWaves #reportBreakdown .note.warn{
+  background:var(--intel-bonus);color:var(--night-gold)
+}
+html[data-theme=light] #colWaves #contrib .row{
+  color:var(--night-ink);background:linear-gradient(100deg,#fff,#ffffff85)
+}
+html[data-theme=light] #colWaves #contrib .row:is(:hover,:focus-visible){
+  background:var(--intel-hover);border-color:var(--night-mint)
+}
+html[data-theme=light] #colWaves #contrib .row .tag.cross{background:var(--intel-won)}
+html[data-theme=light] #colWaves #contrib .row .tag.bad{background:#ffe8ec;color:var(--bad)}
+html[data-theme=light] #colWaves .rank-chest,
+html[data-theme=light] #colWaves .wrow-detail .eSlot .sc{background:var(--intel-bonus)}
+
+/* 血线推演的轮次、逐波和展开详情 */
+html[data-theme=light] #colWaves .rrow:is(:hover,.on,.hl),
+html[data-theme=light] #colWaves .wrow:is(:hover,.exp,.hl){
+  background:var(--intel-hover);box-shadow:inset 0 0 0 1px var(--night-line)
+}
+html[data-theme=light] #colWaves .rrow .rno,
+html[data-theme=light] #colWaves .rg-badge,
+html[data-theme=light] #colWaves .wrow .wno{background:var(--accent-soft)}
+html[data-theme=light] #colWaves .rrow.dead .rno,
+html[data-theme=light] #colWaves .wrow.dead .wst{background:var(--intel-won)}
+html[data-theme=light] #colWaves .hp{background:#c3d5df}
+html[data-theme=light] #colWaves .hp .rem{
+  background:repeating-linear-gradient(45deg,transparent 0 4px,#ffffff82 4px 8px)
+}
+html[data-theme=light] #colWaves .hp .seg.glow{filter:saturate(1.35) brightness(.88)}
+html[data-theme=light] #colWaves .hp-legend .d{box-shadow:inset 0 0 0 1px var(--night-line)}
+html[data-theme=light] #colWaves .report-foe{background:linear-gradient(0deg,#fff,transparent)}
+html[data-theme=light] #colWaves .report-foe:is(:hover,:focus-visible){
+  background:var(--intel-hover);border-color:var(--night-mint)
+}
+html[data-theme=light] #colWaves #waves .roundgroup{background:var(--night-panel)}
+html[data-theme=light] #colWaves #waves .rg-head{background:#f7fcfe}
+html[data-theme=light] #colWaves #waves .rg-head:is(:hover,:focus-visible),
+html[data-theme=light] #colWaves #waves .roundgroup.open .rg-head{background:var(--intel-hover)}
+html[data-theme=light] #colWaves #waves .rg-head:focus-visible{outline-offset:-2px}
+/* 夜间样式会强制覆盖这些标签的行内底色。 */
+html[data-theme=light] #colWaves :is(.rg-action,.rg-head .wown,.wrow .wown,.wave-mult){
+  background:var(--accent-soft)!important
+}
+html[data-theme=light] #colWaves .wrow .wico{background:var(--night-deep)}
+html[data-theme=light] #colWaves .wrow-detail{background:#f2f8fb}
+html[data-theme=light] #colWaves .wrow-detail .eSlot{background:var(--night-panel)}
+html[data-theme=light] #colWaves .wrow-detail .eSlot:is(:hover,:focus-visible){
+  background:var(--intel-hover);border-color:var(--night-mint)
+}
+
+/* 矩阵情报。白色回路图标与增幅回路选择器使用相同的底色。 */
+html[data-theme=light] #colWaves #intel .intel-label:after{
+  background:linear-gradient(90deg,#905b1d50,var(--night-line) 45%,transparent)
+}
+html[data-theme=light] #colWaves #intel .period-badge{background:var(--accent-soft)}
+html[data-theme=light] #colWaves #intel .buffcard{
+  background:var(--night-panel);border-color:var(--night-line)
+}
+html[data-theme=light] #colWaves #intel .buffcard img{background:var(--night-blue)}
+html[data-theme=light] #colWaves #intel .buffcard img[src*="redhot"]{background:#a5462c}
+html[data-theme=light] #colWaves #intel .buffcard img[src*="redphysics"]{background:var(--night-mint)}
+html[data-theme=light] #colWaves #intel .buffcard img[src*="redcrit"]{background:#674199}
+html[data-theme=light] #colWaves #intel .intel-scale i{
+  background:#fff;border-color:#628393;box-shadow:0 0 0 2px #f4fafd
+}
+html[data-theme=light] #colWaves #intel .intel-scale .ok i{
+  background:var(--night-mint);border-color:var(--night-mint)
+}
+html[data-theme=light] #colWaves #intel .intel-scale .ok i:after{border-color:#fff}
+html[data-theme=light] #colWaves #intel .intel-scale .ok:not(:first-child):before{background:var(--night-mint)}
+html[data-theme=light] #colWaves #intel .intel-scale>li:not(.ok):is(:first-child,.ok+li) i{
+  border-color:var(--night-gold);background:var(--intel-bonus);
+  box-shadow:0 0 0 2px #f4fafd,0 0 8px #905b1d42
+}
+html[data-theme=light] #colWaves :is(#battleSettings,.period-tasks).sec[open]>summary,
+html[data-theme=light] #colWaves :is(#battleSettings,.period-tasks).sec>summary:hover{
+  background:linear-gradient(90deg,var(--intel-hover),transparent)
+}
+html[data-theme=light] #colWaves #battleSettings :is(input,select){
+  color-scheme:light;background-color:var(--night-panel)
+}

@@ -1,0 +1,110 @@
+/* 切换按钮在所有工作区使用同一个位置和热区。 */
+.season-header #themeToggle {
+  display:grid;place-items:center;flex:none;width:38px;min-height:40px;padding:0;
+  color:var(--night-gold);background:transparent;border:0;border-radius:50%;
+  box-shadow:none;cursor:pointer
+}
+#themeToggle svg {display:block;width:21px;height:21px}
+#themeToggle g {transform-origin:50% 50%}
+#themeToggle .theme-moon,html[data-theme=light] #themeToggle .theme-sun {opacity:0;transform:rotate(-70deg) scale(.45)}
+html[data-theme=light] #themeToggle .theme-moon {opacity:1;transform:none}
+.season-header #themeToggle:is(:hover,:focus-visible) {background:color-mix(in srgb,currentColor 9%,transparent)}
+.season-header #themeToggle:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+@media(prefers-reduced-motion:no-preference){
+  #themeToggle g {transition:opacity .22s,transform .36s cubic-bezier(.22,.75,.25,1)}
+}
+@media(pointer:coarse){.season-header #themeToggle {min-height:44px}}
+@media(min-width:1060px) and (max-width:1560px){
+  .season-end,.season-end .quick-links {gap:12px}
+  .season-header .hbtns {gap:6px}
+  body.halo-mode .season-header #btnPoster {padding-inline:12px}
+}
+@media(min-width:1060px) and (max-width:1279px){
+  .season-end .quick-links svg,.season-end .quick-links::after {display:none}
+  .season-end,.season-end .quick-links {gap:10px}
+}
+@media(min-width:768px) and (max-width:1139px){
+  .season-header #btnPoster svg {display:none}
+  .season-header .hbtns {gap:4px}
+  .season-header #planMenu summary {padding-inline:7px}
+}
+@media(max-width:450px){
+  .season-end .quick-links svg,.season-end .quick-links::after {display:none}
+  .season-end .quick-links {gap:10px}
+  .season-header .hbtns {gap:4px}
+  body.halo-mode .season-header #btnPoster {padding-inline:11px}
+}
+@media(max-width:390px){
+  .season-header #btnPoster svg,.season-header #planMenu summary svg {display:none}
+  .season-header #planMenu summary {padding-inline:8px}
+  .season-end .quick-links button {font-size:12px}
+  .season-header #themeToggle {width:34px}
+}
+
+/* 晨雾声环。沿用原有组件的色彩变量，避免每个模块维护两套布局。 */
+html[data-theme=light] {
+  color-scheme:light;
+  --night-bg:#e9f0f3;--night-panel:#fff;--night-deep:#e1ebf0;
+  --night-ink:#163144;--night-sub:#475f70;--night-blue:#166584;
+  --night-mint:#087663;--night-gold:#905b1d;--night-line:#21465a30;
+  --night-wash:radial-gradient(ellipse at 14% 12%,#fffcf68a,transparent 43%),
+    linear-gradient(120deg,#f3f7f8,#eaf2f5 56%,#f6f9fa);
+  --night-rule:linear-gradient(90deg,#a88650a6,#34596835 19% 82%,#ac83498c);
+  --readout-flash:#895517;
+  scrollbar-color:#92acb7 #eaf2f5;background:var(--night-bg)
+}
+html[data-theme=light] body.halo-mode {
+  --ink:var(--night-ink);--text:var(--night-ink);--panel:var(--night-panel);
+  --muted:var(--night-sub);--sub:var(--night-sub);--faint:#536e7e;
+  --accent:var(--night-blue);--accent-soft:#dfedf2;--ok:var(--night-mint);
+  --bad:#ac3541;--warn:#925314;--border:#c2d4dc;--border-2:#a9c1cc;--line:var(--night-line)
+}
+html[data-theme=light] body.halo-mode :is(select,input,textarea) {color-scheme:light;accent-color:var(--night-blue)}
+html[data-theme=light] ::selection {background:#bbdce7;color:#102b3f}
+html[data-theme=light] body.halo-mode .season-header {background:linear-gradient(115deg,#fafcfc,#eef6f8 50%,#fff)}
+html[data-theme=light] .season-header::before {display:none}
+html[data-theme=light] .season-header::after {background:var(--night-rule)}
+html[data-theme=light] .season-header .brand-title span {color:var(--night-sub)}
+html[data-theme=light] .brand .matrix-mark img {filter:brightness(.68) saturate(1.4)}
+html[data-theme=light] body[data-workspace=planner] #haloPeriod:not([hidden]){
+  background:linear-gradient(110deg,#d9e9ed,#e1eef399 54%,transparent 95%);text-shadow:none
+}
+html[data-theme=light] #haloPeriod::before {background:var(--night-blue);box-shadow:5px 0 0 #2b748334}
+html[data-theme=light] #haloPeriod .season-art {opacity:.35}
+html[data-theme=light] .season-caption {text-shadow:none}
+html[data-theme=light] :is(.season-caption small,.season-tag,#themeToggle) {color:var(--night-blue)}
+html[data-theme=light] :is(.season-caption strong,.season-end .quick-links button,.season-header #planMenu summary) {color:var(--night-ink)}
+html[data-theme=light] .season-end .quick-links button:is(:hover,:focus-visible) {color:var(--night-blue)}
+html[data-theme=light] .season-end .quick-links svg {stroke:var(--night-blue)}
+html[data-theme=light] .season-end .quick-links::after {background:#29647a4d;box-shadow:4px 0 0 #29647a24}
+html[data-theme=light] body.halo-mode .season-header #btnPoster {color:white;background:linear-gradient(115deg,#145670,#21738a 62%,#135e75);border-color:#185e73}
+html[data-theme=light] .season-header #btnPoster::before {border-color:#ffffff59}
+html[data-theme=light] body.halo-mode .season-header #btnPoster:hover {background:#124c62}
+html[data-theme=light] body.halo-mode .season-header #btnPoster:focus-visible {outline-color:white}
+html[data-theme=light] body.halo-mode #planMenu summary {background:#fff9;border-color:#98b4bf}
+html[data-theme=light] body.halo-mode #planMenu>div,
+html[data-theme=light] body.halo-mode #toast,
+html[data-theme=light] body.halo-mode #workspaceNavShow {
+  background:#fff;color:var(--night-ink);border-color:var(--night-line);box-shadow:0 8px 30px #22465a24
+}
+html[data-theme=light] body.halo-mode #planMenu :is(button,summary):hover {background:#dfedf2}
+html[data-theme=light] body.halo-mode #planMenu #btnClear {color:var(--bad)}
+html[data-theme=light] body.halo-mode #workspaceNav button {color:var(--night-sub)}
+html[data-theme=light] body.halo-mode #workspaceNav [aria-current=page] .ui-icon {color:#104e65}
+html[data-theme=light] body.halo-mode #workspaceNav button:is([aria-current=page],:not([aria-current]):hover) {
+  background:linear-gradient(transparent,#277e9416);box-shadow:none;color:#104e65
+}
+html[data-theme=light] body.halo-mode #workspaceNav [data-workspace]:after {background:linear-gradient(90deg,transparent,#197693 25% 75%,transparent)}
+@media(max-width:767px){
+  html[data-theme=light] body.halo-mode #workspaceNav {background:#fcfefef7;border-color:var(--night-line);box-shadow:0 3px 20px #17395020}
+}
+html[data-theme=light] .element-icon {filter:brightness(var(--lum)) sepia(1) saturate(var(--sat)) hue-rotate(var(--hue-shift)) brightness(.77)}
+html[data-theme=light] .boss-resist[data-element="导电"] {color:#7041a8}
+html[data-theme=light] .boss-resist[data-element="气动"] {color:#087366}
+html[data-theme=light] .boss-resist[data-element="热熔"] {color:#ae442b}
+html[data-theme=light] .boss-resist[data-element="冷凝"] {color:#145d99}
+html[data-theme=light] .boss-resist[data-element="衍射"] {color:#916010}
+html[data-theme=light] .boss-resist[data-element="湮灭"] {color:#9e3368}
+html[data-theme=light] :is(#bossAtlas,#colWaves,#bossDlg) .boss-resist .resist-symbol,
+html[data-theme=light] #colWaves .wrow-detail .res .resist-symbol {filter:brightness(.39)}
+

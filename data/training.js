@@ -37,7 +37,7 @@ window.trainingOverview=(()=>{
   const message=byId("trainingMessage");
   const pageSize=8, skillNames=["普攻","技能","回路","解放","变奏"];
   let filter="all",expanded=false,session=-1,batch=null,notice="",lastFailed=[];
-  let rows=[],remaining=[];
+  let rows=[],remaining=[],autoSession=-1;
   const canRead=()=>Boolean(KURO_CRED.token && KURO.user && !matrixLoginExpired());
   const waiting=r=>!r.detail?.skills;
   function weapons(detail){
@@ -139,7 +139,8 @@ window.trainingOverview=(()=>{
     byId("trainingStats").innerHTML=model.stats.map(item=>{
       const pending=item.unknown>0;
       const hint=pending?`还有 ${item.unknown} 位待核对，当前仅统计已知角色`:item.label;
-      return `<span title="${hint}"><b>${pending&&item.unknown===item.total?"—":item.count}<small> / ${item.total}</small></b>${item.label}${pending?`<sup aria-label="${hint}">*</sup>`:""}</span>`;
+      const progress=item.total?item.count*100/item.total:0;
+      return `<span title="${hint}"><b style="--tr-progress:${progress}%">${pending&&item.unknown===item.total?"—":item.count}<small> / ${item.total}</small></b>${item.label}${pending?`<sup aria-label="${hint}">*</sup>`:""}</span>`;
     }).join("");
     showRows();
   }
@@ -147,25 +148,44 @@ window.trainingOverview=(()=>{
     toggle.setAttribute("aria-expanded",String(open));panel.hidden=!open;
     if(open)render();
   }
-  async function runBatch(){
+  async function syncAfterLogin(){
+    if(!canRead() || autoSession===ROLE_SESSION)return;
+    roleEnsureAccount();
+    // 从编排页登录时，个人中心还没有渲染本次账号。后台同步不改变面板折叠状态。
+    render();
+    if(batch || !rows.length)return;
+    autoSession=ROLE_SESSION;
+    return runBatch(rows.map(r=>r.c.id),true);
+  }
+  function manualSync(){
     if(batch){batch.stop=true;updateStatus();return;}
     if(!canRead()||!rows.length){setKuroOpen(true);return;}
     roleEnsureAccount();expand(true);
     const missing=rows.filter(waiting);
     const ids=remaining.length?remaining:lastFailed.length?lastFailed.slice():(missing.length?missing:rows).map(r=>r.c.id);
-    const job=batch={ids,account:roleAccountKey(),session:ROLE_SESSION,done:0,stop:false,name:"",updated:new Set()};
+    return runBatch(ids);
+  }
+  async function runBatch(ids,afterLogin=false){
+    const initial=new Map(rows.map(({c,detail})=>[c.id,detail]));
+    const job=batch={ids,account:roleAccountKey(),session:ROLE_SESSION,done:0,stop:false,name:""};
     const current=()=>batch===job && job.session===ROLE_SESSION && job.account===roleAccountKey();
     const failed=remaining.length?lastFailed.slice():[];
     let consecutiveFailures=0,successes=0;
-    notice="";lastFailed=[];remaining=[];ROLE_ACCESS=null;
+    notice="";lastFailed=[];remaining=[];
+    if(!afterLogin)ROLE_ACCESS=null; // 登录刚重置授权，与战绩和编排共用本次请求。
     try{
       // 一次只请求一个角色，复用已有的授权、进行中的请求以及账号切换保护。
       for(const cid of ids){
         if(!current()||job.stop||!canRead())break;
-        // 用户可能在队列等待期间单独点开并刷新了该角色。
-        if(job.updated.has(cid)){job.done++;successes++;continue;}
+        // 队伍或单人详情可能已更新该角色。只跳过本轮新取的配置，不跳过登录前的缓存。
+        const cached=ROLE_CACHE.roles[cid];
+        if(cached && cached!==initial.get(cid)){job.done++;successes++;consecutiveFailures=0;continue;}
         job.name=CH_INDEX[cid].name;updateStatus();
-        try{await fetchRoleDetail(cid,true);successes++;consecutiveFailures=0;}catch{failed.push(cid);consecutiveFailures++;}
+        try{
+          if(afterLogin && ROLE_ERRORS.has(cid))throw ROLE_ERRORS.get(cid);
+          await fetchRoleDetail(cid,true);
+          successes++;consecutiveFailures=0;
+        }catch{failed.push(cid);consecutiveFailures++;}
         if(!current())return;
         job.done++;
         if(consecutiveFailures>=3)break;
@@ -230,13 +250,12 @@ window.trainingOverview=(()=>{
     lastFailed=lastFailed.filter(cid=>ROLE_ERRORS.has(cid));
     if(!ROLE_ERRORS.has(view.cid)){
       remaining=remaining.filter(cid=>cid!==view.cid);
-      batch?.updated.add(view.cid);
     }
     if(!remaining.length)notice=lastFailed.length?`还有 ${lastFailed.length} 位读取失败`:"";
     window.renderPersonalDashboard?.();
     if(ROLE_DIALOG===view)showDetail(view);
   }
-  sync.onclick=runBatch;
+  sync.onclick=manualSync;
   toggle.onclick=()=>expand(panel.hidden);
   query.oninput=()=>{expanded=false;showRows();};
   byId("trainingFilter").onclick=e=>{
@@ -255,5 +274,5 @@ window.trainingOverview=(()=>{
     showDetail(view);byId("roleDialogBody").scrollTop=0;byId("roleClose")?.focus({preventScroll:true});
     if(ROLE_DIALOG===view && waiting(row)&&canRead())loadOne(view);
   };
-  return {render,showDetail,returnFocus};
+  return {render,showDetail,returnFocus,syncAfterLogin};
 })();

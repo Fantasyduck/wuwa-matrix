@@ -17,7 +17,6 @@
     panel.hidden=!last || !Number.isFinite(last.totalScore);
     if(panel.hidden){panel.open=false;return;}
     const names=new Map(stage.waves.map(b=>[b.id,b.name]));
-    document.getElementById('waveReferenceTotal').textContent=rounds.length+' 轮 · '+last.wave+' 波 · '+fmt(last.totalScore)+' 分';
     document.getElementById('waveReferenceRows').innerHTML=rounds.map(r=>r.waves.map(w=>
       `<tr class="${w.chest?'is-chest':''}"><th scope="row">R${r.round} · ${w.wave}</th><td>${esc(names.get(w.enemies[0].wid))}</td><td>${fmt(w.hp)}</td><td>${fmt(w.totalHp)}</td><td>${fmt(w.score)}</td><td>${fmt(w.totalScore)}</td></tr>`
     ).join('')).join('');
