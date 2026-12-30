@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#161925">
 <script src="data/theme.js?v=7db53c4b7f40d45a"></script>
-<meta name="matrix-release" content="43578c6389cc6ef0">
+<meta name="matrix-release" content="92c738e7a4f4b495">
 <script>
 /* Kept inline so an older HTML entry can discover a new release independently of cached JS. */
 (()=>{
@@ -638,33 +638,36 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <link rel="stylesheet" href="styles/echo-score.css?v=9cafa0b758605bec">
 <link rel="stylesheet" href="styles/matrix-panel.css?v=e0610f280449c499">
 <link rel="stylesheet" href="styles/interface.css?v=a669a5bf0d1d32f1">
-<link rel="stylesheet" href="styles/workspace-nav.css?v=67d80dd166201217">
-<link rel="stylesheet" href="styles/planner.css?v=3298c75bd5027c81">
-<link rel="stylesheet" href="styles/archives.css?v=70ea6a844c6b324d">
-<link rel="stylesheet" href="styles/battle.css?v=242a665978616ff2">
+<link rel="stylesheet" href="styles/workspace-nav.css?v=0832c0ed02fef4c4">
+<link rel="stylesheet" href="styles/planner.css?v=958f77e98b38f915">
+<link rel="stylesheet" href="styles/archives.css?v=c8b35831e5419453">
+<link rel="stylesheet" href="styles/battle.css?v=2da17946deb3c2a6">
 <link rel="stylesheet" href="styles/dialog-finish.css?v=733e4900d7c56db3">
 <link rel="stylesheet" href="styles/halo.css?v=b9bb5054d16540ac">
 <link rel="stylesheet" href="styles/halo-rail.css?v=a0d93833fc63b128">
 <link rel="stylesheet" href="styles/halo-battle.css?v=4d2fe75bffdf823d">
-<link rel="stylesheet" href="styles/night.css?v=feb19b16e3b60d39">
-<link rel="stylesheet" href="styles/night-library.css?v=a39286c0955d8c1c">
+<link rel="stylesheet" href="styles/night.css?v=a946204c91769e0b">
+<link rel="stylesheet" href="styles/night-library.css?v=305e0e50cfc9655e">
 <link rel="stylesheet" href="styles/night-personal.css?v=74dd370da209e60d">
-<link rel="stylesheet" href="styles/profile-finish.css?v=5c285fb79154b616">
+<link rel="stylesheet" href="styles/profile-finish.css?v=41eecf26d1a0dd68">
 <link rel="stylesheet" href="styles/night-dialogs.css?v=98649681233b8dac">
 <link rel="stylesheet" href="styles/poster.css?v=7cbd3bf405839b58">
 <link rel="stylesheet" href="styles/buff-picker.css?v=62a0c20836172fe3">
-<link rel="stylesheet" href="styles/boss-view.css?v=2f5e96269e622412">
+<link rel="stylesheet" href="styles/boss-view.css?v=85f8c7a01a0890a6">
 <link rel="stylesheet" href="styles/intel-detail.css?v=f9916263851f9555">
-<link rel="stylesheet" href="styles/training.css?v=11b9de19c780bf8b">
+<link rel="stylesheet" href="styles/training.css?v=0b6ffb81c04650c8">
 <link rel="stylesheet" href="styles/season-header.css?v=c065eba1506be668">
 <link rel="stylesheet" href="styles/theme.css?v=15552e91ae219695">
 <link rel="stylesheet" href="styles/day-planner.css?v=074eb1f861ea0471">
-<link rel="stylesheet" href="styles/day-intel.css?v=8c75e64679c9dc17">
-<link rel="stylesheet" href="styles/day-library.css?v=4b070ebbde790ec1">
-<link rel="stylesheet" href="styles/day-personal.css?v=1a0cc663dfdb860e">
-<link rel="stylesheet" href="styles/day-dialogs.css?v=18e1110dc8ef37f7">
+<link rel="stylesheet" href="styles/day-intel.css?v=1460f9eb47978bd1">
+<link rel="stylesheet" href="styles/day-library.css?v=f75b8a00c35bbaee">
+<link rel="stylesheet" href="styles/day-personal.css?v=92ba09cba6c85ab9">
+<link rel="stylesheet" href="styles/day-dialogs.css?v=c7d8d7661b7d7a9c">
 <link rel="stylesheet" href="styles/support.css?v=20ff02024259c745">
 <link rel="stylesheet" href="styles/role-dossier.css?v=2f59d7e107a0ab85">
+<link rel="stylesheet" href="styles/battle-report.css?v=2a31598b5ede6c62">
+<link rel="stylesheet" href="styles/training-leaders.css?v=a7bdca54b713f32f">
+<link rel="stylesheet" href="styles/resonator-art.css?v=c1fbc4504b6b49ad">
 </head>
 <body class="halo-mode" data-workspace="planner">
 
@@ -830,7 +833,7 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
     <div class="battle-switch" id="bloodSwitch"><b>血线推演</b><button data-view="round">轮次</button><button data-view="wave">逐波</button></div>
     <details class="sec" id="hpOverviewSection" open>
       <summary>血线总览 · 按轮次</summary>
-      <div style="padding:0 13px 12px" id="hpOverview"></div>
+      <div id="hpOverview"></div>
     </details>
 
 
@@ -885,67 +888,75 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
   </div>
   <div class="library-toolbar"><div class="library-tabs" role="group" aria-label="图鉴分类"><button type="button" data-library-kind="character" aria-pressed="true">共鸣者</button><button type="button" data-library-kind="weapon" aria-pressed="false">武器</button><button type="button" data-library-kind="boss" aria-pressed="false">矩阵 BOSS</button></div><input id="librarySearch" class="field" type="search" placeholder="搜索名称…" aria-label="搜索图鉴"></div>
   <div class="library-filter-row"><div id="libraryFilter" class="archive-filter-chips" role="group" aria-label="属性或武器类型"></div><div id="libraryRarity" class="archive-filter-chips" role="group" aria-label="稀有度"></div><span id="libraryResultsCount" role="status"></span><button type="button" id="libraryReset">重置筛选</button></div>
-  <div id="libraryGrid" class="library-grid"></div><p class="library-source">固定版本资料 · 4.0 · 共鸣者与武器使用项目内置目录，图片随站点保存。</p>
+  <div id="libraryGrid" class="library-grid"></div>
 </section>
 <section id="personalPage" class="personal-page" hidden aria-labelledby="personalTitle">
-  <div class="personal-heading">
-    <h1 id="personalTitle">个人中心</h1>
-    <p id="activePlan"></p>
-  </div>
-  <section class="personal-game" aria-labelledby="personalName">
-    <div class="personal-portrait" aria-hidden="true"></div>
-    <div id="personalAccountSummary"></div>
-    <button type="button" id="personalKuro"></button>
-  </section>
-  <div class="personal-combat">
-    <details id="accountMatrixSection" open>
-      <summary>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
-        <h2>矩阵实战</h2><span>奇点扩张</span>
-      </summary>
-      <div id="accountMatrixBody"></div>
-    </details>
-    <button type="button" class="matrix-sync" id="matrixRead" hidden></button>
-  </div>
-  <section id="training" aria-labelledby="trainingTitle">
-    <div class="tr-head">
-      <button id="trainingToggle" type="button" aria-expanded="true" aria-controls="trainingPanel">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 21 7 21 17 12 22 3 17 3 7Z M12 6 17 11 12 18 7 11Z M3 7 7 11 M17 11 21 7 M12 18 12 22"/></svg>
-        <span id="trainingTitle">练度总览</span><span id="trainingCount"></span>
-      </button>
-      <button type="button" id="trainingSync">同步练度</button>
+  <h1 id="personalTitle">个人中心</h1>
+  <aside class="personal-rail">
+    <section class="personal-game" aria-labelledby="personalName">
+      <div class="profile-art" aria-hidden="true"></div>
+      <div id="personalAccountSummary"></div>
+      <button type="button" id="personalKuro"></button>
+      <div class="personal-game-stats" id="personalCollection"></div>
+    </section>
+    <div id="personalTabs" role="tablist" aria-label="个人中心" aria-orientation="vertical">
+      <button type="button" id="battleTab" role="tab" aria-controls="personalBattle" aria-selected="true">矩阵实战<small id="battleCount"></small></button>
+      <button type="button" id="trainingTab" role="tab" aria-controls="training" aria-selected="false" tabindex="-1">练度总览<small id="rosterCount"></small></button>
+      <button type="button" id="localTab" role="tab" aria-controls="personalLocal" aria-selected="false" tabindex="-1">本机编排<small id="localCount"></small></button>
     </div>
-    <div id="trainingPanel">
-      <p id="trainingMessage" role="status"></p>
-      <div id="trainingContent" hidden>
-        <div id="trainingStats"></div>
-        <div class="tr-tools">
-          <div id="trainingFilter" role="group" aria-label="按角色筛选">
-            <button type="button" data-tr-filter="all" aria-pressed="true">全部</button>
-            <button type="button" data-tr-filter="5" aria-pressed="false">五星</button>
-            <button type="button" data-tr-filter="4" aria-pressed="false">四星</button>
-            <button type="button" data-tr-filter="missing" aria-pressed="false">待读取</button>
-          </div>
-          <label class="tr-search">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21"/></svg>
-            <input type="search" id="trainingQuery" placeholder="搜索共鸣者" aria-label="搜索练度总览的共鸣者" autocomplete="off">
-          </label>
-        </div>
-        <div class="tr-columns" aria-hidden="true"><span>共鸣者</span><span>声骸评分 ↓</span><span>技能等级</span><span>武器</span></div>
-        <div id="trainingList"></div>
-        <button type="button" id="trainingMore" aria-expanded="false" aria-controls="trainingList" hidden></button>
-        <details class="tr-note"><summary>评分与统计说明</summary>
-          <p>使用小维 XutheringWavesUID 的公开权重，在本机按已装备声骸评分。单件上限 50 分，五件上限 250 分。高练指声骸分达到 175 且评级为 S 或以上，高链指六链。UP 不计常驻五星及漂泊者。</p>
-          <p>带 * 的统计仅计入已知配置。未读取的角色不记作零分。总览显示账号实装，编排中的手动调整不会改动这里。该分数不含伤害模拟或综合评分。</p>
-        </details>
+    <div id="personalRailStats"></div>
+  </aside>
+  <div class="personal-panes">
+    <section id="personalBattle" role="tabpanel" aria-labelledby="battleTab">
+      <div id="accountMatrixSection">
+        <div><span id="personalSeason"></span><h2 id="personalTheme"></h2></div>
+        <button type="button" class="matrix-sync" id="matrixRead" hidden></button>
       </div>
-    </div>
-  </section>
-  <section id="personalLocal" aria-labelledby="localPlanTitle" hidden>
-    <div class="local-heading"><h2 id="localPlanTitle">本机编排</h2><button id="localPlanOpen" type="button">继续编排</button></div>
-    <div id="localPlanSummary"></div>
-    <div id="localBossRoute"></div>
-  </section>
+      <div id="accountMatrixBody"></div>
+      <div id="personalTargets" hidden><h3>当期目标</h3></div>
+    </section>
+    <section id="training" role="tabpanel" aria-labelledby="trainingTab" hidden>
+      <div class="tr-head">
+        <button id="trainingToggle" type="button" aria-expanded="true" aria-controls="trainingPanel">
+          <span id="trainingTitle">练度总览</span><span id="trainingCount"></span>
+        </button>
+        <button type="button" id="trainingSync">同步练度</button>
+      </div>
+      <div id="trainingPanel">
+        <p id="trainingMessage" role="status"></p>
+        <div id="trainingContent" hidden>
+          <section id="trainingLeaders" hidden aria-label="声骸评分前三"></section>
+          <div id="trainingStats"></div>
+          <div class="tr-tools">
+            <div id="trainingFilter" role="group" aria-label="按角色筛选">
+              <button type="button" data-tr-filter="all" aria-pressed="true">全部</button>
+              <button type="button" data-tr-filter="5" aria-pressed="false">五星</button>
+              <button type="button" data-tr-filter="4" aria-pressed="false">四星</button>
+              <button type="button" data-tr-filter="missing" aria-pressed="false">待读取</button>
+            </div>
+            <label class="tr-search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15 21 21"/></svg>
+              <input type="search" id="trainingQuery" placeholder="搜索共鸣者" aria-label="搜索练度总览的共鸣者" autocomplete="off">
+            </label>
+          </div>
+          <div class="tr-columns" aria-hidden="true"><span>共鸣者</span><span>声骸评分 ↓</span><span>技能等级</span><span>武器</span></div>
+          <div id="trainingList"></div>
+          <button type="button" id="trainingMore" aria-expanded="false" aria-controls="trainingList" hidden></button>
+          <details class="tr-note"><summary>评分与统计说明</summary>
+            <p>使用小维 XutheringWavesUID 的公开权重，在本机按已装备声骸评分。单件上限 50 分，五件上限 250 分。高练指声骸分达到 175 且评级为 S 或以上，高链指六链。UP 不计常驻五星及漂泊者。</p>
+            <p>带 * 的统计仅计入已知配置。未读取的角色不记作零分。总览显示账号实装，编排中的手动调整不会改动这里。该分数不含伤害模拟或综合评分。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section id="personalLocal" role="tabpanel" aria-labelledby="localTab" hidden>
+      <div class="local-heading"><h2 id="localPlanTitle">本机编排</h2><button id="localPlanOpen" type="button">继续编排</button></div>
+      <p id="activePlan"></p>
+      <div id="localPlanSummary"></div>
+      <div id="localBossRoute"></div>
+      <div id="localLineup"></div>
+    </section>
+  </div>
 </section>
 <nav id="workspaceNav" class="workspace-nav" aria-label="主导航">
   <button type="button" data-workspace="library"><svg class="ui-icon i-library" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15"/></svg>图鉴</button>
@@ -1019,6 +1030,7 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <div id="bossDlg" class="boss-dialog" hidden><section class="boss-dialog-card" role="dialog" aria-modal="true" aria-labelledby="bossDialogTitle"><button id="bossDialogClose" class="boss-dialog-close" aria-label="关闭 BOSS 信息">✕</button><div id="bossDialogBody" tabindex="0" role="region" aria-labelledby="bossDialogTitle"></div></section></div>
 <script src="data/characters.js?v=f148ae8ad018de38"></script>
 <script src="data/character_details.js?v=8a966c0328eaf5a8"></script>
+<script src="data/resonator_art.js?v=8fb2f3ffdacbc7db"></script>
 <script src="data/chain_icons.js?v=9dc65c8382deff20"></script>
 <script src="data/character_tags.js?v=88ca98d16f335298"></script>
 <script src="data/character_portraits.js?v=2a9c07722733e1c6"></script>
@@ -1030,7 +1042,7 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <script src="data/echo_score_rules.js?v=64b6a3ccf30d4d6a"></script>
 <script src="data/echo_score.js?v=832aaa5665b5cc07"></script>
 <script src="data/role_config.js?v=00823e682a88e429"></script>
-<script src="data/account_matrix.js?v=cf54b597486a120c"></script>
+<script src="data/account_matrix.js?v=269d0031314aeea5"></script>
 <script src="data/matrix_record_import.js?v=e5139b1e75def761"></script>
 <script src="data/monsters.js?v=7c20bb1f1fc291cb"></script>
 <script src="data/matrix_current.js?v=fb64b5d2de1aaab0"></script>
@@ -1897,28 +1909,27 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
   const totalHp = sumWaveHp(covered);
   const scoreIn = Math.max(0, Number(t.score)||0);
 
-  const mems = t.members.filter(Boolean).map(m=>{
-    const isRole = state.roles.indexOf(m.id)>=0;
-    return `<i>${elementIcon(m.element)}${esc(m.name)}${isRole?" ★":""}</i>`;
-  }).join("");
-
-  /* ---- 跨越范围：起始波 / 结束波 / 跨几个轮次 / 哪些队在同一波上转火 ---- */
-  const fromIdx = covered.length ? state.waves.indexOf(covered[0]) : -1;
-  const toIdx = covered.length ? state.waves.indexOf(covered.at(-1)) : -1;
-  const wFrom = fromIdx>=0 ? state.waves[fromIdx] : null;
-  const wTo   = toIdx>=0 ? state.waves[toIdx] : null;
-  const heirs = [];
-  if(fromIdx>=0){
-    state.waves.slice(fromIdx,toIdx+1).forEach(w=>{
-      (sim.seg[w.id]||[]).forEach(s=>{ if(s.damage>1e-6 && s.team!==t.id && heirs.indexOf(s.team)<0) heirs.push(s.team); });
-    });
+  const members = t.members.filter(Boolean).map(m=>
+    `<span>${resonatorFace(m,m.name)}${esc(m.name)}${state.roles.includes(m.id)?'<em title="强化共鸣者">★</em>':''}</span>`
+  ).join("");
+  const roster = `<div class="report-roster">${members||'尚未编入角色'}</div>`;
+  if(mathOnly && !covered.length && !scoreIn){
+    return roster+'<div class="report-empty">填入预估得分后，可查看命中的 BOSS 与伤害明细。</div>';
   }
-  const cross = !covered.length ? '<div class="note">本队尚未造成伤害</div>' : `<div class="tpop-cross">
-      <span>跨越 <b>${fromIdx>=0?("第 "+(fromIdx+1)+" 波 · R"+(Number(wFrom.round)||0)):"—"}</b> → <b>${toIdx>=0?("第 "+(toIdx+1)+" 波 · R"+(Number(wTo.round)||0)):"—"}</b></span>
-      ${teamSwitchCount(r)>0?`<span>转火 <b>${teamSwitchCount(r)}</b> 次</span>`:""}
-      <span>击杀 <b>${r.cleared}</b> 波</span>
-      ${heirs.length?`<span>同波共战 <b>${heirs.map(id=>esc((findTeam(id)||{}).name||"")).join("、")}</b></span>`:`<span>无同波共战</span>`}
-    </div>`;
+  const waveLabel = w => `R${Number(w.round)||0} · 第 ${state.waves.indexOf(w)+1} 波`;
+  const others = new Set();
+  for(const w of covered){
+    for(const hit of sim.seg[w.id]||[]){
+      if(hit.damage>1e-6 && hit.team!==t.id) others.add(hit.team);
+    }
+  }
+  const switches = teamSwitchCount(r);
+  const reach = !covered.length ? '本队尚未造成伤害' : `
+    <strong>${waveLabel(covered[0])}${covered.length>1?' → '+waveLabel(covered.at(-1)):''}</strong>
+    ${switches?`<span>转火 ${switches} 次</span>`:''}<span>击杀 ${r.cleared} 波</span>`;
+  const imported = t.scoreIncludesKillBonus===true;
+  const scoreSource = imported ? '导入实战总分' : '手填预估得分';
+  const scoreHint = imported ? (r.chests ? '已含奇藏奖励' : '本队未击杀奇藏') : '不含奇藏奖励';
 
   const rows = mathOnly?"":covered.map((w,i)=>{
     const idx = state.waves.indexOf(w);
@@ -1974,29 +1985,30 @@ function teamPreviewHTML(t, r, covered, rowsOnly=false, mathOnly=false){
     : "预估得分为 0，尚未折算伤害，血条不会削减——请按你的打法填写预估得分。" }</div>`;
 
   if(rowsOnly)return rows;
-  return `<div class="tprev">
-    <div class="tprev-head">队伍明细 · 血条推演</div>
-    <div class="tprev-body">
-      <div class="mem">${mems || '<i>未编入角色</i>'}</div>
-      <div class="tpop-sec">跨波次范围</div>
-      ${cross}
-      <div class="tpop-sec">得分</div>
-      <div class="kv"><span>${t.scoreIncludesKillBonus?"导入实战总分（已含奇藏击杀奖励）":"你填的预估得分（不含奇藏击杀分）"}</span><b style="color:var(--accent)">${fmt(scoreIn)}</b></div>
-      <div class="kv"><span>奇藏击杀分（本队击杀 ${r.chests||0} 个）</span><b style="color:${(r.killScore||0)>0?"var(--ok)":"var(--muted)"}">${(r.killScore||0)>0?((t.scoreIncludesKillBonus?"已含 ":"+")+fmt(r.killScore)):"0"}</b></div>
-      ${t.scoreIncludesKillBonus?`<div class="kv"><span>用于伤害推演的积分（已排除击杀奖励）</span><b>${fmt(r.used)}</b></div>`:""}
-      <div class="kv"><span>最终得分＝伤害积分＋奇藏击杀分</span><b style="color:var(--accent);font-size:13px">${fmt(r.score)}</b></div>
-      ${r.bonusGap?'<div class="note warn">总分不足以覆盖击杀伤害和奖励，请核对期次、波次与得分。</div>':''}
-      ${(r.idle||0)>0.5 && !r.bonusGap ? `<div class="note warn">该队波次已全部打穿，剩余 ${fmt(r.idle)} 分估分未计入——可适当调低估分，或让该队多分几波。</div>` : ""}
-      <div class="tpop-sec">伤害推演</div>
-      <div class="kv"><span>涉及波次的满血总量</span><b>${fmt(totalHp)}</b></div>
-      <div class="kv"><span>本队推演削减血量</span><b>${fmt(r.damage)}</b></div>
-      <div class="kv"><span>伤害折算得分（＝伤害 × 该波系数 ÷ 1e6）</span><b>${fmt(r.dmgScore)}</b></div>
-      ${r.shortfall>0 ? `<div class="kv"><span>还需补的输出</span><b style="color:var(--bad)">${fmt(r.shortfall)}</b></div>` : ""}
-      ${buff ? `<div class="note">已选回路：${esc(buff.name)}——${esc(fillDesc(buff))}</div>` : `<div class="note warn">未选择增幅回路，仅作排布记录。</div>`}
-      ${matrixSupport.selected(t)?`<div class="note">支援名单：${esc(matrixSupport.names(t)||'待补全')}。得分按填入值推演，不重复计算增益。</div>`:''}
-      ${mathOnly?'':'<div class="tpop-sec">逐波明细</div>'+rows}
+  return `${roster}
+    <div class="report-reach">${reach}</div>
+    ${others.size?`<div class="report-allies">同波共战　${[...others].map(id=>esc(findTeam(id)?.name)).join('、')}</div>`:''}
+    <div class="report-formula">
+      <div title="伤害折算得分 ${fmt(r.dmgScore)}，按各波伤害与对应系数分别计算"><span>伤害积分</span><b>${fmt(r.used)}</b></div>
+      <i>+</i>
+      <div><span>奇藏奖励${r.chests?' × '+r.chests:''}</span><b>${fmt(r.killScore||0)}</b></div>
+      <i>=</i>
+      <div><span>最终得分</span><b>${fmt(r.score)}</b></div>
     </div>
-  </div>`;
+    <div class="report-source">${scoreSource} <b>${fmt(scoreIn)}</b> · ${scoreHint}</div>
+    ${r.bonusGap?'<p class="report-warning">总分不足以覆盖击杀伤害和奖励，请核对期次、波次与得分。</p>':''}
+    ${(r.idle||0)>.5 && !r.bonusGap?`<p class="report-warning">本队已打穿分配的波次，剩余 ${fmt(r.idle)} 分未计入。</p>`:''}
+    <dl class="report-damage">
+      <div><dt>本队推演削减血量</dt><dd>${fmt(r.damage)}</dd></div>
+      <div><dt>涉及波次满血合计</dt><dd>${fmt(totalHp)}</dd></div>
+      <div><dt>120 秒平均 DPS</dt><dd>${roleDps(r.damage)} w/s</dd></div>
+      ${r.shortfall>0?`<div><dt>还需补的输出</dt><dd class="report-gap">${fmt(r.shortfall)}</dd></div>`:''}
+    </dl>
+    <div class="report-buff">
+      ${buff?`${buffButtonHTML(buff)}<div>${esc(fillDesc(buff))}</div>`:'<div>尚未选择增幅回路</div>'}
+      ${matrixSupport.selected(t)?`<div>支援名单　${esc(matrixSupport.names(t)||'待补全')}。得分按填入值推演，不重复计算增益。</div>`:''}
+    </div>
+    ${mathOnly?'':'<div class="tpop-sec">逐波明细</div>'+rows}`;
 }
 
 function findTeam(id){ return state.teams.find(t=>t.id===id); }
@@ -2477,7 +2489,7 @@ function bossPercent(share){
   return +share.toFixed(1)+'%';
 }
 // 从推演结果读取逐队伤害，保留单体与多目标波次的不同血量口径。
-function bossWaveSummary(wave,enemy,hpEntry,exit){
+function bossWaveSummary(wave,enemy,exit){
   if(!wave)return '';
   const sim=simOf(),total=waveHp(wave),left=Math.max(0,exit?.left??sim.hp[wave.id]??total);
   const bonus=killScoreOf(wave),multiple=wave.enemies.filter(e=>e?.name).length>1;
@@ -2495,9 +2507,8 @@ function bossWaveSummary(wave,enemy,hpEntry,exit){
       <div><div class="boss-metric">本波可得积分</div><p><b>${fmt(wavePotential(wave))}</b> 分</p></div>
     </div>
     <div class="boss-damage-track" aria-hidden="true">${hits.map(h=>`<i style="width:${h.share}%;background:${h.color}"></i>`).join('')}</div>
-    <div class="boss-data-line">${contributions}${multiple?`<span>单体血量 ${fmt(enemyHpOf(wave,enemy))}</span>`:''}
-      ${bonus>0?`<span class="boss-extra">含击杀奖励 ${fmt(bonus)} 分</span>`:''}<small>${hpSourceLabel(hpEntry)}</small>
-    </div>
+    ${contributions||multiple||bonus>0?`<div class="boss-data-line">${contributions}${multiple?`<span>单体血量 ${fmt(enemyHpOf(wave,enemy))}</span>`:''}
+      ${bonus>0?`<span class="boss-extra">含击杀奖励 ${fmt(bonus)} 分</span>`:''}</div>`:''}
   </section>`;
 }
 function openBossDialog(wid,ei,stageBossId,exit){
@@ -2526,6 +2537,11 @@ function openBossDialog(wid,ei,stageBossId,exit){
   const body=document.getElementById('bossDialogBody');
   body.innerHTML=`<div class="boss-cover" style="--boss-tone:${EL_COLOR[enemy.res?.[0]]||'#efc888'}">
       ${backdrop?`<img class="boss-scene" src="${esc(backdrop)}" alt="" onerror="this.hidden=true">`:''}
+      <svg class="boss-signal" aria-hidden="true" viewBox="0 0 680 120" preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <path d="M0 66C100 64 161 68 222 65S296 42 331 65S405 109 462 65S544-3 611 65L680 70"/>
+        <path d="M0 66Q160 58 213 66T332 65T462 65T611 65L680 56" stroke-dasharray="1 4"/>
+        <path d="M0 66Q164 69 212 65C269 61 289 95 332 65S426 19 462 65S553 126 611 65L680 56"/>
+      </svg>
       <div class="boss-large-art" aria-hidden="true">${image}</div>
       <div class="boss-info">
         <span class="boss-eyebrow">${waveNumber?`R${esc(wave.round)} <i></i> 第 ${String(waveNumber).padStart(2,'0')} 波`:type}</span>
@@ -2534,8 +2550,7 @@ function openBossDialog(wid,ei,stageBossId,exit){
         <div class="boss-elements">${bossResistanceHTML(enemy.res)}</div>
       </div>
     </div>
-    ${bossWaveSummary(wave,enemy,hpEntry,exit)}${bossHandbookHTML(enemy)}
-    <footer class="boss-edition">${esc(state.period.label||'当期矩阵')}</footer>`;
+    ${bossWaveSummary(wave,enemy,exit)}${bossHandbookHTML(enemy)}`;
   document.getElementById('bossDlg').hidden=false;
   body.scrollTop=0;
   document.getElementById('bossDialogClose').focus({preventScroll:true});
@@ -2629,10 +2644,15 @@ function renderSummary(){
     const engaged = Object.keys(r.perWave||{}).length;   // 实际造成伤害的 BOSS 波次数
     const cross = teamSwitchCount(r)>0;
     const bad = t.members.some(m=>m && (fat[m.id]||0)>fatigueLimitOf(m.id));
+    const faces = t.members.filter(Boolean).map(c=>resonatorFace(c,c.name)).join('');
     return `<button type="button" class="row" data-order="${i}" title="定位到第 ${i+1} 支上场队伍">
       <span class="rank-place"></span>
-      <span class="nm">${esc(t.name)}${cross?` <span class="tag cross" style="padding:0 5px" title="自动统计：实际打到 ${engaged} 个 BOSS 波次，转火 ${teamSwitchCount(r)} 次，击杀 ${r.cleared} 个">转火 ${teamSwitchCount(r)} 次</span>`:""}${bad?` <span class="tag bad" style="padding:0 5px">疲劳超限</span>`:""}</span>
-      ${r.chests>0?`<span class="rank-chest">${t.scoreIncludesKillBonus?"含奇藏 ":"奇藏 +"}${fmt(r.killScore)}</span>`:""}
+      <span class="rank-faces">${faces}</span>
+      <span class="nm">${esc(t.name)}
+        ${cross?`<span class="rank-cross" title="命中 ${engaged} 波，击杀 ${r.cleared} 波">转火 ${teamSwitchCount(r)} 次</span>`:""}
+        ${bad?'<span class="rank-warn">疲劳超限</span>':""}
+        ${r.chests>0?`<span class="rank-chest">${t.scoreIncludesKillBonus?"含奇藏 ":"奇藏 +"}${fmt(r.killScore)}</span>`:""}
+      </span>
       <span class="sc">${fmt(r.score??0)} 分</span>
       <span class="share"><i style="--team:${teamColor(i)}"></i><span></span><b></b></span>
     </button>`;
@@ -2656,10 +2676,14 @@ function reportBossTargets(group,sim){
     const killed=hp>0&&left<=1e-6;
     const status=killed?'击杀':left>=hp?'未接战':`余 ${bossPercent(left/hp*100)}`;
     const src=bossPortrait(enemy);
-    return `<button type="button" class="report-foe ${killed?'won':''}" data-boss-wave="${esc(w.id)}" data-boss-index="${pos}" aria-haspopup="dialog"
+    const active=!killed && left<hp;
+    const solo=group.waves.length===1;
+    return `<button type="button" class="report-foe ${killed?'won':active?'engaged':''}" data-boss-wave="${esc(w.id)}" data-boss-index="${pos}" aria-haspopup="dialog"
       aria-label="R${esc(w.round)} 第 ${idx+1} 波 ${esc(enemy.name)}，${status}，查看详情">
-      ${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">`:''}
-      <span>${esc(enemy.name)}</span><small>${status}</small></button>`;
+      <span class="foe-orbit">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="if(!resourceImageError(this))this.hidden=true">`:''}</span>
+      <span class="foe-name">${esc(enemy.name)}</span><small>${status}</small>
+      ${solo?`<span class="foe-wave">第 ${idx+1} 波</span><span class="foe-hp">剩余血量 <b>${fmt(left)}</b></span>`:''}
+    </button>`;
   }).join('');
 }
 function renderHpOverview(sim){
@@ -2677,18 +2701,18 @@ function renderHpOverview(sim){
     const segs = [];
     gw.forEach(w=>(sim.seg[w.id]||[]).forEach(s=>{ if(s.damage>1e-6) segs.push(s); }));
     const tids = roundTeamIds(layout(), sim, gw);
-    const st = !alive.length ? "空" : (allDead ? "击杀" : (leftTot>=hpTot-1e-6 ? "未触及" : "残 "+Math.round(leftTot/hpTot*100)+"%"));
+    const st = !alive.length ? "空" : (allDead ? "击杀" : (leftTot>=hpTot-1e-6 ? "未触及" : "余 "+bossPercent(leftTot/hpTot*100)));
     return `<div role="button" tabindex="0" class="rrow ${allDead?"dead":""} ${(state.openRound||{})[g.round]?"on":""}" data-rjump="${g.round}" data-teams="${tids.join(" ")}" title="查看 R${g.round} 逐波明细">
       <span class="rno">R${g.round}</span>
-      <span style="flex:0 0 38px;font-size:10.5px;color:var(--faint);font-weight:700">${alive.length} 波</span>
-      <span style="flex:1 1 auto;min-width:56px">
+      <span class="round-count">${alive.length} 波</span>
+      <span class="round-track">
         <span class="hp sm" data-teams="${tids.join(" ")}">
           ${segs.map(s=>`<span class="seg" data-team="${s.team}" style="width:${Math.min(100,s.damage/hpTot*100)}%;background:${segColor(s.team)}" title="${esc((findTeam(s.team)||{}).name||"")}：造成 ${fmt(s.damage)}"></span>`).join("")}
           ${allDead ? "" : `<span class="rem"></span>`}
         </span>
       </span>
-      <span style="flex:0 0 52px;text-align:right;font-size:10.5px;font-weight:700;color:${allDead?"var(--ok)":"var(--muted)"}">${st}</span>
-    </div><div class="report-foes">${reportBossTargets(g,sim)}</div>`;
+      <span class="round-state">${alive.length===1 && !allDead && leftTot<hpTot ? "接战中" : st}</span>
+    </div><div class="report-foes" style="--targets:${Math.max(1,alive.length)}">${reportBossTargets(g,sim)}</div>`;
   }).join("");
 
   const legend = sim.active.map((t,i)=>
@@ -3520,14 +3544,14 @@ function initMatrixTransitions(){
 })();
 </script>
 <script src="data/poster_art.js?v=059c177a2c8b9d46"></script>
-<script src="data/poster_painter.js?v=bbf10a1388766a72"></script>
-<script src="data/poster_export.js?v=3fa6dd106745cf9e"></script>
-<script src="data/planner.js?v=7ec5820e92114f55"></script>
-<script src="data/character_archive.js?v=bcb488ca3f6ccc98"></script>
+<script src="data/poster_painter.js?v=2812975144cf41fb"></script>
+<script src="data/poster_export.js?v=ece08156e8644742"></script>
+<script src="data/planner.js?v=cbdb220b19603630"></script>
+<script src="data/character_archive.js?v=8ac5e60338c75b09"></script>
 <script src="data/training_icons.js?v=ffa689e0939500cd"></script>
-<script src="data/training.js?v=9ae8a3b43deae403"></script>
-<script src="data/workspace_nav.js?v=da230d2fc8b8c26d"></script>
-<script src="data/weapon_archive.js?v=de13d27d8d1e7522"></script>
+<script src="data/training.js?v=5d95d500972a3ad6"></script>
+<script src="data/workspace_nav.js?v=3adfabe3b5304bdf"></script>
+<script src="data/weapon_archive.js?v=a2be1145f998cbd9"></script>
 <script src="data/halo_rail.js?v=5ed1076f4ce7ca23"></script>
 <script src="data/halo_battle.js?v=168719596c454341"></script>
 <script src="data/halo_studio.js?v=3b32f704aa7b34fc"></script>

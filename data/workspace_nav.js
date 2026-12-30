@@ -108,25 +108,87 @@
       document.querySelectorAll('.atlas-boss').forEach(row=>atlasObserver.observe(row));
     }
   };
-  // 战绩尚未同步时，提供本机编排的快捷入口。与库街区战绩分区展示。
+  // 分区只切换可见性，保留折线图选点、搜索条件和展开的队伍。
+  const tabs=document.getElementById('personalTabs');
+  const entries=[...tabs.querySelectorAll('[role=tab]')];
+  const railStats=document.getElementById('personalRailStats');
+  const counters=document.getElementById('trainingStats');
   const localPlan=document.getElementById('personalLocal');
   const localOpen=document.getElementById('localPlanOpen');
-  localOpen.onclick=()=>window.matrixNavigate('planner');
   const localRoute=document.getElementById('localBossRoute');
+  const targets=document.getElementById('personalTargets');
+  const localLineup=document.getElementById('localLineup');
+  const horizontalTabs=matchMedia('(max-width: 820px)');
+  const orientTabs=()=>tabs.setAttribute('aria-orientation',horizontalTabs.matches?'horizontal':'vertical');
+  horizontalTabs.addEventListener('change',orientTabs);
+  orientTabs();
+  railStats.append(counters);
+  function placeRoute(){
+    if(!localPlan.hidden){
+      if(localRoute.parentNode!==localPlan)localLineup.before(localRoute);
+    }else if(!targets.hidden&&localRoute.parentNode!==targets)targets.append(localRoute);
+  }
+  function showPanel(tab){
+    if(tab.getAttribute('aria-selected')==='true')return;
+    for(const item of entries){
+      const current=item===tab;
+      item.setAttribute('aria-selected',String(current));
+      item.tabIndex=current?0:-1;
+      document.getElementById(item.getAttribute('aria-controls')).hidden=!current;
+    }
+    if(tab.id==='trainingTab')document.getElementById('trainingLeaders').after(counters);
+    else railStats.append(counters);
+    placeRoute();
+    window.scrollTo({top:0,behavior:'instant'});
+    animate(document.getElementById(tab.getAttribute('aria-controls')));
+  }
+  tabs.addEventListener('click',e=>{
+    const tab=e.target.closest('[role=tab]');
+    if(tab)showPanel(tab);
+  });
+  tabs.addEventListener('keydown',e=>{
+    const [prev,next]=horizontalTabs.matches?['ArrowLeft','ArrowRight']:['ArrowUp','ArrowDown'];
+    const index=entries.indexOf(e.target);
+    if(index<0||![prev,next,'Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const tab=entries[e.key==='Home'?0:e.key==='End'?entries.length-1:(index+(e.key===next?1:-1)+entries.length)%entries.length];
+    tab.focus({preventScroll:true});
+    showPanel(tab);
+  });
+
+  localOpen.onclick=()=>window.matrixNavigate('planner');
   localRoute.onclick=e=>{
     const boss=e.target.closest('[data-local-foe]');
     if(boss)window.matrixNavigate('boss',{focusId:boss.dataset.localFoe});
   };
+  localLineup.onclick=e=>{
+    const row=e.target.closest('[data-local-team]');
+    if(!row)return;
+    const team=state.teams.find(t=>String(t.id)===row.dataset.localTeam);
+    if(!team)return;
+    window.matrixNavigate('planner');
+    window.haloStudio.select(team.id);
+    window.haloStudio.reveal();
+  };
+  let localRows='';
   function renderLocalPlan(){
-    const hasRecord=ACCOUNT_MATRIX.account===roleAccountKey()&&ACCOUNT_MATRIX.data?.mode?.hasRecord;
-    localPlan.hidden=!!hasRecord;
-    if(hasRecord)return;
     const sim=simOf(),hasDraft=sim.active.some(t=>t.score||t.members.some(Boolean));
+    document.getElementById('localCount').textContent=hasDraft?sim.active.length:'';
     document.getElementById('localPlanTitle').textContent=hasDraft?'本机编排':'当期目标';
     localOpen.textContent=hasDraft?'继续编排':'前往编排';
     const summary=document.getElementById('localPlanSummary');
     summary.hidden=!hasDraft;
     summary.innerHTML=hasDraft?`<span>最终估计得分 <b>${fmt(sim.totalScore)}</b></span><span>推演击杀 <b>${countKilled(sim)}</b></span>`:'';
+    const rows=hasDraft?`<div class="matrix-teams-heading"><h3>上场顺序</h3><span>预计得分</span></div>`+sim.active.map((t,i)=>{
+      const members=t.members.filter(Boolean);
+      const names=members.map(m=>characterLabel(m)).join(' · ')||'尚未选择共鸣者';
+      return `<button type="button" data-local-team="${esc(t.id)}">
+        <span class="matrix-team-order">${String(i+1).padStart(2,'0')}</span>${matrixParty(members)}
+        <span class="matrix-team-name"><strong>${esc(t.name)}</strong><small>${esc(names)}</small></span>
+        <b>${fmt(sim.rec[t.id].score)}<small> 分</small></b><span class="matrix-team-chevron"></span></button>`;
+    }).join(''):'';
+    if(localRows!==rows){localLineup.innerHTML=rows;localRows=rows;}
+    placeRoute();
     if(localRoute.dataset.stage===String(state.stageId))return;
     localRoute.dataset.stage=String(state.stageId);
     localRoute.innerHTML=currentBosses().map(boss=>{
@@ -138,7 +200,6 @@
   }
   window.renderPersonalDashboard=()=>{
     if(active!=='personal')return;
-    renderLocalPlan();
     window.trainingOverview?.render();
     const box=document.getElementById('personalAccountSummary');
     const count=(KURO.ownedIds||[]).length||(KURO.ownedNames||[]).length;
@@ -150,12 +211,22 @@
     const expired=linked&&matrixLoginExpired();
     const teamCount=state.teams.filter(t=>t.on).length;
     document.getElementById('activePlan').innerHTML=`<span>${esc(state.period.label||'当前编排')}</span><span>${teamCount} 队上场</span>`;
+    const mode=ACCOUNT_MATRIX.account===roleAccountKey()?ACCOUNT_MATRIX.data?.mode:null;
+    const season=matrixSeasonInfo();
+    document.getElementById('personalSeason').textContent=[season.tag,season.mode].filter(Boolean).join('　/　');
+    document.getElementById('personalTheme').textContent=season.theme||state.period.label||'矩阵实战';
+    document.getElementById('battleCount').textContent=mode?.hasRecord?mode.teams.length:'';
+    document.getElementById('rosterCount').textContent=count||'';
+    targets.hidden=!!mode?.hasRecord;
+    renderLocalPlan();
     const action=document.getElementById('personalKuro');
     action.textContent=linked?'管理账号':'连接库街区';
     action.classList.toggle('is-connect',!linked);
-    box.innerHTML=`<div class="account-caption">KURO BBS<span class="account-state ${expired?'expired':linked?'connected':''}">${expired?'登录过期':linked?'已连接':count?'本机缓存':'未连接'}</span></div>
-      <h2 id="personalName">${esc(name||(linked?'鸣潮账号':'连接鸣潮账号'))}${linked&&level>0?`<small>Lv. ${level}${world>0?` · 索拉 ${world} 阶`:""}</small>`:''}</h2>
-      ${linked||count?`<div class="personal-game-stats"><span>已拥有角色 <b>${count}</b></span><span>已读取配置 <b>${cached}</b></span></div>`:'<p>登录凭据仅保存在本机</p>'}`;
+    box.innerHTML=`<h2 id="personalName">${esc(name||'鸣潮账号')}${linked&&level>0?`<small>Lv. ${level}</small>`:''}</h2>
+      <span class="account-state ${expired?'expired':linked?'connected':''}">${expired?'登录过期':linked?'库街区已连接':count?'本机缓存':'未连接'}</span>`;
+    document.getElementById('personalCollection').innerHTML=linked||count?
+      `<span>已拥有 <b>${count}</b></span><span>已读取 <b>${cached}</b></span>${world>0?`<span>索拉等阶 <b>${world}</b></span>`:''}`:
+      '<p>登录凭据仅保存在本机</p>';
   };
   function sync(){
     document.body.dataset.workspace=active;delete document.body.dataset.mobilePanel;

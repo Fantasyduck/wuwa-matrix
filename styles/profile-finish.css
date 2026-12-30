@@ -1,4 +1,5 @@
 /* 个人中心，账号、战绩与本机编排沿用同一条金色细线。 */
+html:has(body[data-workspace=personal]){scrollbar-gutter:stable}
 #personalPage {
   --gutter:clamp(14px,2.2vw,28px);
   --line:var(--night-line);
@@ -8,7 +9,6 @@
   margin:auto;color:var(--night-ink);font:14px/1.55 var(--font-body);
   font-variant-numeric:tabular-nums;
 }
-#personalPage:not([hidden]){display:block}
 #personalPage [hidden]{display:none!important}
 #personalPage :where(h1,h2,h3,p){margin:0;color:inherit}
 #personalPage :where(button,summary){cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -21,37 +21,6 @@
 }
 #personalPage button:disabled{opacity:.6;cursor:default}
 #personalPage :focus-visible{outline:2px solid var(--night-blue);outline-offset:-2px}
-#personalPage .personal-heading{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:12px;padding-bottom:11px;background:var(--night-rule) bottom / 100% 1px no-repeat
-}
-#personalTitle{display:flex;align-items:center;gap:10px;font:700 clamp(21px,2vw,28px)/1.3 var(--title);letter-spacing:.06em;color:var(--night-ink)}
-#personalTitle:before{
-  content:"";width:10px;height:17px;background:var(--night-gold);
-  clip-path:var(--night-star)
-}
-#activePlan{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1.2;color:var(--night-sub)}
-#activePlan span+span{padding-left:12px;white-space:nowrap;border-left:1px solid var(--account-outline)}
-#personalPage .personal-game{
-  --portrait-size:286px;--axis:82%;position:relative;display:flex;
-  gap:clamp(22px,4vw,68px);align-items:center;min-height:136px;margin:0;padding:14px var(--gutter);
-  isolation:isolate;overflow:hidden;clip-path:var(--night-cut);
-  background:
-    radial-gradient(ellipse 26% 160% at var(--axis) 56%,#b8caef4d,transparent),
-    linear-gradient(110deg,#8aa0dd10,transparent 42%,#7796cd26 76%,transparent);
-  box-shadow:inset 0 1px #dfbd8a35,inset 0 -1px #cbd6ff21
-}
-#personalPage .personal-game:before{
-  content:"";pointer-events:none;position:absolute;inset:0 0 0 28%;z-index:-2;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='140' viewBox='0 0 800 140' preserveAspectRatio='none' fill='none' stroke='%23b3caff' stroke-width='.8'%3E%3Cpath opacity='.31' d='M0 81C154 81 190 128 310 66S429 1 532 66 680 115 800 61'/%3E%3Cpath opacity='.15' d='M0 82C154 82 175 130 299 66S435 13 530 66 690 112 800 54'/%3E%3Cpath stroke='%23eac892' opacity='.33' d='M0 85C175 50 235 45 346 87S453 118 571 66 708 27 800 70'/%3E%3Cpath opacity='.4' stroke-dasharray='1 5' d='M0 68Q154 75 245 49T443 78 658 64 800 79'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-  mask-image:linear-gradient(90deg,transparent,black 24% 86%,transparent)
-}
-#personalPage .personal-portrait{
-  --ring:clamp(78px,12vw,108px);
-  background:
-    radial-gradient(circle at var(--axis) 59%,transparent calc(var(--ring) - 1px),#efd09085 var(--ring),transparent calc(var(--ring) + 1px) calc(var(--ring) + 5px),#efc88835 calc(var(--ring) + 6px),transparent calc(var(--ring) + 7px)),
-    repeating-linear-gradient(113deg,transparent 0 68px,#d4deff09 68px 69px)
-}
 .personal-portrait,.personal-portrait:before,.personal-portrait:after{
   pointer-events:none;position:absolute;inset:0;content:""
 }
@@ -67,52 +36,131 @@
   top:calc(9px - var(--portrait-size) * .24)
 }
 .personal-portrait:after{background:linear-gradient(0deg,#0b102855,transparent 34%)}
-#personalAccountSummary{min-width:0;max-width:55%}
 .account-caption{display:flex;gap:12px;align-items:center;color:var(--night-gold);font:600 11px/1.45 var(--num);letter-spacing:.16em}
+#personalAccountSummary{min-width:0}
 .account-state{display:flex;align-items:center;gap:6px;font:500 12px/1.4 var(--font-body);letter-spacing:.035em;color:var(--night-sub)}
 .account-state:before{content:"";width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
 .account-state.connected{color:var(--night-mint)}
 .account-state.expired{color:var(--account-alert)}
-#personalName{
-  font:700 clamp(22px,2.1vw,30px)/1.35 var(--title);letter-spacing:.04em;color:var(--night-ink);
-  margin:7px 0 9px;overflow-wrap:anywhere;text-shadow:0 1px 4px #0e122833
+#personalPage:not([hidden]){
+  --plot-color:#91dcf2;
+  display:grid;grid-template-columns:clamp(204px,22vw,266px) minmax(0,1fr);
+  gap:clamp(22px,3vw,48px);align-items:start;padding-top:22px
 }
-#personalName small{display:inline-block;margin-left:10px;color:var(--night-gold);font:italic 600 15px/1 var(--num);letter-spacing:0}
-.personal-game-stats{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.personal-game-stats span,#personalAccountSummary p{font-size:13px;color:#c6d1ec;line-height:1.45}
-.personal-game-stats span{display:flex;align-items:center;gap:7px}
-.personal-game-stats span+span{border-left:1px solid #dbe6ff38;padding-left:16px}
-.personal-game-stats b{font:italic 700 22px/1 var(--num);color:var(--night-gold)}
-#personalPage #personalKuro{border-color:#e2e9ff52;color:#e7eeff;background:#c9d6ff0a}
-#personalPage #personalKuro:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;rotate:45deg;margin-left:2px}
+#personalTitle{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.personal-rail{
+  position:sticky;top:88px;min-width:0;max-height:calc(100dvh - 104px);overflow:auto;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  padding-right:clamp(14px,2vw,28px);border-right:1px solid var(--line)
+}
+.personal-panes{min-width:0}
+.personal-game{position:relative;text-align:center;isolation:isolate}
+.profile-art{
+  --size:clamp(355px,39vw,448px);--ring:clamp(157px,16.5vw,192px);--cx:50%;--cy:43%;
+  height:calc(var(--size)*.62);margin-bottom:-28px;position:relative;overflow:hidden;
+  pointer-events:none;z-index:-1;
+  mask-image:linear-gradient(#000 68%,transparent),linear-gradient(90deg,transparent,#000 9% 90%,transparent);
+  mask-composite:intersect
+}
+.profile-art:before,.profile-art:after{
+  content:"";position:absolute;left:var(--cx);top:var(--cy);aspect-ratio:1;pointer-events:none
+}
+.profile-art:before{
+  width:var(--ring);transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(ellipse at 55% 63%,color-mix(in srgb,var(--plot-color) 24%,transparent),transparent 71%);
+  border:1px solid color-mix(in srgb,var(--plot-color) 44%,transparent);outline:1px dashed var(--line);outline-offset:9px
+}
+.profile-art:after{
+  height:var(--size);transform:translate(-44%,-32%);
+  background:url("../assets/character-art/1604.webp") center top/auto 100% no-repeat
+}
+#personalName{font:700 27px/1.4 var(--num),var(--title);overflow-wrap:anywhere}
+#personalName small{display:inline-block;font:italic 600 14px/1 var(--num);color:var(--night-gold);margin-left:9px}
+#personalAccountSummary .account-state{justify-content:center;margin-top:6px}
+#personalPage #personalKuro{border:0;margin:4px auto 10px;min-height:38px;gap:12px}
+#personalPage #personalKuro:after{content:"";height:6px;width:6px;rotate:45deg;border:solid currentColor;border-width:1px 1px 0 0}
 #personalPage :is(#personalKuro.is-connect,.matrix-import-button){
-  background:linear-gradient(112deg,#ffe6bc,#edc480);color:#201e28;border-color:transparent
+  padding:0 16px;border:0;border-radius:0;min-height:38px;
+  color:#1b1b25;background:linear-gradient(112deg,#e9c384,#ffe6b7 69%,#e8be7f);clip-path:var(--night-cut)
 }
-
-/* 折叠标题与同步操作各自可聚焦，刷新记录不会替换按钮。 */
-.personal-combat{position:relative;margin-top:5px;--bar:54px}
-#accountMatrixSection{min-width:0}
+.personal-game-stats{display:flex;border-block:1px solid var(--line);padding:14px 0;color:var(--night-sub);font-size:12px}
+.personal-game-stats>*{flex:1}
+.personal-game-stats span+span{border-left:1px solid var(--line)}
+.personal-game-stats b{display:block;font:700 22px/1.35 var(--num);color:var(--night-ink);margin-top:2px}
+#personalTabs{padding:11px 0}
+#personalPage #personalTabs button{
+  position:relative;width:100%;min-height:52px;padding:0 12px;justify-content:space-between;
+  font:700 16px/1.4 var(--title);color:var(--night-sub);border:0;border-radius:0
+}
+#personalTabs small{font:500 13px/1 var(--num);color:var(--night-sub)}
+#personalTabs small:empty{display:none}
+#personalPage #personalTabs button:is(:hover,[aria-selected=true]){color:var(--night-gold)}
+#personalPage #personalTabs button[aria-selected=true]{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--night-gold) 22%,transparent),transparent)
+}
+#personalTabs button[aria-selected=true]:after{
+  content:"";position:absolute;left:0;inset-block:0;width:2px;background:currentColor
+}
+#personalRailStats #trainingStats{
+  grid-template-columns:1fr 1fr;gap:14px 18px;border-top:1px solid var(--line);padding:18px 0 8px
+}
+#personalRailStats #trainingStats>span{font:12px/1.4 var(--font-body);letter-spacing:0}
+#personalRailStats #trainingStats b{font:600 21px/1.25 var(--num);padding:3px 0 8px}
+@media(min-width:821px) and (max-height:900px){
+  .profile-art{--size:clamp(246px,35dvh,315px);--ring:clamp(116px,17dvh,156px);margin-bottom:-20px}
+  #personalPage #personalTabs button{min-height:44px}
+  .personal-game-stats{padding:9px 0}
+  #personalPage #personalKuro{margin-block:2px 5px}
+  #personalRailStats #trainingStats{padding-block:11px 0;row-gap:9px}
+}
+@media(max-width:820px){
+  #personalPage:not([hidden]){display:block;padding:0 clamp(14px,4vw,28px) 24px}
+  .personal-rail{position:static;max-height:none;padding:0;border:0;overflow:visible}
+  .personal-game{min-height:140px;text-align:left;padding:17px 0 12px}
+  .profile-art{position:absolute;inset:0;height:auto;--size:274px;--ring:132px;--cx:80%;--cy:57%;margin:0}
+  #personalAccountSummary{display:flex;align-items:baseline;gap:2px 10px;flex-wrap:wrap;max-width:64%}
+  #personalAccountSummary .account-state{margin:0;font-size:11px}
+  #personalName{font-size:23px}
+  #personalPage #personalKuro{margin:0;padding-inline:0;font-size:12px}
+  #personalPage #personalKuro.is-connect{padding:0 12px;margin:7px 0;min-height:34px}
+  .personal-game-stats{border:none;padding:0;margin-top:3px}
+  .personal-game-stats>*{flex:none;padding-right:13px}
+  .personal-game-stats span+span{padding-left:13px}
+  .personal-game-stats b{line-height:1.1}
+  #personalTabs{display:flex;justify-content:space-between;gap:4px;padding:0;border-block:1px solid var(--line);margin-bottom:14px}
+  #personalPage #personalTabs button{width:auto;justify-content:center;padding-inline:4px;font-size:15px;min-height:46px}
+  #personalPage #personalTabs button[aria-selected=true]{background:none}
+  #personalTabs button[aria-selected=true]:after{inset:auto 0 0;height:2px;width:auto;background:linear-gradient(90deg,transparent,currentColor 26% 74%,transparent)}
+  #personalRailStats{display:none}
+  #personalPage .matrix-empty:after{display:none}
+  #personalPage #accountMatrixSection{min-height:62px;padding-bottom:10px}
+  #personalPage #accountMatrixSection #matrixRead{font-size:12px}
+  .personal-game-stats{margin-top:0}
+}
+@media(max-width:375px){
+  #personalPage:not([hidden]){padding-inline:11px}
+  #personalPage #personalTabs button{font-size:14px;padding-inline:1px;gap:4px}
+  .personal-game-stats>*{padding-right:9px}
+  .personal-game-stats span+span{padding-left:9px}
+  .profile-art{--size:234px;--ring:112px;--cx:81%}
+}
+#activePlan{display:flex;align-items:center;gap:12px;margin-top:13px;font-size:13px;line-height:1.2;color:var(--night-sub)}
+#activePlan span+span{padding-left:12px;white-space:nowrap;border-left:1px solid var(--account-outline)}
+#accountMatrixSection{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:74px;
+  padding-bottom:16px;border-bottom:1px solid var(--line)
+}
+#personalSeason{display:block;letter-spacing:.14em;font:600 11px/1.5 var(--num);color:var(--night-gold)}
+#accountMatrixSection h2{font:700 clamp(19px,2.25vw,27px)/1.45 var(--title);letter-spacing:.055em;margin-top:4px}
 #personalPage summary{list-style:none}
 #personalPage summary::-webkit-details-marker{display:none}
-#accountMatrixSection>summary{
-  position:relative;display:flex;align-items:center;gap:10px;min-height:var(--bar);
-  background:var(--night-rule) left bottom / 100% 1px no-repeat
-}
-#accountMatrixSection>summary svg{width:21px;height:21px;color:var(--night-gold);flex:none}
-#accountMatrixSection>summary h2{font:700 20px/1.35 var(--title);letter-spacing:.04em}
-#accountMatrixSection>summary span{padding-left:10px;border-left:1px solid var(--line);font-size:13px;line-height:1.1;color:var(--night-sub)}
-#accountMatrixSection>summary:after,.matrix-team-chevron{
-  content:"";display:block;flex:none;width:7px;height:7px;transform:rotate(45deg);margin:-4px 3px 0 1px;
+.matrix-team-chevron{
+  display:block;flex:none;width:7px;height:7px;transform:rotate(45deg);margin:-4px 3px 0 1px;
   border:solid var(--night-sub);border-width:0 1px 1px 0;font-size:0
 }
-#accountMatrixSection[open]>summary:after,.matrix-real-team[open] .matrix-team-chevron{
-  transform:rotate(225deg);margin-top:3px;border-color:var(--night-gold)
-}
-#personalPage #matrixRead{
-  position:absolute;top:calc(var(--bar) / 2);transform:translateY(-50%);right:0;z-index:1;
-  color:#111b2d;background:linear-gradient(112deg,#cfdeff,var(--night-blue));border-color:transparent
-}
-#personalPage #matrixRead:before{
+.matrix-real-team[open] .matrix-team-chevron{transform:rotate(225deg);margin-top:3px;border-color:var(--night-gold)}
+#personalPage #matrixRead{color:var(--night-blue);background:none;border:0;padding:0;gap:9px}
+#personalPage #matrixRead:before,#personalPage #trainingSync:before{
   content:"";flex:none;width:15px;height:15px;background:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='black' stroke-width='1.9' viewBox='0 0 24 24'%3E%3Cpath d='M21 4v6h-6M3 20v-6h6M20.5 10A8.6 8.6 0 0 0 5 7M3.5 14a8.6 8.6 0 0 0 15.5 3'/%3E%3C/svg%3E") center /contain no-repeat
 }
@@ -138,14 +186,13 @@
 #personalPage .matrix-read-error:before{content:"";height:1em;flex:none;width:2px;background:currentColor}
 #personalPage .matrix-import-actions{
   grid-column:2;grid-row:2;display:flex;gap:12px;align-items:center;justify-content:end;flex-wrap:wrap;
-  margin-left:10px
 }
 #personalPage .matrix-import-actions:empty,#personalPage .matrix-real-meta:empty{display:none}
 #personalPage .matrix-score-card .matrix-score-line{filter:drop-shadow(0 2px 4px #82adff4d)}
 #personalPage .matrix-score-card #matrixScoreFill stop:first-child{stop-opacity:.17}
 #personalPage :is(.matrix-score-heading,.matrix-teams-heading) h3{display:flex;align-items:center;gap:8px}
 #personalPage :is(.matrix-score-heading,.matrix-teams-heading) h3:before{
-  content:"";height:13px;width:3px;transform:skew(-14deg);background:var(--night-gold);margin-inline:2px
+  content:"";height:14px;width:9px;clip-path:var(--night-star);background:var(--night-gold);margin-inline:2px
 }
 #personalPage .matrix-real-team.chart-selected{
   background:linear-gradient(95deg,#a6c1ff1c,transparent 62%);box-shadow:inset 2px 0 var(--night-gold)
@@ -154,37 +201,37 @@
 #personalPage .matrix-import-restore{padding:0 3px;border:0;color:var(--night-sub);font-size:12px}
 #accountMatrixBody .matrix-real-stats{
   grid-row:1;display:grid;grid-template-columns:1.25fr repeat(2,minmax(0,1fr));align-items:center;
-  padding:12px 0 7px;column-gap:0
+  padding-block:14px 18px;border-bottom:1px solid var(--line);margin-bottom:8px;column-gap:0
 }
 #accountMatrixBody .matrix-real-stats:has(>:nth-child(4)){grid-template-columns:1.35fr repeat(3,minmax(0,1fr))}
 .matrix-real-stats>div{min-width:0}
 .matrix-real-stats>div+div{padding-left:clamp(12px,3.5cqw,48px);border-left:1px solid var(--line)}
 .matrix-real-stats small{display:block;color:var(--night-sub);font-size:13px}
 .matrix-real-stats b{display:block;font:700 clamp(22px,3.8cqw,30px)/1.16 var(--num);margin-top:3px;overflow-wrap:anywhere}
-.matrix-total-score b{color:var(--night-gold);font-style:italic;font-size:clamp(26px,4.5cqw,37px);letter-spacing:-.02em}
-#accountMatrixBody .matrix-real-meta{grid-column:1;grid-row:2;display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--night-sub);font-size:12px}
-.matrix-results{display:grid;grid-template-columns:minmax(0,1fr);margin-top:12px;border-top:1px solid var(--line)}
-.matrix-results>section{min-width:0;padding:15px 0}
+.matrix-total-score b{color:var(--night-gold);font-style:italic;font-size:clamp(30px,5.6cqw,42px);letter-spacing:-.02em}
+#accountMatrixBody .matrix-real-meta{grid-column:1;grid-row:2;display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--night-sub);font-size:12px}
+.matrix-results{display:grid;grid-template-columns:minmax(0,1fr);margin-top:8px}
+.matrix-results>section{min-width:0;padding:14px 0}
 .matrix-score-heading,.matrix-teams-heading,.matrix-chart-stats,.matrix-chart-selection,.matrix-real-team>summary{
   display:flex;align-items:center;justify-content:space-between;gap:10px
 }
 .matrix-score-heading h3,.matrix-teams-heading h3{font:700 18px/1.4 var(--title);letter-spacing:.04em}
 .matrix-score-order,.matrix-teams-heading>span,.matrix-chart-stats{font-size:12px;color:var(--night-sub)}
-.matrix-chart-stats{justify-content:flex-start;gap:4px 18px;flex-wrap:wrap;margin-top:6px}
-.matrix-chart-stats b{font:600 16px var(--num);margin-left:4px;color:var(--night-ink)}
+.matrix-chart-stats{justify-content:flex-end;gap:3px 14px;flex-wrap:wrap}
+.matrix-chart-stats b{font:600 14px var(--num);margin-left:4px;color:inherit}
 .matrix-chart-scroll,.matrix-real-teams{scrollbar-color:#526180 transparent;scrollbar-width:thin}
 .matrix-chart-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-.matrix-score-chart{display:block;width:100%;height:210px;max-width:none}
+.matrix-score-chart{display:block;width:100%;height:clamp(198px,31cqw,255px);max-width:none}
 .matrix-gridline{stroke:#becffc2b;stroke-width:1;stroke-dasharray:4 5}
 .matrix-axis{font:12px var(--font-body);fill:var(--night-sub)}
-.matrix-score-line{stroke:var(--night-blue);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.matrix-score-line{stroke:var(--plot-color);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .matrix-point-hit{fill:transparent;stroke:transparent;cursor:pointer;r:19px}
-.matrix-score-dot{fill:var(--night-deep);stroke:var(--night-blue);stroke-width:2.5}
+.matrix-score-dot{fill:var(--night-deep);stroke:var(--plot-color);stroke-width:2}
 .matrix-score-dot.selected{stroke:var(--night-gold);fill:#ffe4b7;filter:drop-shadow(0 0 5px #ffc87966)}
 .matrix-team-axis.selected{fill:var(--night-gold);font-weight:700}
 #personalPage .matrix-point-hit:focus-visible{stroke:var(--night-gold);outline:0}
 #personalPage .matrix-chart-selection{
-  margin-top:9px;padding:9px 10px 9px 14px;border-left:2px solid var(--night-gold);
+  margin-top:4px;padding:9px 10px 9px 14px;border-left:2px solid var(--night-gold);
   background:linear-gradient(98deg,#afc9ff14,transparent 70%),linear-gradient(90deg,#b2ceff33,transparent) left bottom/100% 1px no-repeat;
   min-width:0
 }
@@ -194,14 +241,11 @@
 .matrix-selection-roles{display:block}
 .matrix-chart-selection>strong{font:italic 700 25px/1 var(--num);color:var(--night-gold);white-space:nowrap}
 #personalPage #matrixChartTeam{padding:0 6px;border:0}
-.matrix-real-teams{margin-top:10px}
 .matrix-real-team{border-top:1px solid var(--line);min-width:0}
-.matrix-real-team>summary{min-height:54px;padding:6px 10px;gap:12px}
-.matrix-team-order{font:italic 700 22px/1 var(--num);color:#9caecd}
+.matrix-team-order{font:italic 700 17px/1 var(--num);color:var(--night-sub)}
 .matrix-team-name{min-width:0;flex:1}
-.matrix-team-name strong{display:block;font:700 16px/1.38 var(--title);letter-spacing:.04em}
+.matrix-team-name strong{display:block;font:700 15px/1.38 var(--title);letter-spacing:.04em}
 .matrix-team-name small{display:block;font-size:12px;color:var(--night-sub);overflow-wrap:anywhere}
-.matrix-real-team>summary>b{font:700 19px/1 var(--num);white-space:nowrap}
 .matrix-real-team>summary>b small{font:12px var(--font-body);color:var(--night-sub)}
 .chart-selected :is(.matrix-team-order,.matrix-team-name strong){color:var(--night-blue)}
 .matrix-team-content{padding:7px 14px 12px}
@@ -216,134 +260,104 @@
 #personalPage .matrix-real-buffs span{color:var(--night-ink);padding:2px}
 .matrix-real-buffs img{width:22px;height:22px;object-fit:contain}
 .matrix-real-buffs:empty{display:none}
-@container record (min-width:840px){
-  #accountMatrixBody:has(.matrix-import-actions:not(:empty)) .matrix-real-stats{grid-column:1}
-  #personalPage #accountMatrixBody:has(.matrix-real-stats) .matrix-import-actions{grid-row:1}
-  #accountMatrixBody .matrix-real-meta{grid-column:1/-1}
+.matrix-party{display:flex;flex:none;width:84px;align-items:center}
+.matrix-party .resonator-face{
+  width:30px;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:50%;
+  background:var(--night-panel);border:1px solid color-mix(in srgb,var(--element) 48%,var(--night-sub))
 }
-@container record (min-width:950px){
-  .matrix-results:has(.matrix-lineup){grid-template-columns:minmax(0,1.75fr) minmax(337px,1fr)}
-  .matrix-results .matrix-score-card{padding-right:var(--gutter)}
-  .matrix-results .matrix-lineup{padding-left:var(--gutter);border-left:1px solid var(--line)}
-  .matrix-real-teams{overflow-y:auto;max-height:359px;overscroll-behavior:contain}
-  .matrix-score-chart{height:238px}
+.matrix-party .resonator-face+.resonator-face{margin-left:-4px}
+.matrix-party :is(img,.ph){display:grid;place-items:center;width:100%;height:100%;object-fit:contain}
+.matrix-chart-selection .matrix-party{width:auto}
+.matrix-chart-selection .resonator-face{width:39px}
+.matrix-chart-selection>div>span{color:var(--night-gold);font-size:11px}
+.matrix-real-stats em{font:500 .68em var(--num);color:var(--night-sub)}
+.matrix-real-team>summary,#personalPage #localLineup button{
+  display:flex;align-items:center;gap:clamp(8px,2.1cqw,21px);min-height:52px;padding:6px 10px;width:100%;
+  color:var(--night-ink);border-radius:0;text-align:left
 }
-@media(max-height:840px) and (min-width:1030px){
-  .matrix-score-chart{height:186px}
-  .matrix-real-teams{max-height:307px}
+#personalPage #localLineup button{
+  white-space:normal;background:none;border:0;border-bottom:1px solid var(--line);font-weight:400
 }
-@container record (max-width:949px){
-  .matrix-lineup{border-top:1px solid var(--line)}
-}
+#personalPage #localLineup button:is(:hover,:focus-visible){background:var(--account-surface)}
+#localLineup .matrix-team-chevron{transform:rotate(-45deg);margin-top:0}
+#localLineup:not(:empty){margin-top:32px;container:record / inline-size}
+.matrix-team-meter{width:15%;height:4px;background:linear-gradient(90deg,var(--night-blue) var(--share),var(--line) var(--share))}
+.chart-selected .matrix-team-meter{background:linear-gradient(90deg,var(--night-gold) var(--share),var(--line) var(--share))}
+.matrix-team-name{display:flex;align-items:baseline;gap:0 16px;flex-wrap:wrap}
+.matrix-real-team>summary>b,#localLineup button>b{min-width:74px;text-align:right;white-space:nowrap;font:700 18px/1 var(--num)}
+#localLineup button>b small{color:var(--night-sub);font:12px var(--font-body)}
+#personalTargets{margin-top:26px}
+#personalPage #personalTargets h3{font:700 18px/1.4 var(--title);letter-spacing:.04em}
+#personalTargets h3:before{content:"✦";color:var(--night-gold);font-size:.75em;margin-right:8px}
+.matrix-score-card{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;row-gap:8px}
+.matrix-score-order{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.matrix-chart-scroll,.matrix-chart-selection{grid-column:1/-1;min-width:0}
+.matrix-chart-selection>strong small{display:none}
+.matrix-teams-heading{margin-bottom:11px}
 @container record (max-width:680px){
-  #accountMatrixBody .matrix-real-meta{gap:2px 12px}
-  #personalPage .matrix-import-actions{margin-left:4px;gap:4px;max-width:119px}
-  #personalPage .matrix-import-button{font-size:12px;padding:0 10px}
-  #accountMatrixBody .matrix-real-stats{padding:12px 0 8px}
-  .matrix-real-stats>div+div{padding-left:2.2cqw}
-  .matrix-real-stats b{font-size:clamp(17px,4.9cqw,23px)}
-  .matrix-total-score b{font-size:clamp(20px,5.8cqw,29px)}
+  #personalPage .matrix-import-actions{gap:4px;justify-content:space-between;grid-column:1/-1;grid-row:3}
+  #personalPage .matrix-import-actions:not(:empty){margin-top:8px}
+  #accountMatrixBody .matrix-real-meta{grid-column:1/-1;gap:3px 10px}
+  #personalPage .matrix-import-button{font-size:12px;padding-inline:12px}
+  #accountMatrixBody .matrix-real-stats{padding-block:12px}
+  .matrix-real-stats>div+div{padding-left:3cqw}
+  .matrix-real-stats b{font-size:clamp(18px,5.4cqw,24px)}
+  .matrix-total-score b{font-size:clamp(22px,6.8cqw,30px)}
   .matrix-real-stats small,.matrix-real-meta span{font-size:12px}
   .matrix-results>section{padding:12px 0}
   .matrix-score-heading h3,.matrix-teams-heading h3{font-size:17px}
-  .matrix-score-chart{height:192px}
-  #personalPage .matrix-chart-selection{padding:7px 0 7px 10px;gap:5px 12px}
+  .matrix-score-chart{height:185px}
+  #personalPage .matrix-chart-selection{padding:7px 5px 7px 10px;gap:5px 10px}
   .matrix-chart-selection>strong{font-size:21px}
-  .matrix-chart-selection>strong small{display:none}
+  .matrix-chart-selection .resonator-face{width:30px}
   #personalPage #matrixChartTeam{font-size:12px}
+  .matrix-team-meter{display:none}
+  .matrix-team-name{display:block}
+  .matrix-team-name small,.matrix-selection-roles{font-size:11px}
+  .matrix-party{width:74px}
+  .matrix-party .resonator-face{width:27px}
 }
-@container record (max-width:480px){
-  #accountMatrixBody .matrix-real-meta{gap:1px 9px;font-size:11px}
-  #accountMatrixBody .matrix-real-meta span{font-size:inherit}
-  #personalPage .matrix-import-actions{flex-direction:column;align-items:flex-end}
-  #personalPage .matrix-import-restore{font-size:11px}
-  #personalPage .matrix-chart-selection{display:grid;grid-template-columns:1fr auto;gap:0 5px}
-  .matrix-chart-selection>div{grid-row:1/3}
-  .matrix-chart-selection>strong{justify-self:end;padding-right:6px}
-  #personalPage #matrixChartTeam{min-height:34px}
-  .matrix-real-team>summary{padding:7px 6px 7px 10px;gap:9px}
-  .matrix-team-order{font-size:19px}
-  .matrix-real-team>summary>b{font-size:17px}
-  .matrix-chart-stats{gap:4px 12px}
-  #accountMatrixBody .matrix-real-stats:has(>:nth-child(4)){grid-template-columns:1.4fr 1.1fr .98fr 1fr}
+@container record (max-width:510px){
+  .matrix-axis{font-size:10px}
+  .matrix-score-chart{height:166px}
+  .matrix-point-hit{r:15px}
+  .matrix-chart-stats{font-size:11px;gap:1px 9px}
+  .matrix-chart-stats b{margin:0;font-size:13px}
+  #personalPage .matrix-chart-selection{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px}
+  .matrix-chart-selection>div,.matrix-chart-selection>.matrix-party{grid-row:1/3}
+  .matrix-chart-selection>strong{justify-self:end}
+  #personalPage #matrixChartTeam{min-height:32px;padding:0}
+  .matrix-real-team>summary,#personalPage #localLineup button{padding:9px 4px;gap:8px}
+  .matrix-real-team>summary>b,#localLineup button>b{font-size:16px;min-width:0}
+  .matrix-team-order{font-size:15px}
+  .matrix-team-name small{font-size:11px}
+  #accountMatrixBody .matrix-real-stats:has(>:nth-child(4)){grid-template-columns:1.3fr .93fr 1.1fr 1.15fr}
 }
-@media(max-width:800px){
-  #personalPage{padding:12px 14px 16px}
-  #personalPage .personal-heading{gap:8px;padding-bottom:9px;margin-bottom:10px}
-  #personalTitle{font-size:21px;gap:6px;white-space:nowrap}
-  #activePlan{font-size:12px;gap:7px}
-  #activePlan span+span{padding-left:7px}
-  #personalPage .personal-game{
-    --portrait-size:clamp(233px,45vw,282px);--axis:81%;min-height:145px;
-    flex-direction:column;gap:9px;align-items:flex-start;padding:14px 17px
-  }
-  #personalPage .personal-game:before{inset-inline-start:36%;opacity:.75}
-  #personalPage .matrix-empty:after{display:none}
-  #personalAccountSummary{max-width:73%}
-  #personalName{font-size:22px;margin:4px 0}
-  #personalName small{font-size:13px}
-  .account-caption{font-size:10px}
-  .personal-game-stats{gap:10px}
-  .personal-game-stats span,#personalAccountSummary p{font-size:12px;gap:4px}
-  .personal-game-stats span+span{padding-left:10px}
-  .personal-game-stats b{font-size:19px}
-  #personalPage #personalKuro{font-size:12px;min-height:34px;padding:0 12px}
-  .personal-combat{--bar:52px;margin-top:4px}
-  #accountMatrixSection>summary{gap:8px}
-  #accountMatrixSection>summary h2{font-size:18px}
-  #accountMatrixSection>summary span{font-size:12px;padding-left:8px}
-  #accountMatrixSection>summary svg{width:17px;height:17px}
-  #personalPage #matrixRead{font-size:12px;min-height:34px;padding:0 10px}
-}
-@media(max-width:510px){
-  #personalPage .personal-game{--axis:82%;padding:13px 14px;gap:9px}
-  .personal-portrait{background-size:auto;mask-image:linear-gradient(90deg,transparent 42%,black 69%)}
-  #activePlan{font-size:11px}
-  #personalTitle{font-size:19px}
-  #personalTitle:before{width:8px;height:14px}
-  #personalName{font-size:20px}
-}
-@media(max-width:380px){
-  #personalPage{padding-inline:11px}
-  #personalPage .personal-game{--axis:84%;--portrait-size:211px;padding-left:12px}
-  #personalAccountSummary{max-width:77%}
-  #personalName{font-size:19px}
-  .personal-game-stats{gap:7px}
-  .personal-game-stats span+span{padding-left:7px}
-  .personal-game-stats span{font-size:11px}
-  #activePlan{flex-wrap:wrap;justify-content:flex-end;gap:4px}
-  #accountMatrixSection>summary{gap:6px}
-  #accountMatrixSection>summary h2{font-size:16px}
-  #accountMatrixSection>summary span{font-size:11px;padding-left:6px}
-  #personalPage #matrixRead{padding-inline:8px}
-}
-@media(max-width:345px){
-  #accountMatrixSection>summary svg,#personalTitle:before{display:none}
-  #activePlan span+span{display:none}
+@container record (max-width:345px){
+  .matrix-chart-selection>.matrix-party,.matrix-real-team>summary .matrix-party,#localLineup .matrix-party{display:none}
+  #personalPage .matrix-chart-selection{grid-template-columns:minmax(0,1fr) auto}
   .matrix-real-stats small,.matrix-real-meta span{font-size:11px}
   .matrix-real-stats b{font-size:16px}
   .matrix-total-score b{font-size:19px}
+  .matrix-chart-stats{gap:2px 5px}
 }
 @media(hover:hover){
   #personalPage button:not(:disabled):hover{filter:brightness(1.1);border-color:var(--night-gold)}
   #personalPage .matrix-point-hit:hover+.matrix-score-dot{stroke:var(--night-gold);fill:var(--night-gold)}
   #personalPage .matrix-real-team>summary:hover{background:linear-gradient(102deg,#a6c1ff12,transparent)}
   #personalPage .matrix-real-team>summary:hover .matrix-team-chevron{border-color:var(--night-gold)}
-  #accountMatrixSection>summary:hover h2{color:var(--night-gold)}
 }
 @media(prefers-reduced-motion:no-preference){
   #personalPage :is(button,summary,summary h2,.matrix-team-chevron,summary:after){transition:background-color .18s,border-color .18s,transform .2s,color .18s}
   #personalPage .matrix-sync[aria-busy=true]:before{animation:account-spin 1s linear infinite}
-  #personalPage .matrix-real-team[open] .matrix-team-content,#accountMatrixSection[open] #accountMatrixBody{animation:matrix-enter .2s ease-out}
+  #personalPage .matrix-real-team[open] .matrix-team-content{animation:matrix-enter .2s ease-out}
   @keyframes account-spin{to{rotate:360deg}}
-  #personalPage .personal-game:before{animation:personal-signal .75s ease-out}
-  #personalPage .personal-portrait:before{animation:personal-arrival .54s cubic-bezier(.2,.7,.3,1)}
+  #personalPage .profile-art{animation:personal-arrival .54s cubic-bezier(.2,.7,.3,1)}
   #personalPage .matrix-score-dot.selected{animation:personal-point .32s ease-out}
   #personalPage .matrix-score-dot{transition:stroke .16s,fill .16s}
   #personalPage .matrix-team-order{transition:transform .2s,color .2s}
   #personalPage :is(#personalKuro,#localPlanOpen):after{transition:translate .2s ease}
   @keyframes personal-arrival{from{opacity:.25;transform:translateX(13px)}}
-  @keyframes personal-signal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   @keyframes personal-point{from{r:3px}60%{r:7px}to{r:6px}}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -351,7 +365,7 @@
   #personalPage :is(#personalKuro,#localPlanOpen):hover:after{translate:3px 0}
 }
 
-/* 首次连接与暂无战绩：展示本期目标和已有草稿，不伪造实战记录。 */
+/* 本机编排与未同步时的当期目标共用 BOSS 路线。 */
 #personalLocal{margin-top:4px}
 .local-heading,#localPlanSummary,#localPlanSummary span{display:flex;align-items:center}
 .local-heading{justify-content:space-between;min-height:var(--bar,54px);background:var(--night-rule) bottom / 100% 1px no-repeat}

@@ -71,7 +71,6 @@ body[data-workspace=planner] :focus-visible{outline:2px solid #168c86;outline-of
 #colWaves .sec{background:none;border:0;margin:0;padding:0}
 #colWaves details.sec>summary{padding:12px 14px;margin:0;background:#f9fbfd;border:0;border-bottom:1px solid #dce4eb;box-shadow:none;color:#253951;border-radius:0;font-size:14px}
 #colWaves details.sec>summary:after{color:#50657c;background:#e7edf3}
-#colWaves .contrib{padding:10px 12px;background:#172439;margin:0}
 
 .layout .wl .combat-icon{width:32px;height:32px;object-fit:cover;object-position:75% center;border-radius:7px;background:#344660}
 .layout .wl .top .nm{font-size:15px;color:#1d3049}
@@ -87,7 +86,6 @@ body[data-workspace=planner] :focus-visible{outline:2px solid #168c86;outline-of
 .battle-empty{font-size:14px;color:#536379;padding:12px;margin:0;text-align:center}
 #colWaves .col-body>.hint{display:none}
 #colWaves .col-head{background:#fafbfd}
-#colWaves #hpOverview{padding-top:8px!important}
 #colWaves .rg-head{flex-wrap:wrap}
 #colWaves .rg-head .rg-meta{white-space:normal}
 @media(min-width:1200px){#colPool>.col-body{min-height:0}}

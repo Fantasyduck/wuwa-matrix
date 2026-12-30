@@ -1,0 +1,62 @@
+/* 按版位给图片设置实际尺寸，避免浅色阴影和缩放叠加使小屏立绘发虚。 */
+#characterPage .resonator-art[data-illustration]{
+  align-self:center;height:clamp(295px,26vw,355px);width:100%
+}
+#characterPage .resonator-art[data-illustration=feature]{
+  mask-image:radial-gradient(ellipse 76% 82% at center,black 55%,transparent 95%)
+}
+#characterPage .resonator-art:is([data-illustration=feature],[data-illustration=wide])::before,
+#characterPage .resonator-art[data-illustration]::after{display:none}
+html #characterPage .resonator-hero .resonator-art[data-illustration] img{
+  position:absolute;max-width:none;width:116%;height:116%;object-position:center;filter:none
+}
+html #characterPage .resonator-hero .resonator-art[data-illustration=full] img{
+  width:103%;height:103%;mask-image:linear-gradient(black 86%,transparent)
+}
+/* 横版海报取右侧角色区域，避开印刷标题。 */
+#characterPage .resonator-art[data-illustration=wide]{
+  mask-image:linear-gradient(90deg,black 65%,transparent)
+}
+html #characterPage .resonator-hero .resonator-art[data-illustration=wide] img{
+  width:158%;height:135%;top:-14%;left:-52%;object-fit:cover;object-position:right 43%
+}
+#characterPage .resonator-hero:has([data-illustration=wide]) .resonator-backdrop{
+  filter:blur(20px);opacity:.2
+}
+@media(max-width:899px){
+  #characterPage .resonator-art[data-illustration]{height:275px}
+}
+@media(max-width:660px){
+  #characterPage .resonator-art[data-illustration]{height:clamp(180px,54vw,250px)}
+  #characterPage .resonator-art:is([data-illustration=wide],[data-illustration=feature]){
+    mask-image:linear-gradient(black 78%,transparent)
+  }
+}
+
+/* 近景和竖图分别以各自的眼部位置为基准，避免横向放大长图时裁掉脸。 */
+#trainingLeaders .tr-official{
+  height:193%;left:50%;top:43%;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent);transform:translate(calc(-1 * var(--face-x)),calc(-1 * var(--face-y)))
+}
+#trainingLeaders .tr-official.tr-wide{height:174%}
+#trainingLeaders .tr-leader-art:has(.tr-wide){
+  mask-image:radial-gradient(ellipse 62% 63% at 50% 38%,black 29%,transparent 95%)
+}
+@container (max-width:205px){
+  #trainingLeaders .tr-official{height:156%;top:37%}
+  #trainingLeaders .tr-official.tr-wide{height:157%}
+}
+.tr-scenery{
+  position:absolute;inset:0 0 0 auto;width:60%;z-index:-1;overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent 3%,black 39% 79%,transparent)
+}
+.tr-scenery img{
+  position:absolute;top:44%;left:54%;width:109%;height:auto;max-width:none;
+  transform:translate(calc(-1 * var(--face-x)),calc(-1 * var(--face-y)));
+  mask-image:linear-gradient(90deg,transparent,black 12% 88%,transparent)
+}
+.tr-scenery.tr-wide img{width:168%;mask-image:linear-gradient(90deg,transparent 24%,black 44% 74%,transparent 90%)}
+@media(max-width:600px){
+  .tr-scenery{width:64%;mask-image:linear-gradient(90deg,transparent 5%,black 42% 83%,transparent)}
+  .tr-scenery img{width:132%;top:42%;left:56%}
+  .tr-scenery.tr-wide img{width:211%}
+}

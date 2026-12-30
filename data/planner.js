@@ -39,7 +39,8 @@
     const section=$('#reportTeam');
     section.hidden=!record;
     if(!record)return;
-    section.querySelector('summary').textContent=team.name+' · 得分明细';
+    section.querySelector('summary').innerHTML=`<strong>${esc(team.name)}</strong><span>得分明细</span>
+      <b>${fmt(record.score)} <small>分</small></b>`;
     const hit=state.waves.filter(w=>record.perWave[w.id]>1e-6);
     $('#reportBreakdown').innerHTML=teamPreviewHTML(team,record,hit,false,true);
   }

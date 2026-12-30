@@ -34,10 +34,11 @@ window.trainingOverview=(()=>{
   const byId=id=>document.getElementById(id);
   const sync=byId("trainingSync"),panel=byId("trainingPanel"),toggle=byId("trainingToggle");
   const list=byId("trainingList"),query=byId("trainingQuery"),more=byId("trainingMore");
-  const message=byId("trainingMessage");
+  const message=byId("trainingMessage"),stats=byId("trainingStats"),leaders=byId("trainingLeaders");
   const pageSize=8, skillNames=["普攻","技能","回路","解放","变奏"];
   let filter="all",expanded=false,session=-1,batch=null,notice="",lastFailed=[];
   let rows=[],remaining=[],autoSession=-1;
+  let leaderHTML="",fromLeader=false;
   const canRead=()=>Boolean(KURO_CRED.token && KURO.user && !matrixLoginExpired());
   const waiting=r=>!r.detail?.skills;
   function weapons(detail){
@@ -85,11 +86,60 @@ window.trainingOverview=(()=>{
       <strong>${score.grade}</strong><b>${score.total.toFixed(2)}</b>
     </span>`;
   }
+  function leaderButton(row){
+    const {c,detail,place,score}=row;
+    const weapon=ROLE_WEAPONS[detail.weapon?.id]?.name||detail.weapon?.name||"武器未提供";
+    const chain=detail.chain==null?"— 链":detail.chain+" 链";
+    const label=characterLabel(c);
+    const title=`第 ${place} 名 · ${label} · ${c.element} · ${weapon} · ${chain} · ${score.grade} ${score.total.toFixed(2)} 分`;
+    const picture=window.RESONATOR_ART?.[c.id];
+    const art=picture?.portrait?`<img alt="" class="portrait tr-official${picture.wide?' tr-wide':''}" data-member="${c.id}"
+        style="--face-x:${picture.eye[0]}%;--face-y:${picture.eye[1]}%" src="${esc(picture.portrait)}">`:
+      window.haloStudio?.stagePortrait?.(c)||`<img class="portrait" src="${esc(charIcon(c))}" alt="">`;
+    return `<button type="button" class="tr-leader" data-tr-leader="${c.id}" aria-haspopup="dialog" title="${esc(title)}" aria-label="${esc(title)}">
+      <span class="tr-leader-art">${art}</span>
+      <span class="tr-leader-place">${place}</span>${elementIcon(c.element)}
+      <span class="tr-leader-caption">
+        <span class="tr-leader-name"><b>${esc(c.name)}</b><small><span>${esc(weapon)}</span>${chain}</small></span>
+        ${scoreBadge(row)}
+      </span>
+    </button>`;
+  }
+  function renderLeaders(){
+    const top=rows.filter(row=>row.place).slice(0,3);
+    leaders.hidden=!top.length;
+    const title=top.length===3?"声骸评分前三":"声骸评分";
+    byId("trainingTitle").textContent=top.length?title:"练度总览";
+    const html=top.length?`<div class="tr-podium">${top.map(leaderButton).join("")}</div>`:"";
+    if(html===leaderHTML)return;
+    const focused=document.activeElement?.dataset?.trLeader;
+    leaders.setAttribute("aria-label",title);
+    leaders.innerHTML=leaderHTML=html;
+    if(focused)returnFocus(focused,true);
+  }
+  // 直达个人中心时，编排立绘的取景函数在导航脚本之后才初始化。
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderLeaders,{once:true});
+  leaders.addEventListener("error",({target:img})=>{
+    if(!img.matches("img.portrait"))return;
+    if(img.dataset.member){
+      const c=CH_INDEX[img.dataset.member];
+      if(c&&window.haloStudio?.stagePortrait){img.outerHTML=window.haloStudio.stagePortrait(c);return;}
+      if(c)img.dataset.fallback=charIcon(c);
+      delete img.dataset.member;
+      img.classList.remove("tr-official","tr-wide");
+    }
+    if(img.dataset.fallback){
+      img.classList.remove("stage-art");
+      img.removeAttribute("style");
+      img.src=img.dataset.fallback;
+      delete img.dataset.fallback;
+    }else if(!resourceImageError(img))img.hidden=true;
+  },true);
   function rowHTML(row){
     const {c,detail}=row,label=characterLabel(c);
     const lv=detail?.level,chain=detail?.chain;
     return `<button type="button" class="tr-row" data-tr-id="${c.id}" aria-haspopup="dialog" style="--tone:${EL_COLOR[c.element]||EL_COLOR.零}">
-      <span class="tr-role">${resonatorFace(c,label)}
+      <span class="tr-role"><span class="tr-place">${row.place||""}</span>${resonatorFace(c,label)}
         <span><b>${elementIcon(c.element)}${esc(label)}</b>
         <small>${detail?`${lv?"Lv."+lv:"等级 —"}<i>·</i>${chain==null?"— 链":chain+" 链"}`:esc(c.weapon)}</small></span>
       </span>
@@ -128,21 +178,27 @@ window.trainingOverview=(()=>{
   function render(){
     if(session!==ROLE_SESSION){
       session=ROLE_SESSION;filter="all";expanded=false;notice="";lastFailed=[];remaining=[];batch=null;
-      query.value="";list.textContent="";byId("trainingStats").textContent="";
+      query.value="";list.textContent="";
     }
     const model=trainingRoster();
     rows=model.rows;
+    // 只在完整账号列表中计算名次，筛选、搜索和分页不重排名次。
+    let place=0;
+    for(const row of rows){
+      if(row.score?.ready && Number.isFinite(row.score.total))row.place=String(++place).padStart(2,"0");
+    }
     byId("trainingCount").textContent=rows.length?`已读取 ${model.read} / ${rows.length}`:"";
     byId("trainingContent").hidden=!rows.length;
     updateStatus();
-    if(!rows.length || panel.hidden)return;
-    byId("trainingStats").innerHTML=model.stats.map(item=>{
+    stats.hidden=!rows.length;
+    stats.innerHTML=rows.length?model.stats.map(item=>{
       const pending=item.unknown>0;
       const hint=pending?`还有 ${item.unknown} 位待核对，当前仅统计已知角色`:item.label;
       const progress=item.total?item.count*100/item.total:0;
       return `<span title="${hint}"><b style="--tr-progress:${progress}%">${pending&&item.unknown===item.total?"—":item.count}<small> / ${item.total}</small></b>${item.label}${pending?`<sup aria-label="${hint}">*</sup>`:""}</span>`;
-    }).join("");
-    showRows();
+    }).join(""):"";
+    renderLeaders();
+    if(rows.length && !panel.hidden)showRows();
   }
   function expand(open){
     toggle.setAttribute("aria-expanded",String(open));panel.hidden=!open;
@@ -204,21 +260,35 @@ window.trainingOverview=(()=>{
       }
     }
   }
-  function returnFocus(cid){
-    (list.querySelector('[data-tr-id="'+cid+'"]')||toggle).focus({preventScroll:true});
+  function returnFocus(cid,leader=fromLeader){
+    const top=leader && leaders.querySelector('[data-tr-leader="'+cid+'"]');
+    (top||list.querySelector('[data-tr-id="'+cid+'"]')||toggle).focus({preventScroll:true});
   }
+  byId("roleDialogBody").addEventListener("error",({target:img})=>{
+    if(!img.matches(".tr-scenery img"))return;
+    const fallback=document.createElement("img");
+    fallback.className="tr-art";
+    fallback.alt="";
+    fallback.onerror=()=>{fallback.hidden=true;};
+    fallback.src=img.dataset.fallback;
+    img.parentElement.replaceWith(fallback);
+  },true);
   function showDetail(view){
     const c=CH_INDEX[view.cid];
     if(view.session!==ROLE_SESSION || !c || !KURO.user || !kuroOwnsCharacter(c)){closeRoleDialog();return;}
     const d=ROLE_CACHE.account===roleAccountKey()?ROLE_CACHE.roles[c.id]:null;
     const busy=ROLE_PENDING.has(c.id),err=ROLE_ERRORS.get(c.id);
     const art=CHARACTER_DETAILS[c.id]?.art||charIcon(c);
+    const picture=window.RESONATOR_ART?.[c.id];
+    const banner=picture?.vertical?`<div class="tr-scenery${picture.wide?' tr-wide':''}" style="--face-x:${picture.focus[0]*100}%;--face-y:${picture.focus[1]*100}%">
+       <img src="${esc(picture.vertical)}" alt="" data-fallback="${esc(art)}">
+      </div>`:`<img class="tr-art" src="${esc(art)}" alt="" onerror="this.hidden=true">`;
     const box=byId("roleDialogBody");
     const focused=box.contains(document.activeElement)?document.activeElement.id:"";
     byId("roleDlg").hidden=false;
     box.innerHTML=`<div class="tr-detail">
       <div class="tr-cover" style="--tone:${EL_COLOR[c.element]||EL_COLOR.零}">
-        <img class="tr-art" src="${esc(art)}" alt="" onerror="this.hidden=true">
+        ${banner}
         <div class="tr-caption"><span class="role-eyebrow">RESONATOR / 练度档案</span>
           <h2 id="roleDialogTitle">${esc(characterLabel(c))}</h2>
           <div class="tr-meta">${elementIcon(c.element)} ${esc(c.element)}　Lv.${d?.level??"—"}　${d?.chain??"—"} 链</div>
@@ -266,9 +336,11 @@ window.trainingOverview=(()=>{
     expanded=!expanded;showRows();
     if(!expanded)toggle.scrollIntoView({block:"start"});
   };
-  list.onclick=e=>{
-    const target=e.target.closest("[data-tr-id]");if(!target)return;
-    const row=rows.find(r=>r.c.id===target.dataset.trId);if(!row)return;
+  list.onclick=leaders.onclick=e=>{
+    const target=e.target.closest("[data-tr-id],[data-tr-leader]");if(!target)return;
+    const cid=target.dataset.trLeader||target.dataset.trId;
+    const row=rows.find(r=>r.c.id===cid);if(!row)return;
+    fromLeader=!!target.dataset.trLeader;
     roleEnsureAccount();
     const view=ROLE_DIALOG={training:true,cid:row.c.id,session:ROLE_SESSION};
     showDetail(view);byId("roleDialogBody").scrollTop=0;byId("roleClose")?.focus({preventScroll:true});

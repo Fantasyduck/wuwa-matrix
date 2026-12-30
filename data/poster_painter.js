@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const WIDTH = 1080, HEADER = 421, FOOTER = 86;
+  const PORTRAIT_W = 104, PORTRAIT_H = 134;
   const song = '"Songti SC","STSong","SimSun","Source Han Serif SC",serif';
   const ui = '"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif';
   const din = 'Bahnschrift,"DIN Alternate",Arial,sans-serif';
@@ -41,6 +42,23 @@
     const waveSpace = rich && waves.length ? 108 + columnRows * 53 : 0;
     const height = HEADER + 78 + teamSpace + roundSpace + waveSpace + FOOTER;
     return { rich, rows, rounds, waves, teamSpace, roundHeight, columnRows, height };
+  }
+
+  // 只缓存导出所需的 2× 局部。把眼睛放在上半部，给发饰和肩部留出空间。
+  function cropPortrait(img, [fx, fy]) {
+    const canvas = document.createElement('canvas');
+    canvas.width = PORTRAIT_W * 2;
+    canvas.height = PORTRAIT_H * 2;
+    const g = canvas.getContext('2d');
+    const w = img.naturalWidth, h = img.naturalHeight;
+    const ratio = PORTRAIT_W / PORTRAIT_H;
+    const sw = Math.min(w, h*ratio, Math.max(canvas.width, w*.38));
+    const sh = sw/ratio;
+    const sx = Math.max(0, Math.min(w-sw, fx*w - sw*.5));
+    const sy = Math.max(0, Math.min(h-sh, fy*h - sh*.39));
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    return canvas;
   }
 
   function paintMatrixPoster(canvas, info, art = {}, options = {}) {
@@ -250,20 +268,43 @@
       word(t.dps+' w/s', 1012, mid+22, 23, blue, 600, 'right', 205, din);
     }
 
+    function memberPortrait(m, x, y) {
+      const portrait = art['v' + m.id];
+      if (!portrait) {
+        face(m, x+47, y+62, 42);
+        return;
+      }
+      const right = x + PORTRAIT_W, bottom = y + PORTRAIT_H;
+      const color = elementColors[m.el] || gold;
+      g.save();
+      path([x,y+12,x+12,y,right,y,right,bottom-12,right-12,bottom,x,bottom], '#182133', 1, true);
+      g.clip();
+      g.drawImage(portrait, x, y, PORTRAIT_W, PORTRAIT_H);
+      box(x, bottom-50, PORTRAIT_W, 50, paint(0, bottom-50, 0, bottom,
+        [[0,'#141c3000'], [1,'#141c30da']]));
+      box(x, bottom-2, PORTRAIT_W, 2, color);
+      g.restore();
+      if (hasValue(m.chain)) {
+        disk(right-16, bottom-15, 14, '#182035', color, 1.8);
+        digit(m.chain, right-16, bottom-15, 18, milk, 'center', 23);
+      }
+    }
+
     function memberDetails(m, left, y) {
       if (!m) {
         word('空位', left+146, y+149, 23, soft, 500, 'center');
         return;
       }
-      face(m, left+46, y+136, 42);
-      word(m.name, left+110, y+111, 23, ink, 600, 'left', 176);
-      const equipped = image(m.icon, left+105, y+131, 36, 36);
+      memberPortrait(m, left, y+84);
+      const textX = left+116, top = y + (m.rating ? 102 : 118);
+      word(m.name, textX, top, 23, ink, 600, 'left', 178);
+      const equipped = image(m.icon, textX-3, top+16, 34, 34);
       const weapon = (m.weapon || '未选择武器') + (hasValue(m.refine) ? ' · '+m.refine+'阶' : '');
-      word(weapon, left+(equipped ? 143 : 110), y+150, 19, muted, 500, 'left', equipped ? 154 : 181);
-      word('声骸 '+(m.echoes || '未读取'), left+6, y+201, 19, muted, 500, 'left', 115);
+      word(weapon, textX+(equipped ? 34 : 0), top+33, 19, muted, 500, 'left', equipped ? 147 : 181);
+      word('声骸 '+(m.echoes || '未读取'), textX, top+66, 19, muted, 500, 'left', 181);
       if (m.rating) {
         const label = /^(通用|评分)/.test(m.rating) ? m.rating : '评分 '+m.rating;
-        word(label, left+286, y+201, 19, blue, 600, 'right', 152);
+        word(label, textX, top+98, 19, blue, 600, 'left', 181);
       }
     }
 
@@ -412,5 +453,6 @@
   }
 
   paintMatrixPoster.height = (info, kind) => measure(info, kind).height;
+  paintMatrixPoster.cropPortrait = cropPortrait;
   window.paintMatrixPoster = paintMatrixPoster;
 })();

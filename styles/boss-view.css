@@ -25,29 +25,52 @@ body:has(#bossDlg:not([hidden])){overflow:hidden}
 #bossDialogBody{flex:auto;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#899fc059 transparent}
 #bossDialogBody:focus-visible{outline:1px solid var(--night-blue);outline-offset:-2px}
 .boss-cover{
-  position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(174px,34vw,215px);overflow:hidden;
-  background:radial-gradient(ellipse at 72% 53%,#93a8d948,transparent 50%),linear-gradient(111deg,#1a2032,#2f3a55);
+  position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(178px,34vw,226px);overflow:hidden;
+  background:radial-gradient(ellipse at 71% 55%,color-mix(in srgb,var(--boss-tone) 27%,transparent),transparent 53%),linear-gradient(114deg,#141c31,#293956)
 }
-.boss-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.33;z-index:-3;filter:blur(3px)}
+.boss-scene{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;
+  z-index:-5;filter:blur(4px);opacity:.23;mask-image:linear-gradient(100deg,transparent,#000 53%,transparent 98%)
+}
 .boss-cover:before,.boss-cover:after{content:"";position:absolute;pointer-events:none;inset:0}
 .boss-cover:before{
-  z-index:-2;background:linear-gradient(105deg,#151c30eb,#202a43aa 35%,transparent 72%),
-    repeating-linear-gradient(115deg,transparent 0 56px,#d5e5ff0a 56px 57px)
+  z-index:-4;
+  background:linear-gradient(102deg,#11182de0,#1b253fad 28%,transparent 66%),
+    radial-gradient(#d6edff40 .72px,transparent .95px) center/21px 21px,
+    repeating-linear-gradient(115deg,transparent 0 56px,#d5e5ff0b 56px 57px)
 }
-.boss-cover:after{background:var(--night-rule) bottom/100% 1px no-repeat,linear-gradient(0deg,#1015297a,transparent 19%)}
+.boss-cover:after{background:var(--night-rule) bottom/100% 1px no-repeat,linear-gradient(0deg,#10152991,transparent 19%)}
+.boss-signal{
+  position:absolute;inset:24% 0 0;width:100%;height:69%;pointer-events:none;z-index:-3;
+  color:color-mix(in srgb,var(--boss-tone) 35%,var(--night-ink));stroke-width:.85;opacity:.59;
+  mask-image:linear-gradient(90deg,transparent 24%,black 47%,transparent 78%,black)
+}
 #bossDlg .boss-large-art{
-  position:absolute;z-index:-1;inset:0 -4% 0 37%;display:grid;place-items:center;min-height:0;height:auto;padding:0;
-  background:radial-gradient(ellipse closest-side at 52% 53%,color-mix(in srgb,var(--boss-tone) 19%,transparent),transparent);
-  mask-image:linear-gradient(90deg,transparent,black 22%)
+  position:absolute;z-index:-1;inset:0 -5% 0 38%;display:grid;place-items:center;min-height:0;height:auto;padding:0;
+  background:radial-gradient(ellipse closest-side at 46% 51%,color-mix(in srgb,var(--boss-tone) 22%,transparent),transparent);
+  mask-image:linear-gradient(90deg,transparent,black 21%)
+}
+#bossDlg .boss-large-art:before,#bossDlg .boss-large-art:after{
+  content:"";position:absolute;top:-8%;height:129%;aspect-ratio:1;border-radius:50%;left:48%;translate:-50% 0
 }
 #bossDlg .boss-large-art:before{
-  content:"";position:absolute;top:7%;height:108%;aspect-ratio:1;border-radius:50%;
-  border:1px solid #efc88859;outline:1px dashed #efc88833;outline-offset:6px
+  border:1px solid #efc88870;outline:1px solid #dbedff27;outline-offset:12px;
+  box-shadow:0 0 38px #a3bde71a,inset 0 0 38px #96cdfe1c
+}
+#bossDlg .boss-large-art:after{
+  z-index:-1;background:repeating-conic-gradient(var(--night-gold) 0 .37deg, transparent .4deg 4deg);
+  opacity:.56;mask:radial-gradient(closest-side,transparent 95%,black 95.5% 98%,transparent 98.5%)
 }
 #bossDlg .boss-large-art img{
-  position:absolute;width:100%;height:147%;max-height:none;object-fit:contain;top:-9%;filter:drop-shadow(0 10px 13px #0406127a);
-  mask-image:linear-gradient(to top,transparent 25%,black 44%)
+  position:absolute;width:auto;max-width:none;height:var(--zoom,172%);max-height:none;object-fit:contain;
+  left:var(--focus,48%);top:var(--rise,-11%);transform:translateX(-50%);filter:drop-shadow(0 8px 13px #0406127a)
 }
+/* 图鉴原图的头部和翼展留白不同，按素材取景，轮换期次后仍然有效。 */
+#bossDlg .boss-large-art img[src$="/T_LevelModeBoss21.webp"]{--zoom:186%;--rise:-9%;--focus:51%}
+#bossDlg .boss-large-art img[src$="/T_LevelModeBoss22.webp"]{--zoom:174%;--rise:-6%;--focus:56%}
+#bossDlg .boss-large-art img[src$="/T_LevelModeBoss20.webp"]{--zoom:158%;--rise:-14%}
+#bossDlg .boss-large-art img[src$="/T_LevelModeBoss2.webp"]{--zoom:148%;--rise:-8%}
+#bossDlg .boss-large-art img[src$="/T_LevelModeBoss1.webp"]{--zoom:141%;--rise:-9%;--focus:45%}
 .boss-info{position:relative;z-index:1;width:58%;padding:18px 0 18px var(--pad);text-shadow:0 1px 7px #101322bf}
 .boss-eyebrow{display:flex;align-items:center;gap:10px;font:600 14px/1.4 var(--night-num);color:var(--night-gold);letter-spacing:.09em}
 .boss-eyebrow i{width:5px;height:5px;background:currentColor;transform:rotate(45deg)}
@@ -69,17 +92,16 @@ body:has(#bossDlg:not([hidden])){overflow:hidden}
 .boss-figures>div:last-child p b{color:var(--night-gold)}
 .boss-figures p span{font-size:clamp(13px,3vw,17px)}
 .boss-damage-track{
-  display:flex;overflow:hidden;margin:9px 0;height:7px;transform:skewX(-24deg);transform-origin:left;
+  display:flex;overflow:hidden;margin:10px 0 4px;height:7px;transform:skewX(-24deg);transform-origin:left;
   background:repeating-linear-gradient(110deg,#e1e9ff14 0 1px,transparent 1px 6px),#343d54
 }
 .boss-damage-track i{display:block;box-shadow:inset -1px 0 #10162685}
-.boss-data-line{gap:3px 15px;flex-wrap:wrap;font-size:12px;color:var(--night-sub)}
+.boss-data-line{margin-top:9px;gap:3px 15px;flex-wrap:wrap;font-size:12px;color:var(--night-sub)}
 .boss-data-line span{gap:5px;overflow-wrap:anywhere}
 .boss-data-line .boss-share:before{content:"";width:7px;height:7px;background:var(--share-color);border-radius:50%}
 .boss-data-line b{font:600 13px var(--night-num);color:var(--night-ink)}
 .boss-extra{color:var(--night-gold)}
-.boss-data-line small{margin-left:auto;font-size:12px;color:#a4b0ca}
-#bossDlg .boss-handbook{padding:15px var(--pad) 0;min-width:0}
+#bossDlg .boss-handbook{padding:15px var(--pad) 19px;min-width:0}
 #bossDlg .boss-handbook h3,#bossAtlasTitle{display:flex;align-items:center;gap:9px;margin:0}
 #bossDlg .boss-handbook h3{font:700 19px/1.5 var(--night-serif)}
 #bossDlg .boss-handbook h3:before,#bossAtlasTitle:before{
@@ -105,14 +127,14 @@ body:has(#bossDlg:not([hidden])){overflow:hidden}
 }
 :is(#bossDlg,#bossAtlas) .boss-handbook .boss-recommendation h4{margin:0;font:600 13px/1.4 var(--font-body);color:var(--night-sub)}
 :is(#bossDlg,#bossAtlas) .boss-handbook .boss-recommendation p{font-weight:600;color:var(--night-mint)}
-.boss-edition{padding:12px var(--pad) 16px;color:#9faeca;font-size:12px;letter-spacing:.03em}
 @media(max-width:540px){
   #bossDlg{--pad:16px}
   #bossDlg #bossDialogClose{right:7px;top:7px;width:33px;height:33px;min-height:33px;min-width:33px}
-  #bossDlg .boss-large-art{left:35%;right:-12%}
-  #bossDlg .boss-large-art img{top:-5%;height:134%}
-  #bossDlg .boss-large-art:before{top:12%;height:98%}
-  .boss-info p,.boss-metric,.boss-data-line small{font-size:12px}
+  #bossDlg .boss-large-art{left:34%;right:-12%;mask-image:linear-gradient(90deg,transparent 6%,black 34%)}
+  #bossDlg .boss-large-art img{height:calc(var(--zoom,164%)*.89);top:calc(var(--rise,-10%) + 4%)}
+  #bossDlg .boss-large-art:before,#bossDlg .boss-large-art:after{top:1%;height:107%}
+  #bossDlg .boss-large-art img[src$="/T_LevelModeBoss21.webp"]{--focus:47%}
+  .boss-info p,.boss-metric{font-size:12px}
   .boss-eyebrow{font-size:13px}
   .boss-elements{font-size:13px;margin-top:10px}
   .boss-combat{padding-block:11px}
@@ -120,7 +142,6 @@ body:has(#bossDlg:not([hidden])){overflow:hidden}
   #bossDlg .boss-handbook h3{font-size:17px}
   #bossDlg .boss-feature-group .boss-feature-card h5{font-size:14px}
   :is(#bossDlg,#bossAtlas) .boss-handbook p{font-size:13px;line-height:1.7}
-  .boss-edition{padding-block:10px}
 }
 @media(max-width:365px){
   #bossDlg{--pad:12px}

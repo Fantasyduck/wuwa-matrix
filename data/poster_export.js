@@ -17,6 +17,53 @@
   let snapshot = null;
   let lastZoomTrigger = zoom;
 
+  // 直接打开 index.html 时，浏览器不允许导出绘制了其他 file: 文件的画布。
+  // 共用一次脚本加载，常规网站访问只取实际出场角色的图片。
+  let offlineArt;
+  window.loadVerticalArt = async id => {
+    const art=window.RESONATOR_ART?.[id];
+    if(!art?.vertical)return '';
+    if(location.protocol!=='file:')return art.vertical;
+    if(!window.POSTER_VERTICAL){
+      offlineArt ??= new Promise(resolve=>{
+        const script=document.createElement('script');
+        script.src='data/poster_vertical.js';
+        script.onload=script.onerror=()=>{script.remove();resolve();};
+        document.head.append(script);
+      });
+      await offlineArt;
+    }
+    return window.POSTER_VERTICAL?.[window.ROVER_ART_IDS?.[id]||id]||'';
+  };
+
+  // 仅完整版需要大图。限制同时解码的数量，队伍中重复出现的角色共用取景结果。
+  async function loadPortraits(rows, images, signal) {
+    if (!window.loadVerticalArt) return;
+    const ids = new Set(rows.flatMap(row => row.members.filter(Boolean).map(m => m.id)));
+    const queue = ids.values();
+    async function worker() {
+      for (const id of queue) {
+        if (signal.aborted) return;
+        const focus = window.RESONATOR_ART?.[id]?.focus;
+        if (!Array.isArray(focus) || focus.length !== 2 ||
+            !focus.every(n => Number.isFinite(n) && n >= 0 && n <= 1)) continue;
+        try {
+          const src = await window.loadVerticalArt(id);
+          // file: 下跨文件图片会污染画布，只接受本地加载器提供的内嵌图。
+          if (!src || signal.aborted || (location.protocol === 'file:' && !src.startsWith('data:image/'))) continue;
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.src = src;
+          await img.decode();
+          if (!signal.aborted) images['v' + id] = paintMatrixPoster.cropPortrait(img, focus);
+        } catch {
+          // 单张图未收录、加载或解码失败时，由绘制层回退到已有头像。
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(3, ids.size) }, worker));
+  }
+
   function getSnapshot() {
     const sim = simOf();
     const period = state.period || {};
@@ -41,7 +88,7 @@
       const echoes = detail.echoes || [];
       const score = echoes.length ? echoScoreRole(m, detail) : null;
       return {
-        ...profile(m), chain, icon, weapon:weapon.name || '未选择武器',
+        ...profile(m), id:m.id, chain, icon, weapon:weapon.name || '未选择武器',
         refine:refinement, echoes:echoes.length ? echoes.map(e => e.cost ?? '?').join('') : detail.id && detail.echoesAvailable!==false ? '未装备' : '未读取',
         rating:score?.ready ? (score.profile.generic ? '通用 ' : '') + score.total.toFixed(2) + ' ' + score.grade : ''
       };
@@ -94,7 +141,17 @@
         // 缺失单个资源时允许正常导出剩余内容。
       }
     }));
-    return { info, images, ready };
+    const controller = new AbortController();
+    let portraits;
+    return {
+      info, images,
+      readyFor(kind) {
+        if (kind !== 'all') return ready;
+        portraits ??= loadPortraits(rows, images, controller.signal);
+        return Promise.all([ready, portraits]);
+      },
+      cancel() { controller.abort(); }
+    };
   }
 
   function draw(snapshot, kind, scale) {
@@ -105,7 +162,7 @@
   // 保留工具脚本使用的独立导出入口，交互预览只编码一次 Blob。
   window.buildPoster = async (options = {}) => {
     const data = getSnapshot();
-    await data.ready;
+    await data.readyFor(options.kind);
     const canvas = draw(data, options.kind || 'short', options.scale === 1 ? 1 : 2);
     return { canvas, url:canvas.toDataURL('image/png'), fellBack:false };
   };
@@ -149,11 +206,11 @@
     status.textContent = '正在生成长图…';
     try {
       if (!snapshot) snapshot = getSnapshot();
-      const { info, ready } = snapshot;
+      const { info } = snapshot;
       document.getElementById('posterPeriod').textContent = info.theme || info.title || info.mode;
       document.getElementById('posterTeamCount').textContent = info.rows.length + ' 支队伍';
       document.getElementById('posterWaveCount').textContent = info.rounds.reduce((n,g) => n + g.waves.length, 0) + ' 波';
-      await ready;
+      await snapshot.readyFor(kind);
       if (version !== poster.version) return;
       const canvas = draw(snapshot, kind, scale);
       const { width, height } = canvas;
@@ -206,6 +263,7 @@
     } else {
       ++poster.version;
       poster.busy = false;
+      snapshot?.cancel();
       snapshot = null;
       dialog.close();
       dialog.hidden = true;

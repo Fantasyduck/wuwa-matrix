@@ -35,19 +35,17 @@ html[data-theme=light] #libraryPage #librarySearch{
 }
 html[data-theme=light] #libraryPage #librarySearch:focus{background-color:var(--night-panel)}
 html[data-theme=light] #libraryPage .archive-filter-chips button{
-  color:var(--night-sub);box-shadow:inset 0 -1px var(--night-line)
+  color:var(--night-sub)
 }
 html[data-theme=light] #libraryPage:has([data-library-kind=weapon][aria-pressed=true]) [data-archive-filter] i{
   background-color:var(--archive-glass)
 }
-html[data-theme=light] #libraryPage :is(#libraryFilter,#libraryRarity) button[aria-pressed=true],
+html[data-theme=light] #libraryPage .archive-filter-chips button[aria-pressed=true]{
+  color:var(--night-mint);--selection:color-mix(in srgb,var(--night-mint) 12%,transparent)
+}
 html[data-theme=light] #characterPage :is(.resonator-section-heading,.chain-steps) button[aria-pressed=true],
 html[data-theme=light] #libraryDialog button[aria-pressed=true]{
   color:var(--night-mint);background:var(--archive-active);box-shadow:inset 0 -2px var(--night-mint)
-}
-html[data-theme=light] #libraryPage #libraryFilter button[aria-pressed=true]:has(.element-icon){
-  color:var(--night-ink);box-shadow:inset 0 -2px color-mix(in srgb,var(--filter-color) 75%,var(--night-ink));
-  background:linear-gradient(transparent,color-mix(in srgb,var(--filter-color) 15%,transparent))
 }
 html[data-theme=light] #libraryPage #libraryReset:disabled{color:#536a79}
 html[data-theme=light] #libraryPage #libraryFilter .resist-symbol,

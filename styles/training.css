@@ -1,6 +1,6 @@
 /* 个人中心 · 练度档案 */
 #training {
-  margin-block:12px 18px;
+  margin:0 0 18px;container:training-pane / inline-size;
   --tr-grid:minmax(170px,1fr) minmax(116px,.65fr) minmax(188px,1.35fr) minmax(150px,1fr) 14px;
 }
 .tr-head,.tr-tools,.tr-read {display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -20,16 +20,15 @@
   border-width:1px 1px 0 0;transform:rotate(135deg);transition:transform .18s ease
 }
 #trainingToggle[aria-expanded=true]:after {transform:rotate(-45deg)}
-#personalPage #trainingSync {order:1;background:var(--night-blue);color:#101b31;border-color:transparent}
-#personalPage #trainingSync:enabled:hover {background:#c9daff}
+#personalPage #trainingSync {order:1;border:0;padding:0;gap:8px}
+#personalPage #trainingSync:enabled:hover {color:var(--night-gold)}
 #trainingMessage,.tr-blank {padding:12px 0;font-size:13px;color:var(--night-sub)}
 #trainingMessage.is-error {color:#ffb4b4}
 /* 练度进度只计入已确认的角色，零进度时隐藏端点。 */
 #trainingStats {
   --tr-meter:#89e0ed;--tr-track:#c2dbff40;
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5%;
-  padding:16px clamp(12px,3.6vw,36px) 20px;
-  background:linear-gradient(100deg,#243249de,#202e43b8 54%,#1c2a3fd9)
+  padding:15px 0 17px
 }
 #trainingStats>span {
   display:flex;align-items:flex-start;flex-wrap:wrap;position:relative;text-align:left;
@@ -38,7 +37,7 @@
 #trainingStats sup {margin-left:2px;color:var(--night-gold)}
 #trainingStats b {
   flex:0 0 100%;order:1;position:relative;padding:3px 0 9px;white-space:nowrap;letter-spacing:0;
-  color:var(--night-ink);font:700 clamp(24px,2.2vw,32px)/1.25 Georgia,serif;
+  color:var(--night-ink);font:700 clamp(23px,2.2vw,28px)/1.25 var(--num);
   background:linear-gradient(90deg,var(--tr-meter) var(--tr-progress),var(--tr-track) var(--tr-progress)) left bottom 2px/100% 2.5px no-repeat
 }
 #trainingStats b:after {
@@ -220,7 +219,7 @@
   #roleDlg .tr-detail .echo-total b {font-size:24px}
 }
 @media(max-width:600px) {
-  #trainingStats {gap:3%;padding:14px 2.5% 16px}
+  #trainingStats {gap:3%;padding:14px 0 16px}
   #trainingStats>span {font-size:12px}
   #trainingStats b {font-size:clamp(18px,5.1vw,22px)}
   #trainingStats small {font-size:12px}
@@ -229,8 +228,8 @@
   #personalPage #trainingToggle {gap:6px;font-size:17px}
   #trainingToggle svg {width:17px}
   #trainingCount:not(:empty) {padding-left:6px;font-size:11px}
-  #personalPage #trainingSync {padding:0 9px;font-size:12px}
-  #trainingStats {grid-template-columns:1fr 1fr;gap:16px 8%;padding:16px 4%}
+  #personalPage #trainingSync {padding:0;font-size:12px}
+  #trainingStats {grid-template-columns:1fr 1fr;gap:16px 8%;padding:16px 0}
   #trainingStats>span {display:block;font-size:13px;line-height:24px;padding-bottom:8px}
   #trainingStats b {position:absolute;inset:0;padding:0 0 6px;text-align:right;line-height:24px;height:32px}
   #trainingStats small {font-size:11px}
@@ -250,7 +249,7 @@
   .tr-role b .element-icon {display:none}
 }
 @media(max-width:350px) {
-  #trainingStats {column-gap:6%;padding-inline:3%}
+  #trainingStats {column-gap:6%}
   #trainingStats>span {font-size:11px}
   #trainingStats b {font-size:16px}
 }

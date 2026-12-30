@@ -1,0 +1,202 @@
+/* 战局总览。标题、轮次和排名沿用编排页的细线与属性光环。 */
+#colWaves{
+  --report-pad:clamp(13px,4vw,22px);
+  --report-rule:linear-gradient(90deg,transparent,var(--night-line) 9% 91%,transparent);
+  --report-accent:#93dbea;
+  --report-hover:linear-gradient(90deg,transparent,color-mix(in srgb,var(--night-blue) 7%,transparent),transparent)
+}
+html[data-theme=light] #colWaves{--report-accent:var(--night-blue)}
+#colWaves :is(#reportTeam,#hpOverviewSection,#bloodSwitch,#contribution){margin-inline:var(--report-pad)}
+#colWaves :is(#bloodSwitch,#rankSwitch){padding:0 0 5px;gap:14px}
+#colWaves :is(#bloodSwitch,#rankSwitch) button{
+  position:relative;background:none;color:var(--night-sub);padding:0 3px;min-height:42px;border-radius:0
+}
+#colWaves :is(#bloodSwitch,#rankSwitch) button:after{
+  content:"";position:absolute;inset:auto 3px 4px;height:2px;transform:scaleX(0);background:currentColor
+}
+#colWaves :is(#bloodSwitch,#rankSwitch) button:is(:hover,[aria-pressed=true]){color:var(--report-accent)}
+#colWaves :is(#bloodSwitch,#rankSwitch) button[aria-pressed=true]:after{transform:scaleX(1)}
+#colWaves :is(#reportTeam,#contrib) .resonator-face{
+  display:grid;place-items:center;flex:none;overflow:hidden;aspect-ratio:1;border-radius:50%;width:30px;
+  background:color-mix(in srgb,var(--element) 13%,var(--night-panel));
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--element) 65%,var(--night-ink)),0 0 0 2px var(--night-bg)
+}
+#colWaves :is(#reportTeam,#contrib) .resonator-face :is(img,.ph){width:100%;height:100%;object-fit:contain}
+
+/* 本队得分 */
+#colWaves #reportTeam{margin-top:3px;border-bottom:1px solid var(--night-line);overflow:hidden}
+#colWaves #reportTeam>summary{
+  margin:0;padding:0 5px 0 0;gap:9px;min-height:56px;border:none;background:transparent;box-shadow:none;
+  color:var(--night-sub);display:flex;align-items:center;font:500 13px var(--font-body)
+}
+#colWaves #reportTeam>summary:before{
+  content:"";width:17px;height:18px;margin:0;transform:none;background:var(--report-accent);
+  clip-path:polygon(0 43%,10% 43%,10% 57%,0 57%,0 50%,22% 50%,22% 24%,32% 24%,32% 76%,22% 76%,22% 50%,45% 50%,45% 0,55% 0,55% 100%,45% 100%,45% 50%,68% 50%,68% 24%,78% 24%,78% 76%,68% 76%,68% 50%,90% 50%,90% 43%,100% 43%,100% 57%,90% 57%,90% 50%,0 50%)
+}
+#colWaves #reportTeam>summary:after{
+  content:"";width:7px;height:7px;margin:0 0 3px 5px;transform:rotate(45deg);padding:0;background:none;
+  border:solid var(--night-gold);border-width:0 1.5px 1.5px 0;border-radius:0
+}
+#colWaves #reportTeam[open]>summary:after{transform:translateY(4px) rotate(225deg)}
+#reportTeam summary strong{color:var(--night-ink);font:700 18px var(--night-serif)}
+#reportTeam summary span{border-left:1px solid var(--night-line);padding-left:10px;line-height:1}
+#reportTeam summary b{margin-left:auto;font:italic 700 22px var(--night-num);color:var(--night-gold)}
+#reportTeam summary small{font:500 12px var(--font-body)}
+#reportTeam:is([open],:hover) summary strong{color:var(--report-accent)}
+#reportBreakdown{font-size:13px;color:var(--night-sub);padding:0 0 14px;overflow-wrap:anywhere}
+#reportBreakdown :is(.report-roster,.report-roster>span,.report-reach){display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+#reportBreakdown .report-roster{padding:4px 1px 12px}
+#reportBreakdown .report-roster>span{gap:7px;color:var(--night-ink);font-weight:600}
+#reportBreakdown em{color:var(--night-gold);font-size:10px}
+#reportBreakdown .report-reach{gap:3px 16px}
+.report-reach strong{color:var(--report-accent);font-weight:600}
+.report-allies{margin-top:3px;font-size:12px}
+.report-formula{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;
+  text-align:center;margin:13px 0 0;padding:10px 0 5px;
+  background:var(--report-rule) center top / 100% 1px no-repeat,radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--night-blue) 8%,transparent),transparent 75%)
+}
+.report-formula b{display:block;color:var(--night-ink);font:700 clamp(18px,4.4cqi,25px)/1.32 var(--night-num)}
+.report-formula div:last-child b{color:var(--night-gold)}
+.report-formula i{padding-top:18px;font:400 18px var(--night-num);color:var(--night-sub)}
+.report-source{font-size:12px;text-align:center}
+.report-empty{padding-block:3px 5px;color:var(--report-accent)}
+.report-warning{color:var(--night-gold);margin:5px 0}
+.report-damage{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 24px;
+  margin:10px 0 12px;padding:11px 0 0;background:var(--report-rule) center top / 100% 1px no-repeat
+}
+.report-damage>div{display:flex;flex-wrap:wrap;gap:0 6px;align-items:baseline;justify-content:space-between}
+.report-damage dd{margin:0;color:var(--night-ink);font:600 16px/1.45 var(--night-num)}
+.report-damage div:first-child dd{color:var(--report-accent)}
+.report-damage .report-gap,#contrib .rank-warn{color:var(--bad)}
+.report-buff{display:grid;grid-template-columns:auto auto 1fr;gap:3px 8px;align-items:center;font-size:12px}
+.report-buff img{width:19px;height:19px;object-fit:contain}
+html[data-theme=light] .report-buff img{filter:brightness(.5)}
+.report-buff>span{color:var(--night-gold);font-weight:600}
+.report-buff>div:only-child,.report-buff>div+div{grid-column:1/-1}
+
+/* 轮次标题进入逐波，沿线的每个头像单独进入 BOSS 详情。 */
+#colWaves #hpOverview{padding:0 0 14px}
+#hpOverview .hpwrap{gap:0}
+#hpOverview .rrow{
+  min-height:41px;gap:10px;background:none;border-radius:0;box-shadow:none;padding:1px;
+  font:500 12px var(--font-body);color:var(--night-sub)
+}
+#hpOverview .rrow .rno{padding:0;text-align:left;font:italic 700 19px var(--night-num);color:var(--night-gold);background:none}
+#hpOverview .rrow:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-right:3px}
+#hpOverview .round-track{flex:1;min-width:0;margin-inline:4px}
+#hpOverview .round-track .hp{height:6px;border-radius:0}
+#hpOverview .rrow:is(:hover,:focus-visible){color:var(--report-accent);background:var(--report-hover)}
+#hpOverview .dead .round-state{color:var(--night-mint)}
+#hpOverview .report-foes{
+  display:grid;grid-template-columns:repeat(var(--targets),minmax(0,1fr));
+  position:relative;isolation:isolate;margin:1px 0 6px;padding-bottom:14px;
+  background:var(--report-rule) center bottom / 100% 1px no-repeat;
+  --foe-size:clamp(42px,12cqi,66px)
+}
+#hpOverview .report-foe{
+  --rim:var(--night-line);
+  display:flex;align-items:center;flex-direction:column;min-width:0;cursor:pointer;
+  position:relative;padding:0 1px;border:0;border-radius:0;background:none;color:var(--night-ink);
+  font:600 clamp(11px,2.65cqi,14px)/1.5 var(--night-serif)
+}
+#hpOverview .report-foe.won{--rim:color-mix(in srgb,var(--night-mint) 43%,var(--night-line))}
+#hpOverview .report-foe.engaged{--rim:var(--night-gold)}
+.report-foe:not(:last-child):after,.report-foe:not(:first-child):before{
+  content:"";position:absolute;top:calc(var(--foe-size) / 2);height:1px;background:var(--rim);
+  width:calc((100% - var(--foe-size)) / 2 - 3px);z-index:-1
+}
+.report-foe:not(:last-child):after{right:0}
+.report-foe:not(:first-child):before{left:0}
+.foe-orbit{
+  display:grid;place-items:center;position:relative;width:var(--foe-size);aspect-ratio:1;margin-bottom:6px;
+  border-radius:50%;border:1px solid var(--rim);background:radial-gradient(circle,color-mix(in srgb,var(--rim) 27%,transparent),transparent 76%)
+}
+.foe-orbit img{display:block;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(circle,black 57%,transparent 73%)}
+.report-foe.engaged .foe-orbit:before,.report-foe:hover .foe-orbit:before{
+  content:"";position:absolute;inset:-4px;border:1px solid var(--night-gold);border-radius:50%;
+  mask-image:conic-gradient(transparent 4%,#000 5% 29%,transparent 30% 43%,#000 44% 96%,transparent 97%)
+}
+#hpOverview .report-foe:is(:hover,:focus-visible) .foe-name{color:var(--night-gold)}
+.report-foe small{font:500 12px/1.6 var(--font-body);color:var(--night-sub)}
+.report-foe.won small{color:var(--night-mint)}
+.report-foe.engaged small{color:var(--night-gold)}
+#hpOverview .report-foe:only-child{
+  display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr 1fr;text-align:left;column-gap:12px;
+  padding:2px 7px 2px 4px;--foe-size:58px
+}
+.report-foe:only-child .foe-orbit{grid-row:1/3;margin:0}
+.report-foe:only-child .foe-name{grid-row:2;grid-column:2;align-self:start;font-size:16px}
+.report-foe:only-child small{grid-column:3;grid-row:1;text-align:right;font-size:14px;align-self:end}
+.foe-hp,.foe-wave{color:var(--night-sub);font:500 12px/1.6 var(--font-body)}
+.foe-wave{align-self:end;grid-row:1;grid-column:2}
+.foe-hp{grid-row:2;grid-column:3;align-self:start}
+.foe-hp b{color:var(--night-ink);font:600 15px var(--night-num)}
+#colWaves #hpOverview .hp-legend{gap:7px 14px;padding-top:5px}
+#hpOverview .hp-legend .d{border-radius:50%}
+
+/* 排名不改变队伍原始上场序号。 */
+#colWaves #contrib{margin:0;gap:0;padding:0 0 12px}
+#colWaves #contrib .row{
+  width:100%;display:grid;grid-template-columns:32px 77px 1fr auto;gap:4px 9px;align-items:center;
+  background:var(--report-rule) center bottom / 100% 1px no-repeat;
+  border:0;border-radius:0;box-shadow:none;cursor:pointer;text-align:left;
+  padding:12px 2px;color:var(--night-sub);font:500 12px/1.5 var(--font-body)
+}
+#colWaves #contrib .row:is(:hover,:focus-visible){
+  background:var(--report-rule) center bottom / 100% 1px no-repeat,var(--report-hover)
+}
+#contrib .rank-place{grid-row:1/3;color:var(--night-sub);font:italic 700 22px var(--night-num)}
+#contrib .row:nth-child(-n+3) .rank-place{color:var(--night-gold)}
+#contrib .rank-faces{grid-row:1/3;display:flex;align-items:center}
+#contrib .rank-faces .resonator-face+.resonator-face{margin-left:-8px}
+#colWaves #contrib .row .nm{
+  color:var(--night-ink);font:700 16px/1.45 var(--night-serif);overflow:visible;display:flex;
+  align-items:center;gap:3px 10px;flex-wrap:wrap;white-space:normal
+}
+#contrib .nm>span{font:500 12px/1.55 var(--font-body);white-space:nowrap}
+#contrib .rank-cross{color:var(--night-mint)}
+#contrib .rank-chest{color:var(--night-gold)}
+#colWaves #contrib .row .sc{color:var(--night-ink);text-align:right;font:italic 700 20px/1.3 var(--night-num)}
+#contrib .share{grid-column:3/-1;display:grid;grid-template-columns:minmax(15px,1fr) 42px 175px;align-items:center;gap:7px;text-align:right}
+#contrib .share i{
+  min-width:15px;display:block;height:4px;transform:skewX(-22deg);
+  background:linear-gradient(90deg,var(--team) var(--share),var(--night-line) var(--share))
+}
+#contrib .share b{font-weight:500;font-variant-numeric:tabular-nums;margin-left:auto}
+#colWaves :is(.report-foe,.rrow,#reportTeam summary,#contrib .row):focus-visible{
+  outline:2px solid var(--report-accent);outline-offset:-2px
+}
+#contrib:not(:has(.resonator-face)) .rank-faces{display:none}
+#colWaves #contrib:not(:has(.resonator-face)) .row{grid-template-columns:32px 1fr auto}
+#contrib:not(:has(.resonator-face)) .share{grid-column:2/-1}
+@container (max-width:490px){
+  .report-damage>div{display:block}
+  .report-buff>div{grid-column:1/-1}
+  #colWaves #contrib .row{grid-template-columns:28px 1fr auto;column-gap:6px}
+  #contrib .rank-faces{display:none}
+  #contrib .share{grid-column:2/-1;grid-template-columns:minmax(15px,1fr) 38px 166px;gap:4px;font-size:11.5px}
+  #colWaves #contrib .row .sc{font-size:18px}
+  #colWaves #contrib .row .nm{gap:1px 7px}
+  #contrib .nm>span{font-size:11px}
+  #reportBreakdown .report-roster{gap:7px 14px}
+  #reportBreakdown .report-roster>span{font-size:12px}
+  #reportBreakdown .report-roster .resonator-face{width:24px}
+  #hpOverview .rrow{gap:6px}
+}
+@container(max-width:360px){
+  #colWaves #reportTeam>summary{gap:6px}
+  .report-formula,#hpOverview .report-foe small{font-size:11px}
+  #hpOverview .report-foe:only-child{column-gap:8px;--foe-size:47px}
+  .foe-hp,.foe-wave{font-size:11px}
+  #colWaves #contrib .row .sc{font-size:16px}
+  #colWaves #contrib .share{font-size:10.5px;grid-template-columns:minmax(15px,1fr) 36px 150px}
+  #colWaves :is(#bloodSwitch,#rankSwitch){gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #colWaves :is(#bloodSwitch,#rankSwitch) button:after,#colWaves #reportTeam>summary:after,
+  .foe-orbit,#contrib .share i{transition:transform .22s ease}
+  #hpOverview .report-foe:is(:hover,:focus-visible) .foe-orbit{transform:translateY(-2px)}
+  #contrib .row:is(:hover,:focus-visible) .share i{transform:skewX(-22deg) scaleY(1.45)}
+}

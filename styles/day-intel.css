@@ -128,36 +128,14 @@ html[data-theme=light] #colWaves #battleTabs button[aria-pressed=true]{
   color:var(--night-mint);background:linear-gradient(transparent,var(--intel-won))
 }
 
-/* 得分明细、贡献排行 */
-html[data-theme=light] #colWaves #reportTeam>summary,
-html[data-theme=light] #colWaves #reportBreakdown :is(.mem i,.note,.tpop-cross span){
-  background:var(--night-panel)
-}
-html[data-theme=light] #colWaves #reportTeam[open]>summary,
-html[data-theme=light] #colWaves #reportTeam>summary:hover{background:var(--intel-hover)}
-html[data-theme=light] #colWaves #reportBreakdown .note.warn{
-  background:var(--intel-bonus);color:var(--night-gold)
-}
-html[data-theme=light] #colWaves #contrib .row{
-  color:var(--night-ink);background:linear-gradient(100deg,#fff,#ffffff85)
-}
-html[data-theme=light] #colWaves #contrib .row:is(:hover,:focus-visible){
-  background:var(--intel-hover);border-color:var(--night-mint)
-}
-html[data-theme=light] #colWaves #contrib .row .tag.cross{background:var(--intel-won)}
-html[data-theme=light] #colWaves #contrib .row .tag.bad{background:#ffe8ec;color:var(--bad)}
-html[data-theme=light] #colWaves .rank-chest,
 html[data-theme=light] #colWaves .wrow-detail .eSlot .sc{background:var(--intel-bonus)}
 
 /* 血线推演的轮次、逐波和展开详情 */
-html[data-theme=light] #colWaves .rrow:is(:hover,.on,.hl),
 html[data-theme=light] #colWaves .wrow:is(:hover,.exp,.hl){
   background:var(--intel-hover);box-shadow:inset 0 0 0 1px var(--night-line)
 }
-html[data-theme=light] #colWaves .rrow .rno,
 html[data-theme=light] #colWaves .rg-badge,
 html[data-theme=light] #colWaves .wrow .wno{background:var(--accent-soft)}
-html[data-theme=light] #colWaves .rrow.dead .rno,
 html[data-theme=light] #colWaves .wrow.dead .wst{background:var(--intel-won)}
 html[data-theme=light] #colWaves .hp{background:#c3d5df}
 html[data-theme=light] #colWaves .hp .rem{
@@ -165,10 +143,6 @@ html[data-theme=light] #colWaves .hp .rem{
 }
 html[data-theme=light] #colWaves .hp .seg.glow{filter:saturate(1.35) brightness(.88)}
 html[data-theme=light] #colWaves .hp-legend .d{box-shadow:inset 0 0 0 1px var(--night-line)}
-html[data-theme=light] #colWaves .report-foe{background:linear-gradient(0deg,#fff,transparent)}
-html[data-theme=light] #colWaves .report-foe:is(:hover,:focus-visible){
-  background:var(--intel-hover);border-color:var(--night-mint)
-}
 html[data-theme=light] #colWaves #waves .roundgroup{background:var(--night-panel)}
 html[data-theme=light] #colWaves #waves .rg-head{background:#f7fcfe}
 html[data-theme=light] #colWaves #waves .rg-head:is(:hover,:focus-visible),
