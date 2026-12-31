@@ -36,7 +36,7 @@
     const rounds = (info.rounds || []).filter(group => group.waves?.length);
     const waves = rounds.flatMap(group => group.waves.map(w => ({ ...w, round:group.round })));
     const teamSpace = rows.length ? rows.reduce((h, team) => h + teamHeight(team, rich), 0) : 84;
-    const roundHeight = rich ? 94 : 58;
+    const roundHeight = rich ? 184 : 144;
     const roundSpace = rounds.length ? 92 + rounds.length * roundHeight : 142;
     const columnRows = Math.ceil(waves.length / 2);
     const waveSpace = rich && waves.length ? 108 + columnRows * 53 : 0;
@@ -367,40 +367,104 @@
       });
     }
 
-    function drawRound(group, y) {
-      const lives = group.waves;
-      const total = lives.reduce((s,w) => s + positive(w.hp), 0);
-      const left = lives.reduce((s,w) => s + remaining(w), 0);
-      const cleared = lives.filter(killed).length;
-      digit('R'+group.round, 46, y+12, 30, blue, 'left', 80);
-      const x = 139, width = 659;
-      box(x, y+3, width, 17, '#39445b');
-      if (total > 0) {
-        // 以真实血量锁定斜纹起点，避免浮点余差或缺失的伤害记录造成越界。
-        const end = x + width * (1 - left/total);
-        let cursor = x;
-        for (const w of lives) {
-          for (const [id, dmg] of w.parts || []) {
-            const span = Math.min(end-cursor, width*positive(dmg)/total);
-            if (span > 0) box(cursor, y+3, span, 17, rows[id]?.color || blue);
-            cursor += span;
-          }
-        }
-        if (left > 1e-6) {
-          g.save();
-          g.beginPath();
-          g.rect(end, y+3, x+width-end, 17);
-          g.clip();
-          for (let a = end-20; a < x+width; a += 10) path([a,y+20,a+16,y+3], '#65728c', 2);
-          g.restore();
-        }
+    function stripes(x, y, width, h) {
+      g.save();
+      g.beginPath();
+      g.rect(x, y, width, h);
+      g.clip();
+      for (let a = x-h; a < x+width; a += 9) path([a,y+h,a+h,y], '#8493b2', 1.8);
+      g.restore();
+    }
+
+    function drawLegend(y) {
+      const colors = rows.length ? rows.slice(0,3).map(t => t.color || blue) : [blue];
+      colors.forEach((color,i) => box(566+i*39/colors.length, y-5, 39/colors.length, 11, color));
+      word('队伍伤害', 616, y, 20, muted);
+      box(737, y-5, 39, 11, '#404e68');
+      stripes(737, y-5, 39, 11);
+      word('剩余血量', 787, y, 20, muted);
+      box(909, y-5, 39, 11, '#344057');
+      word('未接战', 959, y, 20, muted);
+    }
+
+    // 每个目标独立按自身血量换算，接力伤害不会跨过波次的分隔线。
+    function drawTarget(wave, cx, y, cell) {
+      const hp = positive(wave.hp), left = remaining(wave);
+      const won = killed(wave), live = !won && left < hp;
+      const cy = y+36, r = Math.min(31, cell*.34);
+      const parts = wave.parts || [];
+      const rim = live ? gold : won ? rows[parts.at(-1)?.[0]]?.color || blue : '#667591';
+      g.save();
+      if (live) {
+        g.shadowColor = '#f9be6780';
+        g.shadowBlur = 16 * scale;
       }
-      word('击杀  '+cleared+' / '+lives.length, 1034, y+12, 24, cleared === lives.length ? mint : muted, 600, 'right', 215);
+      disk(cx, cy, r+2, '#111a2b', rim, live ? 2.8 : 2);
+      g.restore();
+      g.save();
+      disk(cx, cy, r, '#263149');
+      g.clip();
+      if (!won && !live) g.globalAlpha = .48;
+      const size = wave.icon === 'chest' ? r*.9 : r;
+      if (!image(wave.icon, cx-size, cy-size, size*2, size*2)) {
+        digit(pad(wave.index), cx, cy, 24, muted, 'center', r*1.6);
+      }
+      g.restore();
+      if (won) {
+        const bx = cx+r*.8, by = cy+r*.7;
+        disk(bx, by, 11, '#102332', '#447474', 1.4);
+        path([bx-5,by,bx-1.5,by+4,bx+6,by-4], mint, 2.4);
+      }
+
+      const width = cell-12, x = cx-width/2, bar = y+78, h = 11;
+      const end = x + width * (won ? 1 : live ? 1-left/hp : 0);
+      g.save();
+      g.beginPath();
+      g.moveTo(x+5,bar);
+      g.lineTo(x+width,bar);
+      g.lineTo(x+width-5,bar+h);
+      g.lineTo(x,bar+h);
+      g.clip();
+      box(x, bar, width, h, live ? '#404e68' : '#344057');
+      let cursor = x;
+      for (const [id, dmg] of parts) {
+        if (cursor >= end) break;
+        const span = Math.min(end-cursor, width*positive(dmg)/hp);
+        box(cursor, bar, span, h, rows[id]?.color || blue);
+        cursor += span;
+      }
+      if (live) stripes(end, bar, x+width-end, h);
+      g.restore();
+      if (live) {
+        const mid = bar-5;
+        g.save();
+        g.shadowColor = '#ffcc73';
+        g.shadowBlur = 8*scale;
+        path([end-6,mid,end,mid-6,end+6,mid,end,mid+6], milk, 1, true);
+        g.restore();
+      }
+      word(live ? '余 '+percent(left,hp) : wave.name, cx, y+112, 21,
+        live ? gold : won ? ink : soft, live ? 700 : 500, 'center', cell-8);
+    }
+
+    function drawRound(group, y) {
+      const lives = group.waves, targets = group.targets || lives;
+      const cleared = lives.filter(killed).length;
+      const complete = cleared === targets.length;
+      const cell = 850 / targets.length;
+      digit('R'+group.round, 98, y+45, 41, blue, 'center', 104, true);
+      word('击杀 '+cleared+' / '+targets.length, 98, y+84, 20, complete ? mint : muted, 600, 'center', 116);
+      box(168, y+22, 1.5, 82, '#abc3f032');
+      targets.forEach((wave,i) => drawTarget(wave, 186+(i+.5)*cell, y, cell));
       if (rich) {
+        const total = lives.reduce((s,w) => s + positive(w.hp), 0);
+        const active = lives.find(w => !killed(w) && remaining(w) < w.hp);
         const potential = lives.reduce((s,w) => s + positive(w.score), 0);
-        word('满血 '+number(total)+'     ·     可提供 '+number(potential)+' 分', x, y+51, 20, muted, 500, 'left', 655);
-        const status = total === 0 ? '无血量数据' : left > 1e-6 ? '剩余 '+percent(left,total) : '已清空';
-        word(status, 1034, y+51, 20, left ? gold : soft, 500, 'right', 215);
+        const scope = active || cleared ? '接战 '+lives.length+' 波' : '本轮 '+targets.length+' 波';
+        word(scope+'    ·    满血 '+number(total)+'    ·    可提供 '+number(potential)+' 分', 46, y+151, 20, muted, 500, 'left', 655);
+        const status = !total ? '无血量数据' : complete ? '已清空' : active
+          ? active.name+'  余血 '+number(remaining(active)) : cleared ? '下一波  '+targets[cleared].name : '未接战';
+        word(status, 1034, y+151, 20, active ? gold : soft, 500, 'right', 316);
       }
     }
 
@@ -440,8 +504,12 @@
     const roundsY = HEADER + 78 + teamSpace;
     section('轮次血线', roundsY+45);
     if (rounds.length) {
-      word('颜色对应上场队伍，斜纹表示剩余血量', 1034, roundsY+45, 20, muted, 400, 'right');
-      rounds.forEach((group,i) => drawRound(group, roundsY+92+i*roundHeight));
+      drawLegend(roundsY+45);
+      rounds.forEach((group,i) => {
+        const y = roundsY+92+i*roundHeight;
+        if (i) box(44, y-10, 992, 1, '#adc1ec30');
+        drawRound(group, y);
+      });
       if (rich) drawWaves(roundsY+92+rounds.length*roundHeight);
     } else {
       word('暂无波次数据', WIDTH/2, roundsY+96, 23, muted, 500, 'center');

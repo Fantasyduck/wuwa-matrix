@@ -1,7 +1,7 @@
 {
   "index.html": {
     "bytes": 204769,
-    "sha256": "b4d1ea8b5e5b31c9910e9c76107373d25740e16dde98e5882243a474d63c0ea1"
+    "sha256": "06940165f9dc5c0878f64c84898af90e9db9729ea54013543791527e58b19e81"
   },
   "_headers": {
     "bytes": 144,
@@ -52,8 +52,8 @@
     "sha256": "64b6a3ccf30d4d6abea00e6d28762bc47d40953b20033687ae97e8db598ca3ac"
   },
   "data/halo_battle.js": {
-    "bytes": 22664,
-    "sha256": "168719596c454341ce3b7e30f39aea457f6eb7a103d628162894fc63caaa4fde"
+    "bytes": 22799,
+    "sha256": "4be89303f4490dcea9f490e314fcb134cc23fce5d1e0eb3ffab01a7b540b5be5"
   },
   "data/halo_rail.js": {
     "bytes": 16273,
@@ -88,16 +88,16 @@
     "sha256": "cbdb220b1960363047b7e767a0b156a26794128ad8b72530cb5858ac932f2b60"
   },
   "data/poster_art.js": {
-    "bytes": 154147,
-    "sha256": "059c177a2c8b9d465b6a718914ceb11ced5756dcde6b442199964194698e2c89"
+    "bytes": 302674,
+    "sha256": "4284b5cb499d2950126dd7b19aac925324d9f00034f14b6fb21208f864f72d49"
   },
   "data/poster_export.js": {
-    "bytes": 14173,
-    "sha256": "ece08156e8644742c630ec340be93a72a6391ab7cd6acd0667677f11961f366f"
+    "bytes": 15016,
+    "sha256": "72a52948a16c4bd7d52d55ddae0e970cbc44a07b6707c84fbc214ec1361d4a89"
   },
   "data/poster_painter.js": {
-    "bytes": 20401,
-    "sha256": "2812975144cf41fbfb13c37dbeb166cd8e53be37b0e186b8aef44a6e5a6d2f34"
+    "bytes": 22950,
+    "sha256": "c8a66c607ba1110b49137ada1e982c758fb266fc66b2dce2cca209cd6e947409"
   },
   "data/poster_vertical.js": {
     "bytes": 4275220,
@@ -7452,11 +7452,11 @@
     "sha256": "9ac19013d433b6cbead11464471fe3e9547db2f37636248e441dd6162c4fd9ed"
   },
   "使用说明.md": {
-    "bytes": 29427,
-    "sha256": "14e3ac53483dc80e8f481a4b6764def3bccc108f1cae354d06a25f3aa9be2c14"
+    "bytes": 29683,
+    "sha256": "3b08d74fc2d259a2873b8067f7ea961f1aa6777cfbc66e7854cb1e5ae8c65788"
   },
   "release.json": {
     "bytes": 36,
-    "sha256": "7552d064eac1df3730f55166c379900f3f1f27b6062e3d7dcf5b61874ea476a2"
+    "sha256": "c67ee4dfbf1b8ae5e41dad6c83b34d9f1caacbe451735d045c316e0c010737c5"
   }
 }

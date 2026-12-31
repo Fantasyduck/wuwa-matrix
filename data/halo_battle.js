@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const tones=['#695387','#526697','#5b6c85','#4d7d9b','#aa7547'];
-  const chest=`<svg class="hb-monster" viewBox="0 0 120 108" fill="none" aria-hidden="true"><path d="m8 40 18-21 34-7 35 7 16 21-6 41-45 17-47-17Z" fill="#524359" stroke="#ffe2a1" stroke-width="3"/><path d="m8 40 52-10 51 10-51 17Z" fill="#d9b476"/><path d="m8 40 52 17 51-17-6 41-45 17-47-17Z" fill="#3a384f" stroke="#fccb78" stroke-width="2"/><path d="m18 58 42 14 42-14M60 62v36M26 22l34 8 34-9" stroke="#d6aa70" stroke-width="4"/><path d="m60 43 14 16-14 17-14-17Z" fill="#fff1c0" stroke="#9a7858" stroke-width="3"/><path d="M80 10q0 12 11 12-11 0-11 12 0-12-12-12 12 0 12-12" fill="#fff6d3"/></svg>`;
+  const chest=`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="108" class="hb-monster" viewBox="0 0 120 108" fill="none" aria-hidden="true"><path d="m8 40 18-21 34-7 35 7 16 21-6 41-45 17-47-17Z" fill="#524359" stroke="#ffe2a1" stroke-width="3"/><path d="m8 40 52-10 51 10-51 17Z" fill="#d9b476"/><path d="m8 40 52 17 51-17-6 41-45 17-47-17Z" fill="#3a384f" stroke="#fccb78" stroke-width="2"/><path d="m18 58 42 14 42-14M60 62v36M26 22l34 8 34-9" stroke="#d6aa70" stroke-width="4"/><path d="m60 43 14 16-14 17-14-17Z" fill="#fff1c0" stroke="#9a7858" stroke-width="3"/><path d="M80 10q0 12 11 12-11 0-11 12 0-12-12-12 12 0 12-12" fill="#fff6d3"/></svg>`;
   const orbit=`<svg class="hb-orbit" viewBox="0 0 130 120" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="65" cy="61" r="47" stroke-width=".7" opacity=".62"/><circle cx="65" cy="61" r="53" stroke-width="2.8" stroke-dasharray=".75 5.2" opacity=".55"/><path d="M19 27A56 56 0 0 1 101 18M17 89A56 56 0 0 1 12 43M115 38A56 56 0 0 1 108 95" stroke-width="1.2"/><path d="M22 17 24 24 31 26 24 28 22 35 20 28 13 26 20 24ZM115 81l1 6 5 1-5 1-1 6-1-6-5-1 5-1Z" fill="currentColor" stroke="none"/></svg>`;
   const icon=(d,c='hb-icon')=>`<svg aria-hidden="true" class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   const win=icon('M12 2 21 6v6c0 5-5.5 8.5-9 10-3.5-1.5-9-5-9-10V6ZM8 12l3 3 5-6');
@@ -344,5 +344,5 @@
     pinnedRound = Number(round);
     if (simulation) sync(selected, simulation);
   }
-  window.haloBattle = {sync, showRound};
+  window.haloBattle = {sync, showRound, chestIcon:'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(chest)};
 })();

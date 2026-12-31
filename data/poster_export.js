@@ -110,19 +110,33 @@
         members:team.members.map(m => member(team, m))
       };
     });
-    const rounds = visibleWaveGroups(sim).map(group => ({
-      round:group.round,
-      waves:group.waves.map(({ w, idx }) => {
+    // 保留全轮的位置供血线预览，灰显的后续目标不计入接战统计或逐波明细。
+    const route = new Map(waveGroups().map(group => [group.round, group.waves]));
+    const rounds = visibleWaveGroups(sim).map(group => {
+      const visible = new Set(group.waves.map(({idx}) => idx));
+      const targets = route.get(group.round).map(({ w, idx }) => {
         const enemies = (w.enemies || []).filter(e => e?.name);
         if (!enemies.length) return null;
+        const enemy = enemies[0];
+        const icon = enemy.chest ? 'chest' : bossPortrait(enemy);
+        if (icon && !sources.has(icon)) {
+          if (enemy.chest) {
+            sources.set(icon, window.haloBattle?.chestIcon);
+          } else if (/^assets\/boss\/\d+\.webp$/.test(icon)) {
+            sources.set(icon, art[icon] || (location.protocol !== 'file:' && icon));
+          }
+        }
+        const name = enemies.map(e => e.name).join('+');
+        if (!visible.has(idx)) return { index:idx+1, name, icon, pending:true };
         const owner = ownerOfWave(sim, w);
         return {
-          index:idx+1, name:enemies.map(e => e.name).join('+'), team:order.get(owner?.id) ?? -1,
+          index:idx+1, name, icon, team:order.get(owner?.id) ?? -1,
           hp:waveHp(w), left:sim.hp[w.id], score:wavePotential(w),
           parts:(sim.seg[w.id] || []).filter(s => s.damage > 1e-6).map(s => [order.get(s.team), s.damage])
         };
-      }).filter(Boolean)
-    })).filter(group => group.waves.length);
+      }).filter(Boolean);
+      return { round:group.round, targets, waves:targets.filter(w => !w.pending) };
+    }).filter(group => group.waves.length);
     const info = {
       title:period.label, stage:[season.tag, season.phase].filter(Boolean).join(' '),
       theme:season.theme, mode:season.mode, tier:document.getElementById('tierHint').textContent,
