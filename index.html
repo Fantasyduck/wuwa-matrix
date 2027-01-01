@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#161925">
 <script src="data/theme.js?v=7db53c4b7f40d45a"></script>
-<meta name="matrix-release" content="25d82982ec1b94c1">
+<meta name="matrix-release" content="47e1cc9169022c01">
 <script>
 /* Kept inline so an older HTML entry can discover a new release independently of cached JS. */
 (()=>{
@@ -633,6 +633,164 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
   body.reveal .col,body.reveal .teams .team,body.reveal .sum,body.reveal header,body.reveal .roundgroup{animation:none!important}
 }
 </style>
+<!-- 首屏独立于外部样式、立绘和字体。先送出遮罩，后面的样式表仍按原顺序阻塞应用内容。 -->
+<style>
+#matrixBoot{display:none}
+html[data-matrix-boot]{overscroll-behavior:none;scrollbar-color:transparent transparent!important}
+html[data-matrix-boot=loading]{overflow:hidden!important}
+html[data-matrix-boot] body>:not(#matrixBoot){interactivity:inert}
+html[data-matrix-boot] #matrixBoot{
+  --paper:var(--night-bg,#161925);--signal:var(--night-blue,#a6c1ff);
+  --star:var(--night-gold,#efc888);--ink:var(--night-ink,#f2f2fa);
+  position:fixed;inset:0;width:100vw;z-index:2147483646;display:grid;place-content:center;justify-items:center;
+  background:var(--paper);color:var(--signal);isolation:isolate;touch-action:none;
+  overflow:hidden;opacity:1;transition:opacity .21s ease-out;
+}
+html[data-theme=light][data-matrix-boot] #matrixBoot{
+  --paper:var(--night-bg,#e9f0f3);--signal:var(--night-blue,#166584);
+  --star:var(--night-gold,#905b1d);--ink:var(--night-ink,#163144);
+}
+#matrixBoot::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 44% 58% at 50% 45%,currentColor,transparent 92%);opacity:.075;
+}
+#matrixBoot svg{display:block;width:min(88vw,480px,118vh);height:auto;overflow:visible}
+#matrixBoot .mb-orbit,#matrixBoot .mb-pulse,#matrixBoot .mb-core{transform-origin:240px 86px}
+#matrixBoot .mb-orbit{animation:mb-orbit 3.8s linear infinite}
+#matrixBoot .mb-pulse{animation:mb-pulse 1.65s cubic-bezier(.2,.6,.25,1) infinite}
+#matrixBoot .mb-core{animation:mb-core 1.65s ease-in-out infinite}
+#matrixBoot .mb-title{
+  margin:5px 0 0;padding-left:.32em;letter-spacing:.32em;color:var(--ink);
+  font:600 clamp(20px,2.45vw,25px)/1.5 "Songti SC",STSong,SimSun,serif
+}
+#matrixBoot .mb-caption{
+  display:flex;align-items:center;gap:12px;margin-top:10px;
+  font:500 12px/1.6 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.16em
+}
+#matrixBoot .mb-caption::before,#matrixBoot .mb-caption::after{
+  content:"";width:30px;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.5
+}
+#matrixBoot .mb-caption::after{transform:scaleX(-1)}
+html[data-matrix-boot=leaving] #matrixBoot{opacity:0;pointer-events:none}
+img[data-matrix-pending]{visibility:hidden!important}
+@keyframes mb-orbit{to{transform:rotate(360deg)}}
+@keyframes mb-pulse{from{transform:scale(.54);opacity:0}24%{opacity:.46}to{transform:scale(1.16);opacity:0}}
+@keyframes mb-core{0%,100%{transform:scale(.9);opacity:.8}45%{transform:scale(1.06);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #matrixBoot *{animation:none!important}
+  html[data-matrix-boot] #matrixBoot{transition:none}
+}
+</style>
+</head>
+<body class="halo-mode" data-workspace="planner">
+<div id="matrixBoot" role="status" aria-live="polite">
+  <svg viewBox="0 0 480 172" fill="none" stroke="currentColor" aria-hidden="true">
+    <path opacity=".16" d="M12 86H468M240 6V166"/>
+    <g id="mbWave" stroke-width="1.2" stroke-linecap="round">
+      <path opacity=".24" d="M24 86C94 86 109 66 144 86S185 108 210 86M52 86C88 86 126 104 144 86S184 57 210 86"/>
+      <path opacity=".82" d="M62 86h40l5-3 6 6 5-3h6l5-9 4 18 5-9h3l4-24 5 47 6-30 5 12 6-5h42"/>
+      <path d="M40 86l4-1 1-4 1 4 4 1-4 1-1 4-1-4Z" fill="var(--star)" stroke="none"/>
+    </g>
+    <use href="#mbWave" transform="translate(480 0) scale(-1 1)"/>
+    <circle cx="240" cy="86" r="68" opacity=".14"/>
+    <circle cx="240" cy="86" r="59" opacity=".35" stroke-dasharray="1 5.1785" stroke-width="3"/>
+    <circle class="mb-pulse" cx="240" cy="86" r="68"/>
+    <g class="mb-orbit">
+      <circle cx="240" cy="86" r="68" stroke-dasharray="56 157.63" stroke-dashoffset="24"/>
+      <circle cx="308" cy="86" r="3" stroke="none" fill="var(--star)"/>
+      <circle cx="172" cy="86" r="2" stroke="none" fill="currentColor"/>
+    </g>
+    <path opacity=".65" d="M240 42 278 64V108L240 130 202 108V64ZM202 64 240 86 278 64M240 86V130"/>
+    <path fill="currentColor" stroke="none" opacity=".11" d="M240 42 278 64 240 86 202 64ZM240 86 278 64V108L240 130Z"/>
+    <path class="mb-core" d="M240 54C243 78 245 82 266 86C245 90 243 94 240 118C237 94 235 90 214 86C235 82 237 78 240 54Z"
+          fill="var(--star)" stroke="var(--paper)" stroke-width="2"/>
+  </svg>
+  <div class="mb-title">终焉矩阵</div>
+  <div class="mb-caption">正在载入编排</div>
+</div>
+<script>
+(()=>{
+  const root=document.documentElement, cover=document.getElementById('matrixBoot');
+  const start=performance.now(), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  root.dataset.matrixBoot='loading';
+  const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const visible=el=>{
+    if(!el)return false;
+    const box=el.getBoundingClientRect();
+    return box.width>0 && box.height>0 && box.top<innerHeight && box.left<innerWidth &&
+      box.bottom>0 && box.right>0 && getComputedStyle(el).visibility!=='hidden';
+  };
+  const pictures=()=>Array.from(document.images).filter(img=>{
+    if(!img.getAttribute('src')&&!img.srcset)return false;
+    // 立绘依赖原图比例，下载前可能是 0×0。以已经排版的角色槽判断它是否在首屏。
+    return visible(img)||(!img.naturalWidth && img.getClientRects().length &&
+      visible(img.closest('[data-hslot]')||img.parentElement));
+  });
+  const decode=img=>{
+    if(img.loading==='lazy')img.loading='eager';
+    if(img.decode)return img.decode().catch(()=>{});
+    if(img.complete)return Promise.resolve();
+    return new Promise(resolve=>{
+      img.addEventListener('load',resolve,{once:true});
+      img.addEventListener('error',resolve,{once:true});
+    });
+  };
+  function remove(){
+    cover.remove();
+    delete root.dataset.matrixBoot;
+  }
+  function reveal(){
+    if(root.dataset.matrixBoot!=='loading')return;
+    clearTimeout(timer);
+    // 失效图片不露出破图图标。超时后迟到的图片和站点的备用图仍能正常显示。
+    for(const img of pictures()){
+      if(img.complete && img.naturalWidth)continue;
+      img.setAttribute('data-matrix-pending','');
+      img.addEventListener('load',()=>img.removeAttribute('data-matrix-pending'),{once:true});
+    }
+    if(reduce.matches || document.hidden){remove();return;}
+    root.dataset.matrixBoot='leaving';
+    cover.addEventListener('transitionend',e=>{if(e.target===cover)remove();});
+    setTimeout(remove,270);
+  }
+  let timer=setTimeout(reveal,15000);
+  async function settle(){
+    // interactive 发生在桌面恢复队伍之后，不受页面末尾的统计模块影响。
+    if(document.readyState==='loading'||root.dataset.matrixBoot!=='loading')return;
+    document.removeEventListener('readystatechange',settle);
+    clearTimeout(timer);
+    timer=setTimeout(reveal,5000);
+    try{
+      await frame();
+      const pending=[],seen=new WeakMap();
+      if(!reduce.matches)pending.push(wait(Math.max(0,400-(performance.now()-start))));
+      if(visible(document.getElementById('haloStudio'))){
+        for(const src of ['assets/ui/stage-harmonics.svg','assets/ui/light-wave.svg']){
+          const img=new Image();img.src=src;pending.push(decode(img));
+        }
+      }
+      // fonts.ready 可能连统计脚本也一起等。这里只等首屏排版实际请求的字体。
+      for(const face of document.fonts||[]){
+        if(face.status==='loading')pending.push(face.loaded.catch(()=>{}));
+      }
+      do{
+        // 只解码首屏。换队恢复、立绘切到头像、字体引发重新排版后，重新核对可见资源。
+        for(const img of pictures()){
+          const source=img.srcset ? img.currentSrc : img.src;
+          if(seen.get(img)===source)continue;
+          seen.set(img,source);
+          pending.push(decode(img));
+        }
+        if(!pending.length)break;
+        await Promise.all(pending.splice(0));
+        await frame();
+      }while(root.dataset.matrixBoot==='loading');
+    }finally{reveal();}
+  }
+  document.addEventListener('readystatechange',settle);
+})();
+</script>
 <link rel="stylesheet" href="styles/polish.css?v=22571f07da0121ff">
 <link rel="stylesheet" href="styles/role-material.css?v=2c5d4a3202143240">
 <link rel="stylesheet" href="styles/echo-score.css?v=9cafa0b758605bec">
@@ -668,9 +826,6 @@ body.reveal .roundgroup{animation:riseIn .4s var(--ease) both}
 <link rel="stylesheet" href="styles/battle-report.css?v=2a31598b5ede6c62">
 <link rel="stylesheet" href="styles/training-leaders.css?v=a7bdca54b713f32f">
 <link rel="stylesheet" href="styles/resonator-art.css?v=f53f237fb37fa697">
-</head>
-<body class="halo-mode" data-workspace="planner">
-
 <header class="season-header">
   <div class="season-start">
     <div class="brand">

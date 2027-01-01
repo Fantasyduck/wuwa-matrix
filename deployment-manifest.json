@@ -1,7 +1,7 @@
 {
   "index.html": {
-    "bytes": 204769,
-    "sha256": "06940165f9dc5c0878f64c84898af90e9db9729ea54013543791527e58b19e81"
+    "bytes": 213137,
+    "sha256": "fb70292b765870a15e75e8229b9a7f3ccf13149cd377e125e2edaa7a9c3e3998"
   },
   "_headers": {
     "bytes": 144,
@@ -7457,6 +7457,6 @@
   },
   "release.json": {
     "bytes": 36,
-    "sha256": "c67ee4dfbf1b8ae5e41dad6c83b34d9f1caacbe451735d045c316e0c010737c5"
+    "sha256": "a063f5a500e19798c311d5b969b81887a12749c81ac1ba6d5bfc6397ab241269"
   }
 }
